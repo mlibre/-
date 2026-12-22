@@ -1,0 +1,6 @@
+{
+  "name": "عیسی بن مریم — کتاب سه‌بعدی کاغذی",
+  "description": "An interactive 3D architectural papercraft pop-up storybook recounting eleven Qur'anic chapters of the life of Jesus, son of Mary, with seamless folding page-turn engineering and museum spotlighting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

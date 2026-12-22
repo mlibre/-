@@ -1,0 +1,138 @@
+import { useEffect, useRef, useState } from 'react';
+import { CHAPTER_ARTWORK } from '../story/artwork.ts';
+import { ChapterSpec, evaluateShotFrame } from '../story/chapters.ts';
+import { AtmosphereLayer } from './AtmosphereLayer.tsx';
+
+interface StorybookFilmProps {
+  chapter: ChapterSpec;
+  progress: number; // 0..1 within current chapter
+  isPlaying: boolean;
+  onCanvasClick?: () => void;
+}
+
+/**
+ * Full-bleed cinema stage presenting hand-painted storybook illustrations with
+ * smooth 1.4s cross-dissolves, real-time Ken Burns multi-shot camera movement,
+ * subtle pointer parallax, and live Canvas 2D atmospheric layers.
+ */
+export function StorybookFilm({ chapter, progress, isPlaying, onCanvasClick }: StorybookFilmProps) {
+  const [prevShot, setPrevShot] = useState<{ id: string; transform: string } | null>(null);
+  const [activeVisible, setActiveVisible] = useState(true);
+  const [parallax, setParallax] = useState({ x: 0, y: 0 });
+  const prevChapterIdRef = useRef<string>(chapter.id);
+  const lastTransformRef = useRef<string>('translate3d(0%, 0%, 0) scale(1.06)');
+  const fadeTimerRef = useRef<number | null>(null);
+
+  const shot = evaluateShotFrame(chapter, progress);
+  const currentArt = CHAPTER_ARTWORK[chapter.id];
+  const transformActive = `translate3d(${(shot.x + parallax.x).toFixed(2)}%, ${(shot.y + parallax.y).toFixed(2)}%, 0) scale(${shot.scale.toFixed(4)})`;
+
+  // Trigger smooth cross-dissolve whenever chapter changes
+  useEffect(() => {
+    if (prevChapterIdRef.current !== chapter.id) {
+      const oldId = prevChapterIdRef.current;
+      const oldTransform = lastTransformRef.current;
+      prevChapterIdRef.current = chapter.id;
+
+      setPrevShot({ id: oldId, transform: oldTransform });
+      setActiveVisible(false);
+
+      const raf = requestAnimationFrame(() => {
+        setActiveVisible(true);
+      });
+
+      if (fadeTimerRef.current !== null) {
+        window.clearTimeout(fadeTimerRef.current);
+      }
+      fadeTimerRef.current = window.setTimeout(() => {
+        setPrevShot(null);
+      }, 1450);
+
+      return () => {
+        cancelAnimationFrame(raf);
+      };
+    }
+  }, [chapter.id]);
+
+  // Keep outgoing transform up-to-date after cross-dissolve settles
+  useEffect(() => {
+    lastTransformRef.current = transformActive;
+  }, [transformActive]);
+
+  useEffect(() => {
+    return () => {
+      if (fadeTimerRef.current !== null) {
+        window.clearTimeout(fadeTimerRef.current);
+      }
+    };
+  }, []);
+
+  // Gentle mouse parallax for organic 2.5D storybook depth
+  useEffect(() => {
+    const handleMove = (e: PointerEvent) => {
+      const nx = (e.clientX / (window.innerWidth || 1) - 0.5) * 2; // -1..1
+      const ny = (e.clientY / (window.innerHeight || 1) - 0.5) * 2;
+      setParallax({ x: -nx * 0.85, y: -ny * 0.65 });
+    };
+    window.addEventListener('pointermove', handleMove, { passive: true });
+    return () => window.removeEventListener('pointermove', handleMove);
+  }, []);
+
+  const prevArt = prevShot ? CHAPTER_ARTWORK[prevShot.id] : null;
+
+  return (
+    <div
+      className="relative h-full w-full overflow-hidden bg-[#07050a]"
+      onClick={onCanvasClick}
+    >
+      {/* Outgoing illustration fading smoothly beneath during cross-dissolve */}
+      {prevArt && prevShot && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 will-change-transform"
+          style={{
+            opacity: activeVisible ? 0 : 1,
+            transition: 'opacity 1.35s ease-in-out',
+          }}
+        >
+          <img
+            src={prevArt}
+            alt=""
+            className="h-full w-full object-cover object-center select-none"
+            style={{ transform: prevShot.transform, transformOrigin: '50% 48%' }}
+            draggable={false}
+          />
+        </div>
+      )}
+
+      {/* Active illustration with Ken Burns multi-shot pan/zoom + subtle parallax */}
+      <div
+        className="absolute inset-0 will-change-transform"
+        style={{
+          opacity: activeVisible ? 1 : 0,
+          transition: 'opacity 1.35s ease-in-out',
+        }}
+      >
+        <img
+          src={currentArt}
+          alt={chapter.titleFa}
+          className="h-full w-full object-cover object-center select-none will-change-transform"
+          style={{
+            transform: transformActive,
+            transformOrigin: '50% 48%',
+            transition: 'transform 0.22s linear',
+          }}
+          draggable={false}
+        />
+      </div>
+
+      {/* Live Canvas 2D atmospheric lighting, volumetric sunbeams, stars, petals & fireflies */}
+      <AtmosphereLayer kind={chapter.atmosphere} accentHex={chapter.accentHex} playing={isPlaying} />
+
+      {/* Warm film framing vignette & edge scrims for effortless Persian readability */}
+      <div className="cinema-vignette pointer-events-none absolute inset-0" />
+      <div className="header-scrim pointer-events-none absolute inset-x-0 top-0 h-44" />
+      <div className="subtitle-scrim pointer-events-none absolute inset-x-0 bottom-0 h-64" />
+    </div>
+  );
+}
