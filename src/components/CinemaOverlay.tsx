@@ -148,7 +148,7 @@ export function CinemaOverlay({
           </h1>
 
           <p className="max-w-xl text-sm font-normal leading-relaxed text-[#f7ecda]/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] sm:text-base">
-            همراه با ۱۱ نقاشیِ دست‌ساز و صدای گرم گویندهٔ فارسی
+            همراه با {toPersianDigits(CHAPTERS.length)} نقاشیِ دست‌ساز و صدای گرم گویندهٔ فارسی
           </p>
 
           <div className="pointer-events-auto mt-1.5 flex flex-wrap items-center justify-center gap-3">
@@ -172,7 +172,7 @@ export function CinemaOverlay({
           </div>
 
           <span className="mt-1 text-[11px] text-[#efe0c4]/75 drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
-            مدت زمان: حدود ۵ دقیقه · ۱۱ فصل پیوسته
+            مدت زمان: حدود ۵ دقیقه · {toPersianDigits(CHAPTERS.length)} فصل پیوسته
           </span>
         </div>
 
@@ -375,7 +375,7 @@ export function CinemaOverlay({
               </button>
             </div>
 
-            {/* 11 chapter dot indicators */}
+            {/* 10 chapter dot indicators */}
             <div className="hidden items-center gap-1.5 sm:flex" role="tablist" aria-label="فصل‌های داستان">
               {CHAPTERS.map((ch, idx) => {
                 const active = idx === chapterIndex;

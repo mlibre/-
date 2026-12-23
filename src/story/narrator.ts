@@ -1,9 +1,9 @@
 /**
  * Client-side narrator audio manager with instant offline-first playback and
  * 3 selectable voice packs (configured in App Settings only):
- * - 'elevenlabs-female' (default): 11/11 chapters bundled offline (updated with بِ fix)
- * - 'elevenlabs': 11/11 chapters bundled offline (male storyteller voice)
- * - 'gemini': 9/11 chapters bundled offline (falls back to /api/narrate/:id for s10/s11)
+ * - 'elevenlabs-female' (default): 10/10 chapters bundled offline (updated with بِ fix)
+ * - 'elevenlabs': 10/10 chapters bundled offline (male storyteller voice)
+ * - 'gemini': 8/10 chapters bundled offline (falls back to /api/narrate/:id for s10/s11)
  *
  * Offline MP3s are assigned directly to HTMLAudioElement.src so playback starts
  * instantaneously from local disk / APK assets without blob-fetching or showing
@@ -21,27 +21,27 @@ export interface VoiceOption {
 }
 
 const STORAGE_KEY = 'prophets_narrator_voice';
-const ALL_ELEVEN = new Set(['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11']);
-const GEMINI_NINE = new Set(['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9']);
+const ALL_TEN = new Set(['s2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11']);
+const GEMINI_EIGHT = new Set(['s2', 's3', 's4', 's5', 's6', 's7', 's8', 's9']);
 
 export const VOICE_OPTIONS: VoiceOption[] = [
   {
     id: 'elevenlabs-female',
     labelFa: 'صدای خانم راوی (ElevenLabs)',
     descriptionFa: 'گویندهٔ گرم و آرام با اصلاح تلفظ «بِ»',
-    bundledChapters: ALL_ELEVEN,
+    bundledChapters: ALL_TEN,
   },
   {
     id: 'elevenlabs',
     labelFa: 'صدای آقای راوی (ElevenLabs)',
     descriptionFa: 'گویندهٔ مرد با لحن قصه‌گوی ملایم',
-    bundledChapters: ALL_ELEVEN,
+    bundledChapters: ALL_TEN,
   },
   {
     id: 'gemini',
     labelFa: 'صدای گویندهٔ فارسی (Gemini)',
-    descriptionFa: 'نسخهٔ اولیه با لحن قصه‌گوی ملایم (فصل ۱۰ و ۱۱ ناقص)',
-    bundledChapters: GEMINI_NINE,
+    descriptionFa: 'نسخهٔ اولیه با لحن قصه‌گوی ملایم (۲ فصل آخر ناقص)',
+    bundledChapters: GEMINI_EIGHT,
   },
 ];
 

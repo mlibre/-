@@ -16,16 +16,27 @@ const IS_PROD = process.env.NODE_ENV === 'production';
 const CACHE_DIR = path.resolve(__dirname, '.cache/tts');
 const TTS_CACHE_VERSION = 'v3-connected-story';
 
-// Dedicated module-scope Gemini audio client (v1beta required for gemini-3.8-flash-lite-tts).
-const audioAi = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
-  apiVersion: 'v1beta',
-  httpOptions: {
-    headers: {
-      'User-Agent': 'aistudio-build',
-    },
-  },
-});
+// Lazily created only when an unbundled chapter requests server-side TTS,
+// so offline startup never prints missing API key warnings.
+let audioAi: GoogleGenAI | null = null;
+function getAudioAi(): GoogleGenAI {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) {
+    throw new Error('GEMINI_API_KEY is not configured on the server.');
+  }
+  if (!audioAi) {
+    audioAi = new GoogleGenAI({
+      apiKey,
+      apiVersion: 'v1beta',
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build',
+        },
+      },
+    });
+  }
+  return audioAi;
+}
 
 const memoryCache = new Map<string, Buffer>();
 const inFlight = new Map<string, Promise<Buffer>>();
@@ -55,11 +66,7 @@ async function generateNarrationWav(chapterId: string, text: string): Promise<Bu
   if (pending) return pending;
 
   const task = (async () => {
-    if (!process.env.GEMINI_API_KEY) {
-      throw new Error('GEMINI_API_KEY is not configured on the server.');
-    }
-
-    const interaction = await audioAi.interactions.create({
+    const interaction = await getAudioAi().interactions.create({
       model: 'gemini-3.8-flash-lite-tts',
       input: [
         {
@@ -69,7 +76,7 @@ async function generateNarrationWav(chapterId: string, text: string): Promise<Bu
             {
               type: 'speech_metadata',
               style:
-                'Warm, gentle, affectionate Persian children\'s storybook film narrator; calm unhurried pacing with soft wonder and emotional warmth. Strictly follow EVERY Persian and Arabic diacritic (harakat: fatha, kasra, damma, shadda, sukun) exactly as written—do not guess alternate pronunciations.',
+                'Warm, gentle, affectionate standard Iranian Persian (Tehran, Iran accent — NOT Dari, Afghan, or Tajik accent) children\'s storybook film narrator; calm unhurried pacing with soft wonder and emotional warmth. Strictly follow EVERY Persian and Arabic diacritic (harakat: fatha, kasra, damma, shadda, sukun) exactly as written—do not guess alternate pronunciations.',
             },
           ],
         },
@@ -123,6 +130,13 @@ async function startServer(): Promise<void> {
     const chapter = CHAPTERS.find((c) => c.id === chapterId);
     if (!chapter) {
       res.status(404).json({ error: 'Unknown chapter ID.' });
+      return;
+    }
+
+    if (!process.env.GEMINI_API_KEY?.trim()) {
+      res.status(503).json({
+        error: 'فایل صوتی این فصل به‌صورت آفلاین ذخیره نشده و کلید Gemini روی سرور تنظیم نشده است.',
+      });
       return;
     }
 

@@ -8,8 +8,8 @@ import {
   getCaptionForChapter,
 } from './chapters.ts';
 
-test('chapters form a contiguous 0..336s timeline with unique IDs', () => {
-  assert.equal(CHAPTERS.length, 11);
+test('chapters form a contiguous 0..318s timeline with unique IDs', () => {
+  assert.equal(CHAPTERS.length, 10);
   assert.equal(CHAPTERS[0].start, 0);
   assert.equal(CHAPTERS[CHAPTERS.length - 1].end, STORY_DURATION_SEC);
 
@@ -28,15 +28,15 @@ test('chapters form a contiguous 0..336s timeline with unique IDs', () => {
 });
 
 test('findChapterAtTime maps boundary timestamps accurately', () => {
-  assert.equal(findChapterAtTime(0).chapter.id, 's1');
-  assert.equal(findChapterAtTime(19.99).chapter.id, 's1');
-  assert.equal(findChapterAtTime(20).chapter.id, 's2');
-  assert.equal(findChapterAtTime(336).chapter.id, 's11');
-  assert.equal(findChapterAtTime(-5).chapter.id, 's1');
+  assert.equal(findChapterAtTime(0).chapter.id, 's2');
+  assert.equal(findChapterAtTime(33.99).chapter.id, 's2');
+  assert.equal(findChapterAtTime(34).chapter.id, 's3');
+  assert.equal(findChapterAtTime(318).chapter.id, 's11');
+  assert.equal(findChapterAtTime(-5).chapter.id, 's2');
 });
 
 test('getCaptionForChapter selects active caption cue cleanly', () => {
-  const s5 = CHAPTERS[4];
+  const s5 = CHAPTERS[3];
   assert.ok(getCaptionForChapter(s5, 0).includes('شهر برگشت'));
   assert.ok(getCaptionForChapter(s5, 13).includes('إِنِّي عَبْدُ اللَّهِ'));
   assert.ok(getCaptionForChapter(s5, 28).includes('وَبَرّاً'));
@@ -64,22 +64,28 @@ test('narrationTtsFa includes Persian/Arabic diacritics on all chapters and disa
     assert.ok(harakatRe.test(ch.narrationTtsFa), `missing diacritics in ${ch.id}`);
   }
   assert.ok(CHAPTERS[0].narrationTtsFa.includes('عیسی پِسَرِ مَرْیَم'));
-  assert.ok(CHAPTERS[10].narrationTtsFa.includes('عیسی پِسَرِ مَرْیَم'));
-  assert.ok(CHAPTERS[0].narrationTtsFa.includes('پُرْسِتارِه'));
-  assert.ok(CHAPTERS[2].narrationTtsFa.includes('پُرْسِتارِه'));
-  assert.ok(CHAPTERS[6].narrationTtsFa.includes('گِلِ نَرْم'));
-  assert.ok(CHAPTERS[6].narrationTtsFa.includes('پَر می‌کِشید'));
-  assert.ok(CHAPTERS[8].narrationTtsFa.includes('سُفْرِه‌ای'));
-  assert.ok(CHAPTERS[9].narrationTtsFa.includes('بالا بُرْد'));
-  assert.ok(CHAPTERS[10].narrationTtsFa.includes('مِهْرِ'));
-  assert.ok(CHAPTERS[10].narrationTtsFa.includes('پَرَنْدِهٔ کوچولویِ گِلی'));
-  assert.ok(CHAPTERS[10].narrationTtsFa.includes('شَبِ شُما بِخَیْر و پُرْ اَز آرامِش'));
+  assert.ok(CHAPTERS[9].narrationTtsFa.includes('عیسی پِسَرِ مَرْیَم'));
+  assert.ok(CHAPTERS[1].narrationTtsFa.includes('پُرْسِتارِه'));
+  assert.ok(CHAPTERS[5].narrationTtsFa.includes('گِلِ نَرْم'));
+  assert.ok(CHAPTERS[5].narrationTtsFa.includes('پَر می‌کِشید'));
+  assert.ok(CHAPTERS[7].narrationTtsFa.includes('سُفْرِه‌ای'));
+  assert.ok(CHAPTERS[8].narrationTtsFa.includes('بالا بُرْد'));
+  assert.ok(CHAPTERS[9].narrationTtsFa.includes('مِهْرِ'));
+  assert.ok(CHAPTERS[9].narrationTtsFa.includes('پَرَنْدِهٔ کوچولویِ گِلی'));
+  assert.ok(CHAPTERS[9].narrationTtsFa.includes('شَبِ شُما بِخَیْر و پُرْ اَز آرامِش'));
   for (const ch of CHAPTERS) {
     assert.equal(/بْنِ مَرْیَم|بن مریم/.test(ch.narrationTtsFa), false, `found بن مریم in ${ch.id}`);
     assert.equal(
       /دنباله‌دار|دُنْبالِه‌دار/.test(ch.narrationFa + ' ' + ch.narrationTtsFa),
       false,
       `found literal دنباله‌دار in ${ch.id}`,
+    );
+    assert.equal(
+      /یادت هست اول|اولِ قصه چه|درست مثل اولِ قصه|برگردیم به سال‌ها قبل|همان شبی که اول/.test(
+        ch.subtitleFa + ' ' + ch.narrationFa + ' ' + ch.captions.map((c) => c.text).join(' '),
+      ),
+      false,
+      `found flash-forward/flashback wording in ${ch.id}`,
     );
     assert.equal(
       /(?:^|[\s«(])(?:بِه|به)(?=$|[\s.,!؟؛»)])/.test(ch.narrationTtsFa),
