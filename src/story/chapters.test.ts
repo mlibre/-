@@ -37,7 +37,7 @@ test('findChapterAtTime maps boundary timestamps accurately', () => {
 
 test('getCaptionForChapter selects active caption cue cleanly', () => {
   const s5 = CHAPTERS[4];
-  assert.ok(getCaptionForChapter(s5, 0).includes('گهواره'));
+  assert.ok(getCaptionForChapter(s5, 0).includes('شهر برگشت'));
   assert.ok(getCaptionForChapter(s5, 13).includes('إِنِّي عَبْدُ اللَّهِ'));
   assert.ok(getCaptionForChapter(s5, 28).includes('وَبَرّاً'));
 });
@@ -70,7 +70,7 @@ test('narrationTtsFa includes Persian/Arabic diacritics on all chapters and disa
   assert.ok(CHAPTERS[8].narrationTtsFa.includes('سُفْرِه‌ای'));
   assert.ok(CHAPTERS[9].narrationTtsFa.includes('بالا بُرْد'));
   assert.ok(CHAPTERS[10].narrationTtsFa.includes('مِهْرِ'));
-  assert.ok(CHAPTERS[10].narrationTtsFa.includes('پَرَنْدِهٔ کوچَکِ گِلی'));
+  assert.ok(CHAPTERS[10].narrationTtsFa.includes('پَرَنْدِهٔ کوچولویِ گِلی'));
   assert.ok(CHAPTERS[10].narrationTtsFa.includes('شَبِ شُما بِخَیْر و پُرْ اَز آرامِش'));
 });
 

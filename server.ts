@@ -14,7 +14,7 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
 const CACHE_DIR = path.resolve(__dirname, '.cache/tts');
-const TTS_CACHE_VERSION = 'v2-vocalized';
+const TTS_CACHE_VERSION = 'v3-connected-story';
 
 // Dedicated module-scope Gemini audio client (v1beta required for gemini-3.8-flash-lite-tts).
 const audioAi = new GoogleGenAI({

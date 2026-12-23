@@ -71,7 +71,7 @@ export class StorybookNarrator {
     if (pending) return pending;
 
     const promise = (async () => {
-      const res = await fetch(`/api/narrate/${encodeURIComponent(chapterId)}?v=2`);
+      const res = await fetch(`/api/narrate/${encodeURIComponent(chapterId)}?v=3`);
       if (!res.ok) {
         let msg = 'ساخت صدای گوینده ناموفق بود.';
         try {
