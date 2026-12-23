@@ -11870,10 +11870,6 @@ var CHAPTERS = [
 			x: 2.2,
 			y: -1.2
 		},
-		keyColor: "#FFF0D4",
-		fillColor: "#7C9CAE",
-		keyIntensity: 2.35,
-		spotWarmth: 1,
 		captions: [{
 			at: 0,
 			text: "امشب داستانِ پیامبری مهربان را می‌شنویم که هنوز در گهواره گفت: «إِنِّي عَبْدُ اللَّهِ»."
@@ -11907,10 +11903,6 @@ var CHAPTERS = [
 			x: 1.8,
 			y: -.8
 		},
-		keyColor: "#FFECCE",
-		fillColor: "#7596A8",
-		keyIntensity: 2.3,
-		spotWarmth: .96,
 		captions: [{
 			at: 0,
 			text: "سال‌ها قبل از آن شب، مریم در اتاقِ آرامِ عبادت با پاکی و عشق بزرگ می‌شد."
@@ -11944,10 +11936,6 @@ var CHAPTERS = [
 			x: 2,
 			y: -.6
 		},
-		keyColor: "#FFF3DA",
-		fillColor: "#86A8BA",
-		keyIntensity: 2.45,
-		spotWarmth: 1.05,
 		captions: [{
 			at: 0,
 			text: "مریم بزرگ‌تر شد و شبی فرشته‌ای از نور مژدهٔ فرزندی پاک و مبارک را آورد."
@@ -11981,10 +11969,6 @@ var CHAPTERS = [
 			x: 2.4,
 			y: 1
 		},
-		keyColor: "#FFE9C6",
-		fillColor: "#789BAE",
-		keyIntensity: 2.28,
-		spotWarmth: .94,
 		captions: [{
 			at: 0,
 			text: "ماه‌ها بعد، هنگامِ تولد نوزاد، مریم زیر نخل تنها بود و صدا آمد: «لَا تَحْزَنِي»."
@@ -12018,10 +12002,6 @@ var CHAPTERS = [
 			x: -1.2,
 			y: -.6
 		},
-		keyColor: "#FFF1D6",
-		fillColor: "#7696A8",
-		keyIntensity: 2.38,
-		spotWarmth: 1.02,
 		captions: [
 			{
 				at: 0,
@@ -12062,10 +12042,6 @@ var CHAPTERS = [
 			x: 2,
 			y: -.5
 		},
-		keyColor: "#FFEFD1",
-		fillColor: "#7391A4",
-		keyIntensity: 2.32,
-		spotWarmth: .98,
 		captions: [{
 			at: 0,
 			text: "سال‌ها گذشت و آن نوزاد بزرگ شد؛ خدا به او کتابِ نورانیِ انجیل را بخشید."
@@ -12099,10 +12075,6 @@ var CHAPTERS = [
 			x: 2.2,
 			y: -1.6
 		},
-		keyColor: "#FFF2D8",
-		fillColor: "#81A3B5",
-		keyIntensity: 2.42,
-		spotWarmth: 1.04,
 		captions: [
 			{
 				at: 0,
@@ -12143,10 +12115,6 @@ var CHAPTERS = [
 			x: 1.6,
 			y: -.4
 		},
-		keyColor: "#FFECD0",
-		fillColor: "#7596A8",
-		keyIntensity: 2.28,
-		spotWarmth: .96,
 		captions: [{
 			at: 0,
 			text: "با دیدن این نشانه‌ها، گروهی از دوستانِ خوب کنارِ عیسی ماندند تا کمکش کنند."
@@ -12180,10 +12148,6 @@ var CHAPTERS = [
 			x: 0,
 			y: 1.2
 		},
-		keyColor: "#FFF1D7",
-		fillColor: "#7F9FB2",
-		keyIntensity: 2.34,
-		spotWarmth: 1,
 		captions: [{
 			at: 0,
 			text: "دوستانش برای آرامشِ بیشترِ دل‌ها، خواهانِ سفره‌ای از آسمان شدند."
@@ -12217,10 +12181,6 @@ var CHAPTERS = [
 			x: 0,
 			y: -2.2
 		},
-		keyColor: "#FFF5E0",
-		fillColor: "#8FB0C2",
-		keyIntensity: 2.52,
-		spotWarmth: 1.08,
 		captions: [{
 			at: 0,
 			text: "روزی عده‌ای خواستند به او آسیب بزنند، اما خدای مهربان او را تنها نگذاشت."
@@ -12254,10 +12214,6 @@ var CHAPTERS = [
 			x: 1.4,
 			y: -.6
 		},
-		keyColor: "#FFEED0",
-		fillColor: "#7C9CAE",
-		keyIntensity: 2.26,
-		spotWarmth: .98,
 		captions: [{
 			at: 0,
 			text: "از نخلِ آرام تا گهواره و پرندهٔ گِلی؛ سه یادگاری می‌ماند: خدا، مادر، مهربانی."

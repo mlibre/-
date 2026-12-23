@@ -38,11 +38,6 @@ export interface ChapterSpec {
   accentHex: string;
   shotStart: CameraKeyframe;
   shotEnd: CameraKeyframe;
-  // Legacy lighting fields retained for compatibility
-  keyColor: string;
-  fillColor: string;
-  keyIntensity: number;
-  spotWarmth: number;
   captions: ChapterCaption[];
 }
 
@@ -66,10 +61,6 @@ export const CHAPTERS: ChapterSpec[] = [
     accentHex: '#F3C87B',
     shotStart: { scale: 1.04, x: -1.5, y: 0.6 },
     shotEnd: { scale: 1.16, x: 2.2, y: -1.2 },
-    keyColor: '#FFF0D4',
-    fillColor: '#7C9CAE',
-    keyIntensity: 2.35,
-    spotWarmth: 1.0,
     captions: [
       { at: 0, text: 'امشب داستانِ پیامبری مهربان را می‌شنویم که هنوز در گهواره گفت: «إِنِّي عَبْدُ اللَّهِ».' },
       { at: 10, text: 'حالا با هم برگردیم به سال‌ها قبل، تا مادرِ مهربانش مریم را بشناسیم.' },
@@ -94,10 +85,6 @@ export const CHAPTERS: ChapterSpec[] = [
     accentHex: '#6BC2C8',
     shotStart: { scale: 1.03, x: -2.0, y: 0.5 },
     shotEnd: { scale: 1.14, x: 1.8, y: -0.8 },
-    keyColor: '#FFECCE',
-    fillColor: '#7596A8',
-    keyIntensity: 2.3,
-    spotWarmth: 0.96,
     captions: [
       { at: 0, text: 'سال‌ها قبل از آن شب، مریم در اتاقِ آرامِ عبادت با پاکی و عشق بزرگ می‌شد.' },
       { at: 14, text: 'هر بار که زکریا به دیدنش می‌رفت، سبدی از میوهٔ تازه می‌دید که خدا فرستاده بود.' },
@@ -122,10 +109,6 @@ export const CHAPTERS: ChapterSpec[] = [
     accentHex: '#FFE4A3',
     shotStart: { scale: 1.12, x: -2.4, y: 0.4 },
     shotEnd: { scale: 1.2, x: 2.0, y: -0.6 },
-    keyColor: '#FFF3DA',
-    fillColor: '#86A8BA',
-    keyIntensity: 2.45,
-    spotWarmth: 1.05,
     captions: [
       { at: 0, text: 'مریم بزرگ‌تر شد و شبی فرشته‌ای از نور مژدهٔ فرزندی پاک و مبارک را آورد.' },
       { at: 13, text: 'وقتی مریم پرسید چگونه؟ پاسخ آمد: «هُوَ عَلَيَّ هَيِّنٌ» — برای خدا آسان است.' },
@@ -150,10 +133,6 @@ export const CHAPTERS: ChapterSpec[] = [
     accentHex: '#F29B72',
     shotStart: { scale: 1.04, x: -2.0, y: -1.0 },
     shotEnd: { scale: 1.15, x: 2.4, y: 1.0 },
-    keyColor: '#FFE9C6',
-    fillColor: '#789BAE',
-    keyIntensity: 2.28,
-    spotWarmth: 0.94,
     captions: [
       { at: 0, text: 'ماه‌ها بعد، هنگامِ تولد نوزاد، مریم زیر نخل تنها بود و صدا آمد: «لَا تَحْزَنِي».' },
       { at: 14, text: 'خدا او را تنها نگذاشت؛ چشمه‌ای زلال جوشید و نخلِ مهربان خرمای تازه ریخت.' },
@@ -178,10 +157,6 @@ export const CHAPTERS: ChapterSpec[] = [
     accentHex: '#F4C97A',
     shotStart: { scale: 1.03, x: 1.8, y: 0.6 },
     shotEnd: { scale: 1.16, x: -1.2, y: -0.6 },
-    keyColor: '#FFF1D6',
-    fillColor: '#7696A8',
-    keyIntensity: 2.38,
-    spotWarmth: 1.02,
     captions: [
       { at: 0, text: 'مریم با نوزاد به شهر برگشت؛ همسایه‌ها با تعجب به گهواره نگاه کردند.' },
       { at: 12, text: 'درست مثل اولِ قصه، نوزاد به اذنِ خدا گفت: «إِنِّي عَبْدُ اللَّهِ» — من بندهٔ خدایم.' },
@@ -207,10 +182,6 @@ export const CHAPTERS: ChapterSpec[] = [
     accentHex: '#F2C36B',
     shotStart: { scale: 1.04, x: -2.2, y: 0.3 },
     shotEnd: { scale: 1.15, x: 2.0, y: -0.5 },
-    keyColor: '#FFEFD1',
-    fillColor: '#7391A4',
-    keyIntensity: 2.32,
-    spotWarmth: 0.98,
     captions: [
       { at: 0, text: 'سال‌ها گذشت و آن نوزاد بزرگ شد؛ خدا به او کتابِ نورانیِ انجیل را بخشید.' },
       { at: 14, text: 'مردم را به مهربانی و بندگیِ خدا خواند و به آمدنِ پیامبری به نامِ احمد مژده داد.' },
@@ -235,10 +206,6 @@ export const CHAPTERS: ChapterSpec[] = [
     accentHex: '#E9956A',
     shotStart: { scale: 1.04, x: -2.0, y: 1.0 },
     shotEnd: { scale: 1.17, x: 2.2, y: -1.6 },
-    keyColor: '#FFF2D8',
-    fillColor: '#81A3B5',
-    keyIntensity: 2.42,
-    spotWarmth: 1.04,
     captions: [
       { at: 0, text: 'با گِلِ نرم پرنده‌ای می‌ساخت و به اذنِ خدا جان می‌گرفت و به آسمان پر می‌کشید.' },
       { at: 17, text: 'بیماران را هم شفا می‌داد و همیشه با فروتنی می‌گفت: همه «بِإِذْنِ اللَّهِ» است.' },
@@ -264,10 +231,6 @@ export const CHAPTERS: ChapterSpec[] = [
     accentHex: '#EFC27B',
     shotStart: { scale: 1.06, x: -1.6, y: 0.4 },
     shotEnd: { scale: 1.15, x: 1.6, y: -0.4 },
-    keyColor: '#FFECD0',
-    fillColor: '#7596A8',
-    keyIntensity: 2.28,
-    spotWarmth: 0.96,
     captions: [
       { at: 0, text: 'با دیدن این نشانه‌ها، گروهی از دوستانِ خوب کنارِ عیسی ماندند تا کمکش کنند.' },
       { at: 12, text: 'همه دست بر قلب گذاشتند: «نَحْنُ أَنْصَارُ اللَّهِ» — ما یاورانِ خداییم.' },
@@ -292,10 +255,6 @@ export const CHAPTERS: ChapterSpec[] = [
     accentHex: '#F3D492',
     shotStart: { scale: 1.04, x: 0, y: -2.0 },
     shotEnd: { scale: 1.16, x: 0, y: 1.2 },
-    keyColor: '#FFF1D7',
-    fillColor: '#7F9FB2',
-    keyIntensity: 2.34,
-    spotWarmth: 1.0,
     captions: [
       { at: 0, text: 'دوستانش برای آرامشِ بیشترِ دل‌ها، خواهانِ سفره‌ای از آسمان شدند.' },
       { at: 12, text: 'عیسی دعا کرد و سفره‌ای در نورِ طلایی فرود آمد تا نشانهٔ شکر و برکت باشد.' },
@@ -320,10 +279,6 @@ export const CHAPTERS: ChapterSpec[] = [
     accentHex: '#FFE8AD',
     shotStart: { scale: 1.04, x: 0, y: 1.8 },
     shotEnd: { scale: 1.16, x: 0, y: -2.2 },
-    keyColor: '#FFF5E0',
-    fillColor: '#8FB0C2',
-    keyIntensity: 2.52,
-    spotWarmth: 1.08,
     captions: [
       { at: 0, text: 'روزی عده‌ای خواستند به او آسیب بزنند، اما خدای مهربان او را تنها نگذاشت.' },
       { at: 14, text: 'قرآن می‌گوید: «بَلْ رَفَعَهُ اللَّهُ إِلَيْهِ» — خدا او را با آرامش بالا برد.' },
@@ -348,31 +303,11 @@ export const CHAPTERS: ChapterSpec[] = [
     accentHex: '#F5CB7F',
     shotStart: { scale: 1.03, x: -1.4, y: 0.4 },
     shotEnd: { scale: 1.12, x: 1.4, y: -0.6 },
-    keyColor: '#FFEED0',
-    fillColor: '#7C9CAE',
-    keyIntensity: 2.26,
-    spotWarmth: 0.98,
     captions: [
       { at: 0, text: 'از نخلِ آرام تا گهواره و پرندهٔ گِلی؛ سه یادگاری می‌ماند: خدا، مادر، مهربانی.' },
       { at: 15, text: 'سلام و درود بر حضرت عیسی پسرِ مریم علیه‌السلام: «سَلَامٌ عَلَيَّ».' },
     ],
   },
-];
-
-export type CameraPresetId = 'hero' | 'close' | 'aerial' | 'reading';
-
-export interface CameraPreset {
-  id: CameraPresetId;
-  label: string;
-  position: [number, number, number];
-  target: [number, number, number];
-}
-
-export const CAMERA_PRESETS: CameraPreset[] = [
-  { id: 'hero', label: 'Hero', position: [0.55, 5.15, 19.2], target: [0.0, 1.95, -0.15] },
-  { id: 'close', label: 'Stage', position: [1.15, 2.95, 10.6], target: [0.0, 1.5, 0.1] },
-  { id: 'aerial', label: 'Overview', position: [0.0, 12.6, 13.8], target: [0.0, 0.9, -0.15] },
-  { id: 'reading', label: 'Side', position: [-11.5, 4.75, 13.5], target: [0.0, 1.75, -0.1] },
 ];
 
 export function findChapterAtTime(timeSec: number): { chapter: ChapterSpec; localTime: number } {
