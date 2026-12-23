@@ -3,7 +3,7 @@
 این پروژه به شکل یک اپلیکیشن اندروید آفلاین (با Capacitor 7) آماده شده است.
 
 ## ۱. امضای دائمی (Release Keystore)
-کلید امضای دائمی (RSA-4096، قالب `PKCS12`، اعتبار ۳۰ سال) در مسیر زیر ساخته شده و **در Git ذخیره نمی‌شود** (در `.gitignore` قرار دارد):
+کلید امضای دائمی (RSA-4096، قالب `PKCS12`، اعتبار ۳۰ سال) **در Git ذخیره نمی‌شود** (پوشهٔ `android-signing/` در `.gitignore` قرار دارد تا کلید خصوصی هیچ‌وقت روی GitHub منتشر نشود). بنابراین بعد از `git pull` روی سیستم خودتان این پوشه را نخواهید دید:
 
 - فایل کلید: `android-signing/prophets-release.p12`
 - فایل Base64 برای GitHub Secrets: `android-signing/prophets-release.p12.base64.txt`
@@ -11,13 +11,13 @@
 
 > **مهم:** حتماً از پوشهٔ `android-signing/` در جای امن نسخهٔ پشتیبان نگه دارید. اگر این کلید گم شود، دیگر نمی‌توانید آپدیت جدید روی نسخهٔ نصب‌شدهٔ اپلیکیشن منتشر کنید.
 
-برای ساخت مجدد کلید در آینده:
+اگر روی سیستم خودتان این فایل را ندارید و هنوز نسخهٔ نهاییِ امضاشده را منتشر نکرده‌اید، بهترین و امن‌ترین کار این است که کلید دائمی را مستقیم روی کامپیوتر خودتان بسازید:
 ```bash
 bash scripts/generate-android-keystore.sh android-signing
 ```
 
-## ۲. ساخت خودکار APK با GitHub Actions
-فایل workflow در مسیر `.github/workflows/android-apk.yml` ساخته شده است و با هر `push` به شاخهٔ `main` یا `master` اجرا می‌شود و خروجی `.apk` را در بخش **Artifacts** قرار می‌دهد.
+## ۲. ساخت خودکار APK با GitHub Actions و انتشار در Releases
+فایل workflow در مسیر `.github/workflows/android-apk.yml` ساخته شده است و با هر `push` به شاخهٔ `main` یا `master` (با Java 21 و Node 22) اجرا می‌شود و خروجی `.apk` را هم در بخش **GitHub Releases** (به‌صورت خودکار با تگ `v1.0.<run_number>`) و هم در بخش **Artifacts** قرار می‌دهد.
 
 برای امضای دائمیِ Release APK، این ۴ مورد را در **GitHub Repository → Settings → Secrets and variables → Actions** اضافه کنید:
 
