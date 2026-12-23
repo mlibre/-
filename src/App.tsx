@@ -180,17 +180,14 @@ export default function App() {
       last = now;
 
       if (isPlayingRef.current && hasStartedRef.current) {
-        const useAudioMaster =
-          narratorEnabledRef.current &&
-          (narratorStatusRef.current === 'playing' || narratorStatusRef.current === 'loading');
-
-        if (useAudioMaster) {
-          const dur = narratorRef.current?.getDuration() || effectiveDurationRef.current;
-          if (narratorStatusRef.current === 'playing' && dur > 0) {
-            commitProgress((narratorRef.current?.getCurrentTime() || 0) / dur);
-          } else {
-            commitProgress(Math.min(0.12, progressRef.current + dt * 0.006));
+        if (narratorEnabledRef.current) {
+          if (narratorStatusRef.current === 'playing') {
+            const dur = narratorRef.current?.getDuration() || effectiveDurationRef.current;
+            if (dur > 0) {
+              commitProgress((narratorRef.current?.getCurrentTime() || 0) / dur);
+            }
           }
+          // When loading or errored, hold the progress bar strictly still until real audio plays.
         } else {
           const dur = Math.max(10, chapter.duration);
           const next = progressRef.current + dt / dur;

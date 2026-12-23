@@ -81,6 +81,11 @@ test('narrationTtsFa includes Persian/Arabic diacritics on all chapters and disa
       false,
       `found literal دنباله‌دار in ${ch.id}`,
     );
+    assert.equal(
+      /(?:^|[\s«(])(?:بِه|به)(?=$|[\s.,!؟؛»)])/.test(ch.narrationTtsFa),
+      false,
+      `found standalone بِه/به in ${ch.id} narrationTtsFa (use بِ instead)`,
+    );
   }
 });
 

@@ -5,7 +5,7 @@ import ch04 from '../assets/images/ch04_oasis_covered_v2_1797892900404.jpg';
 import ch05 from '../assets/images/ch05_cradle_covered_1797892886429.jpg';
 import ch06 from '../assets/images/ch06_prophetic_teaching_1797881573793.jpg';
 import ch07 from '../assets/images/ch07_clay_bird_miracle_1797881593895.jpg';
-import ch08 from '../assets/images/ch08_faithful_disciples_1797881595316.jpg';
+import ch08 from '../assets/images/ch08_disciples_covered_1798023688727.jpg';
 import ch09 from '../assets/images/ch09_heavenly_table_1797881596841.jpg';
 import ch10 from '../assets/images/ch10_peaceful_ascension_1797881596111.jpg';
 import ch11 from '../assets/images/ch11_lasting_memories_1797881598595.jpg';

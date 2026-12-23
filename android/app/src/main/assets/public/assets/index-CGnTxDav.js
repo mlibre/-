@@ -11838,7 +11838,7 @@ var CHAPTER_ARTWORK = {
 	s5: new URL("ch05_cradle_covered_1797892886429-DNPY4DeU.jpg", import.meta.url).href,
 	s6: new URL("ch06_prophetic_teaching_1797881573793-CuhkXYg8.jpg", import.meta.url).href,
 	s7: new URL("ch07_clay_bird_miracle_1797881593895-BnRv9zb5.jpg", import.meta.url).href,
-	s8: new URL("ch08_faithful_disciples_1797881595316-DLWcbknp.jpg", import.meta.url).href,
+	s8: new URL("ch08_disciples_covered_1798023688727-NJdIaPll.jpg", import.meta.url).href,
 	s9: new URL("ch09_heavenly_table_1797881596841-DzJbjYnR.jpg", import.meta.url).href,
 	s10: new URL("ch10_peaceful_ascension_1797881596111-Dihbh4wj.jpg", import.meta.url).href,
 	s11: new URL("ch11_lasting_memories_1797881598595-RHqv0Lfx.jpg", import.meta.url).href
@@ -11856,7 +11856,7 @@ var CHAPTERS = [
 		arabicPhrase: "إِنِّي عَبْدُ اللَّهِ",
 		arabicMeaningFa: "من بندهٔ خدایم",
 		narrationFa: "سلام دوستِ عزیز من! امشب می‌خواهیم با هم یک داستانِ قشنگ بشنویم؛ داستانِ پیامبری مهربان به نام حضرت عیسی پسرِ مریم علیه‌السلام. قصهٔ ما از شبی آرام و پرستاره آغاز می‌شود که او هنوز نوزادی در گهواره بود، اما به اذنِ خدا اولین جمله‌اش را گفت: «إِنِّي عَبْدُ اللَّهِ»؛ یعنی من بندهٔ خدایم. حالا بیا با هم برگردیم به سال‌ها قبل، تا ببینیم مادرِ مهربانش مریم چطور بزرگ شد.",
-		narrationTtsFa: "سَلام دوستِ عَزیزِ مَن! اِمْشَب می‌خواهیم با هَم یِک داسْتانِ قَشَنگ بِشْنَویم؛ داسْتانِ پَیامْبَری مِهْرَبان بِه نامِ حَضْرَتِ عیسی پِسَرِ مَرْیَم عَلَیْهِ‌السَّلام. قِصِّهٔ ما اَز شَبی آرام و پُرْسِتارِه آغاز می‌شَوَد کِه او هَنوز نُوْزادی دَر گَهْوارِه بود، اَمّا بِه اِذْنِ خُدا اَوَّلین جُمْلِه‌اَش را گُفْت: «إِنِّي عَبْدُ اللَّهِ»؛ یَعْنی مَن بَنْدِهٔ خُدایَم. حالا بِیا با هَم بَرْگَرْدیم بِه سالْها قَبْل، تا بِبینیم مادَرِ مِهْرَبانَش مَرْیَم چِطُوْر بُزُرْگ شُد.",
+		narrationTtsFa: "سَلام دوستِ عَزیزِ مَن! اِمْشَب می‌خواهیم با هَم یِک داسْتانِ قَشَنگ بِشْنَویم؛ داسْتانِ پَیامْبَری مِهْرَبان بِ نامِ حَضْرَتِ عیسی پِسَرِ مَرْیَم عَلَیْهِ‌السَّلام. قِصِّهٔ ما اَز شَبی آرام و پُرْسِتارِه آغاز می‌شَوَد کِه او هَنوز نُوْزادی دَر گَهْوارِه بود، اَمّا بِ اِذْنِ خُدا اَوَّلین جُمْلِه‌اَش را گُفْت: «إِنِّي عَبْدُ اللَّهِ»؛ یَعْنی مَن بَنْدِهٔ خُدایَم. حالا بِیا با هَم بَرْگَرْدیم بِ سالْها قَبْل، تا بِبینیم مادَرِ مِهْرَبانَش مَرْیَم چِطُوْر بُزُرْگ شُد.",
 		imageFile: "ch01_cradle_covered_1797892883081.jpg",
 		atmosphere: "lanterns",
 		accentHex: "#F3C87B",
@@ -11893,7 +11893,7 @@ var CHAPTERS = [
 		arabicPhrase: "تَقَبَّلْ مِنِّي",
 		arabicMeaningFa: "خدایا، از من بپذیر",
 		narrationFa: "سال‌ها پیش از آن شبِ گهواره، دختری پاک و مهربان به نام مریم در یک اتاقِ آرامِ عبادت بزرگ می‌شد؛ چون مادرش از خدا خواسته بود مریم همیشه نزدیکِ خانهٔ خدا بماند و او را بندگی کند. هر بار که زکریای مهربان، سرپرستِ او، به دیدنش می‌رفت، با لبخند و شگفتی کنارِ مریم سبدی از میوه‌های تازه می‌دید که خدا برایش فرستاده بود.",
-		narrationTtsFa: "سالْها پیش اَز آن شَبِ گَهْوارِه، دُخْتَری پاک و مِهْرَبان بِه نامِ مَرْیَم دَر یِک اُتاقِ آرامِ عِبادَت بُزُرْگ می‌شُد؛ چون مادَرَش اَز خُدا خواستِه بود مَرْیَم هَمیشِه نَزْدیکِ خانِهٔ خُدا بِمانَد و او را بَنْدِگی کُنَد. هَر بار کِه زَکَرِیّایِ مِهْرَبان، سَرْپَرَسْتِ او، بِه دیدَنَش می‌رَفْت، با لَبْخَنْد و شِگِفْتی کِنارِ مَرْیَم سَبَدی اَز میوِه‌هایِ تازِه می‌دید کِه خُدا بَرایَش فِرِسْتادِه بود.",
+		narrationTtsFa: "سالْها پیش اَز آن شَبِ گَهْوارِه، دُخْتَری پاک و مِهْرَبان بِ نامِ مَرْیَم دَر یِک اُتاقِ آرامِ عِبادَت بُزُرْگ می‌شُد؛ چون مادَرَش اَز خُدا خواستِه بود مَرْیَم هَمیشِه نَزْدیکِ خانِهٔ خُدا بِمانَد و او را بَنْدِگی کُنَد. هَر بار کِه زَکَرِیّایِ مِهْرَبان، سَرْپَرَسْتِ او، بِ دیدَنَش می‌رَفْت، با لَبْخَنْد و شِگِفْتی کِنارِ مَرْیَم سَبَدی اَز میوِه‌هایِ تازِه می‌دید کِه خُدا بَرایَش فِرِسْتادِه بود.",
 		imageFile: "ch02_sanctuary_covered_1797892881917.jpg",
 		atmosphere: "sunbeams",
 		accentHex: "#6BC2C8",
@@ -11930,7 +11930,7 @@ var CHAPTERS = [
 		arabicPhrase: "هُوَ عَلَيَّ هَيِّنٌ",
 		arabicMeaningFa: "این کار برای من آسان است",
 		narrationFa: "مریم در همان خانهٔ آرام بزرگ‌تر شد، تا اینکه یک شبِ ساکت و پرستاره، فرشته‌ای از نورِ پاک به سویش آمد. فرشته خبرِ خوشی آورد و گفت: مریم جان! خداوند می‌خواهد به تو فرزندی پاک و مبارک ببخشد که پیامبر می‌شود. مریم با تعجب پرسید: این کار چگونه می‌شود؟ و فرشته با آرامش گفت: «هُوَ عَلَيَّ هَيِّنٌ»؛ یعنی برای خدایی که ستاره‌ها را آفریده، این کار خیلی آسان است.",
-		narrationTtsFa: "مَرْیَم دَر هَمان خانِهٔ آرام بُزُرْگْتَر شُد، تا اینْکِه یِک شَبِ ساکِت و پُرْسِتارِه، فِرِشْتِه‌ای اَز نورِ پاک بِه سویَش آمَد. فِرِشْتِه خَبَرِ خُوشی آوَرْد و گُفْت: مَرْیَم جان! خُداوَنْد می‌خواهَد بِه تُو فَرْزَنْدی پاک و مُبارَک بِبَخْشَد کِه پَیامْبَر می‌شَوَد. مَرْیَم با تَعَجُّب پُرْسید: این کار چِگونِه می‌شَوَد؟ و فِرِشْتِه با آرامِش گُفْت: «هُوَ عَلَيَّ هَيِّنٌ»؛ یَعْنی بَرایِ خُدایی کِه سِتارِه‌ها را آفَریدِه، این کار خِیْلی آسان اَسْت.",
+		narrationTtsFa: "مَرْیَم دَر هَمان خانِهٔ آرام بُزُرْگْتَر شُد، تا اینْکِه یِک شَبِ ساکِت و پُرْسِتارِه، فِرِشْتِه‌ای اَز نورِ پاک بِ سویَش آمَد. فِرِشْتِه خَبَرِ خُوشی آوَرْد و گُفْت: مَرْیَم جان! خُداوَنْد می‌خواهَد بِ تُو فَرْزَنْدی پاک و مُبارَک بِبَخْشَد کِه پَیامْبَر می‌شَوَد. مَرْیَم با تَعَجُّب پُرْسید: این کار چِگونِه می‌شَوَد؟ و فِرِشْتِه با آرامِش گُفْت: «هُوَ عَلَيَّ هَيِّنٌ»؛ یَعْنی بَرایِ خُدایی کِه سِتارِه‌ها را آفَریدِه، این کار خِیْلی آسان اَسْت.",
 		imageFile: "ch03_annunciation_covered_1797892883678.jpg",
 		atmosphere: "stars",
 		accentHex: "#FFE4A3",
@@ -11967,7 +11967,7 @@ var CHAPTERS = [
 		arabicPhrase: "لَا تَحْزَنِي",
 		arabicMeaningFa: "غصه نخور",
 		narrationFa: "ماه‌ها گذشت و وقتِ به دنیا آمدنِ نوزاد رسید. مریم برای اینکه جایی آرام و خلوت باشد، به زیرِ یک نخلِ بلند رفت و چون تنها بود کمی خسته و غمگین شد. اما خدای مهربان او را تنها نگذاشت! صدایی آرام به او دلداری داد: «لَا تَحْزَنِي»؛ یعنی غصه نخور مریم! همان‌جا چشمهٔ آبی زلال کنارِ پایش جوشید و نخلِ مهربان خرمای تازه و شیرین برایش فروریخت.",
-		narrationTtsFa: "ماه‌ها گُذَشْت و وَقْتِ بِه دُنْیا آمَدَنِ نُوْزاد رَسید. مَرْیَم بَرایِ اینْکِه جایی آرام و خَلْوَت باشَد، بِه زیرِ یِک نَخْلِ بُلَنْد رَفْت و چون تَنْها بود کَمی خَسْتِه و غَمْگین شُد. اَمّا خُدایِ مِهْرَبان او را تَنْها نَگُذاشْت! صِدایی آرام بِه او دِلْداری داد: «لَا تَحْزَنِي»؛ یَعْنی غُصِّه نَخُور مَرْیَم! هَمانْجا چِشْمِهٔ آبی زُلال کِنارِ پایَش جوشید و نَخْلِ مِهْرَبان خُرْمایِ تازِه و شیرین بَرایَش فُروریخْت.",
+		narrationTtsFa: "ماه‌ها گُذَشْت و وَقْتِ بِ دُنْیا آمَدَنِ نُوْزاد رَسید. مَرْیَم بَرایِ اینْکِه جایی آرام و خَلْوَت باشَد، بِ زیرِ یِک نَخْلِ بُلَنْد رَفْت و چون تَنْها بود کَمی خَسْتِه و غَمْگین شُد. اَمّا خُدایِ مِهْرَبان او را تَنْها نَگُذاشْت! صِدایی آرام بِ او دِلْداری داد: «لَا تَحْزَنِي»؛ یَعْنی غُصِّه نَخُور مَرْیَم! هَمانْجا چِشْمِهٔ آبی زُلال کِنارِ پایَش جوشید و نَخْلِ مِهْرَبان خُرْمایِ تازِه و شیرین بَرایَش فُروریخْت.",
 		imageFile: "ch04_oasis_covered_v2_1797892900404.jpg",
 		atmosphere: "oasis",
 		accentHex: "#F29B72",
@@ -12004,7 +12004,7 @@ var CHAPTERS = [
 		arabicPhrase: "وَجَعَلَنِي نَبِيّاً",
 		arabicMeaningFa: "و مرا پیامبر قرار داد",
 		narrationFa: "حالا که نوزاد به سلامت به دنیا آمده بود، مریم او را آرام در آغوش گرفت و به شهرش برگشت. همسایه‌ها که تا به حال ندیده بودند نوزادی بدونِ پدر به دنیا بیاید، با تعجب دورش جمع شدند. مریم با لبخند و آرامش به گهواره اشاره کرد. یادت هست اولِ قصه چه گفتیم؟ درست همین لحظه بود که نوزاد به اذنِ خدا زبان گشود و گفت: من بندهٔ خدایم؛ خدا مرا پیامبر کرده و سفارش کرده با مادرم مهربان باشم.",
-		narrationTtsFa: "حالا کِه نُوْزاد بِه سَلامَت بِه دُنْیا آمَدِه بود، مَرْیَم او را آرام دَر آغوش گِرِفْت و بِه شَهْرَش بَرْگَشْت. هَمْسایِه‌ها کِه تا بِه حال نَدیدِه بودَند نُوْزادی بِدونِ پِدَر بِه دُنْیا بِیایَد، با تَعَجُّب دَوْرَش جَمْع شُدَند. مَرْیَم با لَبْخَنْد و آرامِش بِه گَهْوارِه اِشارِه کَرْد. یادَت هَسْت اَوَّلِ قِصِّه چِه گُفْتیم؟ دُرُسْت هَمین لَحْظِه بود کِه نُوْزاد بِه اِذْنِ خُدا زَبان گُشود و گُفْت: مَن بَنْدِهٔ خُدایَم؛ خُدا مَرا پَیامْبَر کَرْدِه و سِفارِش کَرْدِه با مادَرَم مِهْرَبان باشَم.",
+		narrationTtsFa: "حالا کِه نُوْزاد بِ سَلامَت بِ دُنْیا آمَدِه بود، مَرْیَم او را آرام دَر آغوش گِرِفْت و بِ شَهْرَش بَرْگَشْت. هَمْسایِه‌ها کِه تا بِ حال نَدیدِه بودَند نُوْزادی بِدونِ پِدَر بِ دُنْیا بِیایَد، با تَعَجُّب دَوْرَش جَمْع شُدَند. مَرْیَم با لَبْخَنْد و آرامِش بِ گَهْوارِه اِشارِه کَرْد. یادَت هَسْت اَوَّلِ قِصِّه چِه گُفْتیم؟ دُرُسْت هَمین لَحْظِه بود کِه نُوْزاد بِ اِذْنِ خُدا زَبان گُشود و گُفْت: مَن بَنْدِهٔ خُدایَم؛ خُدا مَرا پَیامْبَر کَرْدِه و سِفارِش کَرْدِه با مادَرَم مِهْرَبان باشَم.",
 		imageFile: "ch05_cradle_covered_1797892886429.jpg",
 		atmosphere: "petals",
 		accentHex: "#F4C97A",
@@ -12048,7 +12048,7 @@ var CHAPTERS = [
 		arabicPhrase: "اسْمُهُ أَحْمَدُ",
 		arabicMeaningFa: "مژدهٔ پیامبر مهربان پسین",
 		narrationFa: "پس از آن روزِ شگفت‌انگیز، فصل‌ها و سال‌ها گذشت و آن نوزادِ کوچک بزرگ شد و شد پیامبری آرام و دلسوز. خدا به او کتابی نورانی به نام انجیل داد تا به مردم بگوید: فقط خدای یگانه را بپرستید، همدیگر را ببخشید و با همه مهربان باشید. بچه‌ها و بزرگ‌ترها کنارِ درختانِ زیتون می‌نشستند و با شوق گوش می‌دادند. او مژده هم داد که پس از خودش، پیامبرِ مهربانِ دیگری به نام احمد خواهد آمد.",
-		narrationTtsFa: "پَس اَز آن روزِ شِگِفْت‌اَنْگیز، فَصْلْها و سالْها گُذَشْت و آن نُوْزادِ کوچَک بُزُرْگ شُد و شُد پَیامْبَری آرام و دِلْسوز. خُدا بِه او کِتابی نورانی بِه نامِ اِنْجیل داد تا بِه مَرْدُم بِگویَد: فَقَط خُدایِ یِگانِه را بِپَرَسْتید، هَمْدیگَر را بِبَخْشید و با هَمِه مِهْرَبان باشید. بَچِّه‌ها و بُزُرْگْتَرها کِنارِ دِرَخْتانِ زَیْتون می‌نِشَسْتَند و با شَوْق گوش می‌دادَند. او مُژْدِه هَم داد کِه پَس اَز خُودَش، پَیامْبَرِ مِهْرَبانِ دیگَری بِه نامِ اَحْمَد خواهَد آمَد.",
+		narrationTtsFa: "پَس اَز آن روزِ شِگِفْت‌اَنْگیز، فَصْلْها و سالْها گُذَشْت و آن نُوْزادِ کوچَک بُزُرْگ شُد و شُد پَیامْبَری آرام و دِلْسوز. خُدا بِ او کِتابی نورانی بِ نامِ اِنْجیل داد تا بِ مَرْدُم بِگویَد: فَقَط خُدایِ یِگانِه را بِپَرَسْتید، هَمْدیگَر را بِبَخْشید و با هَمِه مِهْرَبان باشید. بَچِّه‌ها و بُزُرْگْتَرها کِنارِ دِرَخْتانِ زَیْتون می‌نِشَسْتَند و با شَوْق گوش می‌دادَند. او مُژْدِه هَم داد کِه پَس اَز خُودَش، پَیامْبَرِ مِهْرَبانِ دیگَری بِ نامِ اَحْمَد خواهَد آمَد.",
 		imageFile: "ch06_prophetic_teaching_1797881573793.jpg",
 		atmosphere: "sunbeams",
 		accentHex: "#F2C36B",
@@ -12085,7 +12085,7 @@ var CHAPTERS = [
 		arabicPhrase: "بِإِذْنِ اللَّهِ",
 		arabicMeaningFa: "همه به اجازهٔ خدا",
 		narrationFa: "عیسی فقط حرف‌های زیبا نمی‌زد؛ خدای مهربان به او اجازه داد کارهای شگفت‌انگیزی هم نشان دهد تا دلِ مردم مطمئن‌تر شود. وقتی بچه‌ها دورش جمع می‌شدند، از گِلِ نرم شکلِ یک پرندهٔ کوچک می‌ساخت و به اذنِ خدا در آن می‌دمید؛ پرنده جان می‌گرفت و جلوی چشمانِ شادِ بچه‌ها به سوی آسمان پر می‌کشید! او بیماران را هم شفا می‌داد و همیشه می‌گفت: همهٔ این‌ها فقط به اذنِ خداست.",
-		narrationTtsFa: "عیسی فَقَط حَرْفْهایِ زیبا نِمی‌زَد؛ خُدایِ مِهْرَبان بِه او اِجازِه داد کارْهایِ شِگِفْت‌اَنْگیزی هَم نِشان دَهَد تا دِلِ مَرْدُم مُطْمَئِنْتَر شَوَد. وَقْتی بَچِّه‌ها دَوْرَش جَمْع می‌شُدَند، اَز گِلِ نَرْم شِکْلِ یِک پَرَنْدِهٔ کوچَک می‌ساخْت و بِه اِذْنِ خُدا دَر آن می‌دَمید؛ پَرَنْدِه جان می‌گِرِفْت و جِلُویِ چَشْمانِ شادِ بَچِّه‌ها بِه سویِ آسِمان پَر می‌کِشید! او بیماران را هَم شِفا می‌داد و هَمیشِه می‌گُفْت: هَمِهٔ این‌ها فَقَط بِه اِذْنِ خُداسْت.",
+		narrationTtsFa: "عیسی فَقَط حَرْفْهایِ زیبا نِمی‌زَد؛ خُدایِ مِهْرَبان بِ او اِجازِه داد کارْهایِ شِگِفْت‌اَنْگیزی هَم نِشان دَهَد تا دِلِ مَرْدُم مُطْمَئِنْتَر شَوَد. وَقْتی بَچِّه‌ها دَوْرَش جَمْع می‌شُدَند، اَز گِلِ نَرْم شِکْلِ یِک پَرَنْدِهٔ کوچَک می‌ساخْت و بِ اِذْنِ خُدا دَر آن می‌دَمید؛ پَرَنْدِه جان می‌گِرِفْت و جِلُویِ چَشْمانِ شادِ بَچِّه‌ها بِ سویِ آسِمان پَر می‌کِشید! او بیماران را هَم شِفا می‌داد و هَمیشِه می‌گُفْت: هَمِهٔ این‌ها فَقَط بِ اِذْنِ خُداسْت.",
 		imageFile: "ch07_clay_bird_miracle_1797881593895.jpg",
 		atmosphere: "petals",
 		accentHex: "#E9956A",
@@ -12129,8 +12129,8 @@ var CHAPTERS = [
 		arabicPhrase: "نَحْنُ أَنْصَارُ اللَّهِ",
 		arabicMeaningFa: "ما یاورانِ خداییم",
 		narrationFa: "با دیدنِ این همه مهربانی و نشانهٔ قشنگ، گروهی از آدم‌های خوب دوست داشتند همیشه کنارِ عیسی بمانند و کمکش کنند. یک عصرِ روشن زیرِ طاق‌های زیتون، عیسی به این دوستانِ مهربان نگاه کرد و پرسید: چه کسانی در راهِ خدا یاورِ من‌اند؟ همه دست بر قلبشان گذاشتند و یک‌صدا گفتند: «نَحْنُ أَنْصَارُ اللَّهِ»؛ یعنی ما یاورانِ خداییم و کنارت می‌مانیم.",
-		narrationTtsFa: "با دیدَنِ این هَمِه مِهْرَبانی و نِشانِهٔ قَشَنگ، گُروهی اَز آدَمْهایِ خوب دوستْ داشْتَند هَمیشِه کِنارِ عیسی بِمانَند و کُمَکَش کُنَند. یِک عَصْرِ رَوْشَن زیرِ طاقْهایِ زَیْتون، عیسی بِه این دوسْتانِ مِهْرَبان نِگاه کَرْد و پُرْسید: چِه کَسانی دَر راهِ خُدا یاوَرِ مَن‌اَند؟ هَمِه دَسْت بَر قَلْبِشان گُذاشْتَند و یِک‌صِدا گُفْتَند: «نَحْنُ أَنْصَارُ اللَّهِ»؛ یَعْنی ما یاوَرانِ خُداییم و کِنارَت می‌مانیم.",
-		imageFile: "ch08_faithful_disciples_1797881595316.jpg",
+		narrationTtsFa: "با دیدَنِ این هَمِه مِهْرَبانی و نِشانِهٔ قَشَنگ، گُروهی اَز آدَمْهایِ خوب دوستْ داشْتَند هَمیشِه کِنارِ عیسی بِمانَند و کُمَکَش کُنَند. یِک عَصْرِ رَوْشَن زیرِ طاقْهایِ زَیْتون، عیسی بِ این دوسْتانِ مِهْرَبان نِگاه کَرْد و پُرْسید: چِه کَسانی دَر راهِ خُدا یاوَرِ مَن‌اَند؟ هَمِه دَسْت بَر قَلْبِشان گُذاشْتَند و یِک‌صِدا گُفْتَند: «نَحْنُ أَنْصَارُ اللَّهِ»؛ یَعْنی ما یاوَرانِ خُداییم و کِنارَت می‌مانیم.",
+		imageFile: "ch08_disciples_covered_1798023688727.jpg",
 		atmosphere: "lanterns",
 		accentHex: "#EFC27B",
 		shotStart: {
@@ -12166,7 +12166,7 @@ var CHAPTERS = [
 		arabicPhrase: "مَائِدَةً مِنَ السَّمَاءِ",
 		arabicMeaningFa: "سفره‌ای از آسمان",
 		narrationFa: "آن دوستانِ همدل به حرف‌های عیسی ایمان آورده بودند. یک شبِ پرستاره، با ادب از او خواستند: آیا می‌شود دعا کنی خدا سفره‌ای از آسمان بفرستد تا دل‌هایمان آرام‌تر و شادتر شود و همیشه شکرگزار باشیم؟ عیسی دست به دعا برداشت و همان موقع، در سکوت و نورِ طلایی، سفره‌ای آرام از آسمان فرود آمد تا نشانهٔ برکت و محبتِ خدا باشد.",
-		narrationTtsFa: "آن دوسْتانِ هَمْدِل بِه حَرْفْهایِ عیسی ایمان آوَرْدِه بودَند. یِک شَبِ پُرْسِتارِه، با اَدَب اَز او خواستَند: آیا می‌شَوَد دُعا کُنی خُدا سُفْرِه‌ای اَز آسِمان بِفِرِسْتَد تا دِلْهایِمان آرامْتَر و شادْتَر شَوَد و هَمیشِه شُکْرْگُزار باشیم؟ عیسی دَسْت بِه دُعا بَرْداشْت و هَمان مَوْقِع، دَر سُکوت و نورِ طَلایی، سُفْرِه‌ای آرام اَز آسِمان فُرود آمَد تا نِشانِهٔ بَرَکَت و مَحَبَّتِ خُدا باشَد.",
+		narrationTtsFa: "آن دوسْتانِ هَمْدِل بِ حَرْفْهایِ عیسی ایمان آوَرْدِه بودَند. یِک شَبِ پُرْسِتارِه، با اَدَب اَز او خواستَند: آیا می‌شَوَد دُعا کُنی خُدا سُفْرِه‌ای اَز آسِمان بِفِرِسْتَد تا دِلْهایِمان آرامْتَر و شادْتَر شَوَد و هَمیشِه شُکْرْگُزار باشیم؟ عیسی دَسْت بِ دُعا بَرْداشْت و هَمان مَوْقِع، دَر سُکوت و نورِ طَلایی، سُفْرِه‌ای آرام اَز آسِمان فُرود آمَد تا نِشانِهٔ بَرَکَت و مَحَبَّتِ خُدا باشَد.",
 		imageFile: "ch09_heavenly_table_1797881596841.jpg",
 		atmosphere: "stars",
 		accentHex: "#F3D492",
@@ -12203,7 +12203,7 @@ var CHAPTERS = [
 		arabicPhrase: "بَلْ رَفَعَهُ اللَّهُ",
 		arabicMeaningFa: "خدا او را به سوی خود بالا برد",
 		narrationFa: "البته همه مثلِ آن دوستانِ خوب مهربان نبودند. یک روز عده‌ای که دوست نداشتند مردم به حرف‌های عیسی گوش بدهند، خواستند به او آسیب برسانند. اما نگران نباش! خدای مهربان هیچ‌وقت پیامبرش را تنها نمی‌گذارد. بی‌هیچ ترس و هراسی، پرتوهای طلایی ابرها را شکافت و قرآن با آرامش به ما می‌گوید: «بَلْ رَفَعَهُ اللَّهُ إِلَيْهِ»؛ یعنی خدا او را با عزت و آرامش به سوی خودش بالا برد.",
-		narrationTtsFa: "اَلْبَتِّه هَمِه مِثْلِ آن دوسْتانِ خوب مِهْرَبان نَبودَند. یِک روز عِدِّه‌ای کِه دوستْ نَداشْتَند مَرْدُم بِه حَرْفْهایِ عیسی گوش بِدَهَند، خواستَند بِه او آسیب بِرِسانَند. اَمّا نِگَران نَباش! خُدایِ مِهْرَبان هیچْ‌وَقْت پَیامْبَرَش را تَنْها نِمی‌گُذارَد. بی‌هیچ تَرْس و هَراسی، پَرْتُوهایِ طَلایی اَبْرها را شِکافْت و قُرْآن با آرامِش بِه ما می‌گویَد: «بَلْ رَفَعَهُ اللَّهُ إِلَيْهِ»؛ یَعْنی خُدا او را با عِزَّت و آرامِش بِه سویِ خُودَش بالا بُرْد.",
+		narrationTtsFa: "اَلْبَتِّه هَمِه مِثْلِ آن دوسْتانِ خوب مِهْرَبان نَبودَند. یِک روز عِدِّه‌ای کِه دوستْ نَداشْتَند مَرْدُم بِ حَرْفْهایِ عیسی گوش بِدَهَند، خواستَند بِ او آسیب بِرِسانَند. اَمّا نِگَران نَباش! خُدایِ مِهْرَبان هیچْ‌وَقْت پَیامْبَرَش را تَنْها نِمی‌گُذارَد. بی‌هیچ تَرْس و هَراسی، پَرْتُوهایِ طَلایی اَبْرها را شِکافْت و قُرْآن با آرامِش بِ ما می‌گویَد: «بَلْ رَفَعَهُ اللَّهُ إِلَيْهِ»؛ یَعْنی خُدا او را با عِزَّت و آرامِش بِ سویِ خُودَش بالا بُرْد.",
 		imageFile: "ch10_peaceful_ascension_1797881596111.jpg",
 		atmosphere: "ascension",
 		accentHex: "#FFE8AD",
@@ -12240,7 +12240,7 @@ var CHAPTERS = [
 		arabicPhrase: "سَلَامٌ عَلَيَّ",
 		arabicMeaningFa: "سلام و درود بر حضرت عیسی",
 		narrationFa: "دیدی چه قصهٔ قشنگ و زیبایی بود؟ از مادرِ مهربانش مریم و نخلِ آرام، تا گهواره‌ای که سخن گفت، پرندهٔ کوچولویِ گِلی که پرواز کرد، و دوستانی که زیرِ ستاره‌ها جمع شدند! حالا که کتابِ قصه‌مان بسته می‌شود، سه یادگاریِ قشنگ همیشه در دلِ ما می‌ماند: بندگیِ خدای یگانه، مهرِ بی‌اندازه به مادر، و مهربانی با همه. سلام و درود بر حضرت عیسی پسرِ مریم علیه‌السلام. شبِ شما به‌خیر و پر از آرامش.",
-		narrationTtsFa: "دیدی چِه قِصِّهٔ قَشَنگ و زیبایی بود؟ اَز مادَرِ مِهْرَبانَش مَرْیَم و نَخْلِ آرام، تا گَهْوارِه‌ای کِه سُخَن گُفْت، پَرَنْدِهٔ کوچولویِ گِلی کِه پَرْواز کَرْد، و دوسْتانی کِه زیرِ سِتارِه‌ها جَمْع شُدَند! حالا کِه کِتابِ قِصِّه‌مان بَسْتِه می‌شَوَد، سِه یادِگاریِ قَشَنگ هَمیشِه دَر دِلِ ما می‌مانَد: بَنْدِگیِ خُدایِ یِگانِه، مِهْرِ بی‌اَنْدازِه بِه مادَر، و مِهْرَبانی با هَمِه. سَلام و دُرود بَر حَضْرَتِ عیسی پِسَرِ مَرْیَم عَلَیْهِ‌السَّلام. شَبِ شُما بِخَیْر و پُرْ اَز آرامِش.",
+		narrationTtsFa: "دیدی چِه قِصِّهٔ قَشَنگ و زیبایی بود؟ اَز مادَرِ مِهْرَبانَش مَرْیَم و نَخْلِ آرام، تا گَهْوارِه‌ای کِه سُخَن گُفْت، پَرَنْدِهٔ کوچولویِ گِلی کِه پَرْواز کَرْد، و دوسْتانی کِه زیرِ سِتارِه‌ها جَمْع شُدَند! حالا کِه کِتابِ قِصِّه‌مان بَسْتِه می‌شَوَد، سِه یادِگاریِ قَشَنگ هَمیشِه دَر دِلِ ما می‌مانَد: بَنْدِگیِ خُدایِ یِگانِه، مِهْرِ بی‌اَنْدازِه بِ مادَر، و مِهْرَبانی با هَمِه. سَلام و دُرود بَر حَضْرَتِ عیسی پِسَرِ مَرْیَم عَلَیْهِ‌السَّلام. شَبِ شُما بِخَیْر و پُرْ اَز آرامِش.",
 		imageFile: "ch11_lasting_memories_1797881598595.jpg",
 		atmosphere: "lanterns",
 		accentHex: "#F5CB7F",
@@ -12510,7 +12510,7 @@ function CinemaOverlay({ chapter, chapterIndex, progress, effectiveDuration, has
 			}),
 			!hasEnded && narratorEnabled && (narratorStatus === "loading" || narratorStatus === "error") && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: "pointer-events-auto mx-auto mb-2 flex items-center gap-2.5 rounded-full border border-[#f3d89f]/30 bg-[#140e0b]/78 px-4 py-1.5 text-xs text-[#f8e9cb] shadow-lg backdrop-blur-md",
-				children: narratorStatus === "loading" ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, { className: "h-3.5 w-3.5 animate-spin text-[#f3c87b]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "در حال آماده‌سازی صدای گرم گوینده…" })] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+				children: narratorStatus === "loading" ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(LoaderCircle, { className: "h-3.5 w-3.5 animate-spin text-[#f3c87b]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "در حال بارگذاری صدای فصل…" })] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 					className: "text-[#f7b29e]",
 					children: narratorError || "خطا در پخش صدای گوینده"
 				}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -13031,46 +13031,57 @@ var STORIES = [
 ];
 // src/story/narrator.ts
 var STORAGE_KEY = "prophets_narrator_voice";
-var VOICE_OPTIONS = [{
-	id: "elevenlabs",
-	labelFa: "صدای گرم راوی (ElevenLabs)",
-	descriptionFa: "گویندهٔ یکدست و آرام برای همهٔ فصل‌ها",
-	offlineCountFa: "۱۱ از ۱۱ فصل کاملاً آفلاین",
-	bundledChapters: /* @__PURE__ */ new Set([
-		"s1",
-		"s2",
-		"s3",
-		"s4",
-		"s5",
-		"s6",
-		"s7",
-		"s8",
-		"s9",
-		"s10",
-		"s11"
-	])
-}, {
-	id: "gemini",
-	labelFa: "صدای گویندهٔ فارسی (Gemini)",
-	descriptionFa: "نسخهٔ اولیه با لحن قصه‌گوی ملایم",
-	offlineCountFa: "۹ از ۱۱ فصل آفلاین (فصل ۱۰ و ۱۱ ناقص)",
-	bundledChapters: /* @__PURE__ */ new Set([
-		"s1",
-		"s2",
-		"s3",
-		"s4",
-		"s5",
-		"s6",
-		"s7",
-		"s8",
-		"s9"
-	])
-}];
-var DEFAULT_VOICE_ID = "elevenlabs";
+var ALL_ELEVEN = /* @__PURE__ */ new Set([
+	"s1",
+	"s2",
+	"s3",
+	"s4",
+	"s5",
+	"s6",
+	"s7",
+	"s8",
+	"s9",
+	"s10",
+	"s11"
+]);
+var VOICE_OPTIONS = [
+	{
+		id: "elevenlabs-female",
+		labelFa: "صدای خانم راوی (ElevenLabs)",
+		descriptionFa: "گویندهٔ گرم و آرام با اصلاح تلفظ «بِ»",
+		offlineCountFa: "۱۱ از ۱۱ فصل کاملاً آفلاین",
+		bundledChapters: ALL_ELEVEN
+	},
+	{
+		id: "elevenlabs",
+		labelFa: "صدای آقای راوی (ElevenLabs)",
+		descriptionFa: "گویندهٔ مرد با لحن قصه‌گوی ملایم",
+		offlineCountFa: "۱۱ از ۱۱ فصل کاملاً آفلاین",
+		bundledChapters: ALL_ELEVEN
+	},
+	{
+		id: "gemini",
+		labelFa: "صدای گویندهٔ فارسی (Gemini)",
+		descriptionFa: "نسخهٔ اولیه با لحن قصه‌گوی ملایم",
+		offlineCountFa: "۹ از ۱۱ فصل آفلاین (فصل ۱۰ و ۱۱ ناقص)",
+		bundledChapters: /* @__PURE__ */ new Set([
+			"s1",
+			"s2",
+			"s3",
+			"s4",
+			"s5",
+			"s6",
+			"s7",
+			"s8",
+			"s9"
+		])
+	}
+];
+var DEFAULT_VOICE_ID = "elevenlabs-female";
 function getSavedVoiceId() {
 	try {
 		const raw = window.localStorage.getItem(STORAGE_KEY);
-		if (raw === "elevenlabs" || raw === "gemini") return raw;
+		if (raw === "elevenlabs-female" || raw === "elevenlabs" || raw === "gemini") return raw;
 	} catch {}
 	return DEFAULT_VOICE_ID;
 }
@@ -13084,12 +13095,11 @@ function getVoiceOption(voice) {
 }
 var StorybookNarrator = class {
 	constructor(callbacks = {}, storyId = "isa", voiceId = DEFAULT_VOICE_ID) {
-		this.urlCache = /* @__PURE__ */ new Map();
-		this.blobUrls = /* @__PURE__ */ new Set();
-		this.fetchInFlight = /* @__PURE__ */ new Map();
 		this.activeChapterId = null;
+		this.activeSourceKey = null;
 		this.muted = false;
 		this.status = "idle";
+		this.loadingTimer = null;
 		this.disposed = false;
 		this.callbacks = callbacks;
 		this.storyId = storyId;
@@ -13101,130 +13111,139 @@ var StorybookNarrator = class {
 			const dur = Number.isFinite(this.audio.duration) && this.audio.duration > 0 ? this.audio.duration : 0;
 			this.callbacks.onProgress?.(this.audio.currentTime || 0, dur);
 		});
+		this.audio.addEventListener("loadedmetadata", () => {
+			if (this.disposed) return;
+			const dur = Number.isFinite(this.audio.duration) && this.audio.duration > 0 ? this.audio.duration : 0;
+			if (dur > 0) this.callbacks.onProgress?.(this.audio.currentTime || 0, dur);
+		});
 		this.audio.addEventListener("ended", () => {
 			if (this.disposed) return;
+			this.clearLoadingTimer();
 			this.setStatus("idle");
 			this.callbacks.onEnded?.();
 		});
 		this.audio.addEventListener("playing", () => {
 			if (this.disposed) return;
+			this.clearLoadingTimer();
 			this.setStatus("playing");
 		});
 		this.audio.addEventListener("pause", () => {
 			if (this.disposed) return;
+			this.clearLoadingTimer();
 			if (this.status === "playing") this.setStatus("paused");
 		});
 		this.audio.addEventListener("error", () => {
 			if (this.disposed) return;
-			this.setStatus("error", "خطا در پخش صدای گوینده");
+			if (!this.activeChapterId) return;
+			this.clearLoadingTimer();
+			this.setStatus("error", "خطا در پخش فایل صوتی این فصل");
 		});
+	}
+	clearLoadingTimer() {
+		if (this.loadingTimer !== null) {
+			window.clearTimeout(this.loadingTimer);
+			this.loadingTimer = null;
+		}
 	}
 	setStatus(next, error) {
 		this.status = next;
 		this.callbacks.onStatusChange?.(next, error);
 	}
-	cacheKey(chapterId) {
-		return `${this.voiceId}:${chapterId}`;
+	getChapterSource(chapterId, voice) {
+		if (getVoiceOption(voice).bundledChapters.has(chapterId)) return {
+			url: `./audio/${encodeURIComponent(this.storyId)}/${encodeURIComponent(voice)}/${encodeURIComponent(chapterId)}.mp3`,
+			offline: true
+		};
+		if (voice === "gemini") return {
+			url: `/api/narrate/${encodeURIComponent(chapterId)}?v=6`,
+			offline: false
+		};
+		return null;
 	}
 	setVoice(voiceId) {
 		if (this.voiceId === voiceId) return;
 		this.voiceId = voiceId;
-		this.audio.pause();
-		this.audio.src = "";
-		this.activeChapterId = null;
-		this.setStatus("idle");
-	}
-	async tryLoadOffline(chapterId, voice) {
-		if (!getVoiceOption(voice).bundledChapters.has(chapterId)) return null;
-		const localUrl = `./audio/${encodeURIComponent(this.storyId)}/${encodeURIComponent(voice)}/${encodeURIComponent(chapterId)}.mp3`;
-		try {
-			const res = await fetch(localUrl);
-			if (!res.ok) return null;
-			if ((res.headers.get("content-type") || "").includes("text/html")) return null;
-			const blob = await res.blob();
-			if (blob.size < 1e3) return null;
-			const objUrl = URL.createObjectURL(blob);
-			this.blobUrls.add(objUrl);
-			return objUrl;
-		} catch {
-			return null;
-		}
-	}
-	async ensureLoaded(chapterId) {
-		const voice = this.voiceId;
-		const key = this.cacheKey(chapterId);
-		const cached = this.urlCache.get(key);
-		if (cached) return cached;
-		const pending = this.fetchInFlight.get(key);
-		if (pending) return pending;
-		const promise = (async () => {
-			const offlineUrl = await this.tryLoadOffline(chapterId, voice);
-			if (offlineUrl) {
-				this.urlCache.set(key, offlineUrl);
-				return offlineUrl;
-			}
-			if (voice === "gemini") {
-				const res = await fetch(`/api/narrate/${encodeURIComponent(chapterId)}?v=5`);
-				if (res.ok) {
-					const blob = await res.blob();
-					const objUrl = URL.createObjectURL(blob);
-					this.blobUrls.add(objUrl);
-					this.urlCache.set(key, objUrl);
-					return objUrl;
-				}
-			}
-			throw new Error("فایل صوتی این فصل برای گویندهٔ انتخاب‌شده هنوز ذخیره نشده است.");
-		})();
-		this.fetchInFlight.set(key, promise);
-		try {
-			return await promise;
-		} finally {
-			this.fetchInFlight.delete(key);
-		}
+		this.stop();
+		this.activeSourceKey = null;
 	}
 	preload(chapterId) {
-		const key = this.cacheKey(chapterId);
-		if (this.urlCache.has(key) || this.fetchInFlight.has(key)) return;
-		this.ensureLoaded(chapterId).catch(() => {});
+		const src = this.getChapterSource(chapterId, this.voiceId);
+		if (!src || !src.offline) return;
+		const link = new Audio();
+		link.preload = "auto";
+		link.src = src.url;
 	}
 	async playChapter(chapterId, startAtSec = 0) {
 		if (this.disposed) return;
+		this.clearLoadingTimer();
 		this.activeChapterId = chapterId;
-		this.setStatus("loading");
+		const src = this.getChapterSource(chapterId, this.voiceId);
+		if (!src) {
+			this.setStatus("error", "فایل صوتی این فصل برای گویندهٔ انتخاب‌شده هنوز ذخیره نشده است.");
+			return;
+		}
+		const sourceKey = `${this.voiceId}:${chapterId}`;
+		const isSameSource = this.activeSourceKey === sourceKey && Boolean(this.audio.src);
+		if (src.offline) this.loadingTimer = window.setTimeout(() => {
+			if (!this.disposed && this.activeChapterId === chapterId && this.status !== "playing" && this.status !== "error") this.setStatus("loading");
+		}, 600);
+		else this.setStatus("loading");
 		try {
-			const url = await this.ensureLoaded(chapterId);
-			if (this.disposed || this.activeChapterId !== chapterId) return;
-			if (this.audio.src !== url) this.audio.src = url;
+			if (!isSameSource) {
+				this.activeSourceKey = sourceKey;
+				this.audio.src = src.url;
+				this.audio.load();
+			}
 			this.audio.muted = this.muted;
-			this.audio.currentTime = Math.max(0, startAtSec);
+			const safeStart = Math.max(0, startAtSec);
+			if (safeStart > 0) {
+				if (this.audio.readyState >= 1) this.audio.currentTime = safeStart;
+				else {
+					const onMeta = () => {
+						if (!this.disposed && this.activeChapterId === chapterId) this.audio.currentTime = safeStart;
+					};
+					this.audio.addEventListener("loadedmetadata", onMeta, { once: true });
+				}
+			} else if (isSameSource) this.audio.currentTime = 0;
 			await this.audio.play();
 		} catch (err) {
 			if (this.disposed || this.activeChapterId !== chapterId) return;
-			const message = err instanceof Error ? err.message : "خطا در دریافت صدای گوینده";
+			this.clearLoadingTimer();
+			if (err instanceof DOMException && err.name === "AbortError") return;
+			if (err instanceof DOMException && err.name === "NotAllowedError") {
+				this.setStatus("paused");
+				return;
+			}
+			const message = src.offline ? "خطا در پخش فایل صوتی آفلاین" : "این فصل هنوز آفلاین نشده و اتصال به سرور صدا برقرار نشد.";
 			this.setStatus("error", message);
 		}
 	}
 	pause() {
 		if (this.disposed) return;
+		this.clearLoadingTimer();
 		this.audio.pause();
 		if (this.status === "loading") this.setStatus("paused");
 	}
 	resume() {
 		if (this.disposed) return;
-		if (!this.audio.src && this.activeChapterId) {
+		if (!this.activeSourceKey && this.activeChapterId) {
 			this.playChapter(this.activeChapterId, 0);
 			return;
 		}
 		this.audio.muted = this.muted;
-		this.audio.play().catch(() => {
+		this.audio.play().catch((err) => {
+			if (err instanceof DOMException && err.name === "AbortError") return;
 			this.setStatus("paused");
 		});
 	}
 	stop() {
 		if (this.disposed) return;
-		this.audio.pause();
-		this.audio.currentTime = 0;
+		this.clearLoadingTimer();
 		this.activeChapterId = null;
+		this.activeSourceKey = null;
+		this.audio.pause();
+		this.audio.removeAttribute("src");
+		this.audio.load();
 		this.setStatus("idle");
 	}
 	setMuted(muted) {
@@ -13239,11 +13258,12 @@ var StorybookNarrator = class {
 	}
 	dispose() {
 		this.disposed = true;
+		this.clearLoadingTimer();
+		this.activeChapterId = null;
+		this.activeSourceKey = null;
 		this.audio.pause();
-		this.audio.src = "";
-		for (const url of this.blobUrls) URL.revokeObjectURL(url);
-		this.blobUrls.clear();
-		this.urlCache.clear();
+		this.audio.removeAttribute("src");
+		this.audio.load();
 	}
 };
 // src/components/StoryLibrary.tsx
@@ -13606,10 +13626,11 @@ function App() {
 			const dt = Math.min(.1, Math.max(.001, (now - last) / 1e3));
 			last = now;
 			if (isPlayingRef.current && hasStartedRef.current) {
-				if (narratorEnabledRef.current && (narratorStatusRef.current === "playing" || narratorStatusRef.current === "loading")) {
-					const dur = narratorRef.current?.getDuration() || effectiveDurationRef.current;
-					if (narratorStatusRef.current === "playing" && dur > 0) commitProgress((narratorRef.current?.getCurrentTime() || 0) / dur);
-					else commitProgress(Math.min(.12, progressRef.current + dt * .006));
+				if (narratorEnabledRef.current) {
+					if (narratorStatusRef.current === "playing") {
+						const dur = narratorRef.current?.getDuration() || effectiveDurationRef.current;
+						if (dur > 0) commitProgress((narratorRef.current?.getCurrentTime() || 0) / dur);
+					}
 				} else {
 					const dur = Math.max(10, chapter.duration);
 					const next = progressRef.current + dt / dur;

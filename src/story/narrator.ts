@@ -1,13 +1,17 @@
 /**
- * Client-side narrator audio manager with offline-first playback and
- * selectable voice packs:
- * - 'elevenlabs' (default): 11/11 chapters bundled offline in ./audio/<storyId>/elevenlabs/<id>.mp3
- * - 'gemini': 9/11 chapters bundled offline in ./audio/<storyId>/gemini/<id>.mp3
- *   (falls back to server-side /api/narrate/:chapterId only for unbundled chapters).
+ * Client-side narrator audio manager with instant offline-first playback and
+ * 3 selectable voice packs (configured in App Settings only):
+ * - 'elevenlabs-female' (default): 11/11 chapters bundled offline (updated with بِ fix)
+ * - 'elevenlabs': 11/11 chapters bundled offline (male storyteller voice)
+ * - 'gemini': 9/11 chapters bundled offline (falls back to /api/narrate/:id for s10/s11)
+ *
+ * Offline MP3s are assigned directly to HTMLAudioElement.src so playback starts
+ * instantaneously from local disk / APK assets without blob-fetching or showing
+ * unnecessary loading spinners.
  */
 
 export type NarratorStatus = 'idle' | 'loading' | 'playing' | 'paused' | 'error';
-export type VoiceId = 'elevenlabs' | 'gemini';
+export type VoiceId = 'elevenlabs-female' | 'elevenlabs' | 'gemini';
 
 export interface VoiceOption {
   id: VoiceId;
@@ -18,30 +22,41 @@ export interface VoiceOption {
 }
 
 const STORAGE_KEY = 'prophets_narrator_voice';
+const ALL_ELEVEN = new Set(['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11']);
+const GEMINI_NINE = new Set(['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9']);
 
 export const VOICE_OPTIONS: VoiceOption[] = [
   {
-    id: 'elevenlabs',
-    labelFa: 'صدای گرم راوی (ElevenLabs)',
-    descriptionFa: 'گویندهٔ یکدست و آرام برای همهٔ فصل‌ها',
+    id: 'elevenlabs-female',
+    labelFa: 'صدای خانم راوی (ElevenLabs)',
+    descriptionFa: 'گویندهٔ گرم و آرام با اصلاح تلفظ «بِ»',
     offlineCountFa: '۱۱ از ۱۱ فصل کاملاً آفلاین',
-    bundledChapters: new Set(['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11']),
+    bundledChapters: ALL_ELEVEN,
+  },
+  {
+    id: 'elevenlabs',
+    labelFa: 'صدای آقای راوی (ElevenLabs)',
+    descriptionFa: 'گویندهٔ مرد با لحن قصه‌گوی ملایم',
+    offlineCountFa: '۱۱ از ۱۱ فصل کاملاً آفلاین',
+    bundledChapters: ALL_ELEVEN,
   },
   {
     id: 'gemini',
     labelFa: 'صدای گویندهٔ فارسی (Gemini)',
     descriptionFa: 'نسخهٔ اولیه با لحن قصه‌گوی ملایم',
     offlineCountFa: '۹ از ۱۱ فصل آفلاین (فصل ۱۰ و ۱۱ ناقص)',
-    bundledChapters: new Set(['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9']),
+    bundledChapters: GEMINI_NINE,
   },
 ];
 
-export const DEFAULT_VOICE_ID: VoiceId = 'elevenlabs';
+export const DEFAULT_VOICE_ID: VoiceId = 'elevenlabs-female';
 
 export function getSavedVoiceId(): VoiceId {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw === 'elevenlabs' || raw === 'gemini') return raw;
+    if (raw === 'elevenlabs-female' || raw === 'elevenlabs' || raw === 'gemini') {
+      return raw;
+    }
   } catch {
     // Ignore storage errors (private mode, restricted WebView)
   }
@@ -70,12 +85,11 @@ export class StorybookNarrator {
   private audio: HTMLAudioElement;
   private storyId: string;
   private voiceId: VoiceId;
-  private urlCache = new Map<string, string>();
-  private blobUrls = new Set<string>();
-  private fetchInFlight = new Map<string, Promise<string>>();
   private activeChapterId: string | null = null;
+  private activeSourceKey: string | null = null;
   private muted = false;
   private status: NarratorStatus = 'idle';
+  private loadingTimer: number | null = null;
   private callbacks: NarratorCallbacks;
   private disposed = false;
 
@@ -92,19 +106,30 @@ export class StorybookNarrator {
       this.callbacks.onProgress?.(this.audio.currentTime || 0, dur);
     });
 
+    this.audio.addEventListener('loadedmetadata', () => {
+      if (this.disposed) return;
+      const dur = Number.isFinite(this.audio.duration) && this.audio.duration > 0 ? this.audio.duration : 0;
+      if (dur > 0) {
+        this.callbacks.onProgress?.(this.audio.currentTime || 0, dur);
+      }
+    });
+
     this.audio.addEventListener('ended', () => {
       if (this.disposed) return;
+      this.clearLoadingTimer();
       this.setStatus('idle');
       this.callbacks.onEnded?.();
     });
 
     this.audio.addEventListener('playing', () => {
       if (this.disposed) return;
+      this.clearLoadingTimer();
       this.setStatus('playing');
     });
 
     this.audio.addEventListener('pause', () => {
       if (this.disposed) return;
+      this.clearLoadingTimer();
       if (this.status === 'playing') {
         this.setStatus('paused');
       }
@@ -112,8 +137,18 @@ export class StorybookNarrator {
 
     this.audio.addEventListener('error', () => {
       if (this.disposed) return;
-      this.setStatus('error', 'خطا در پخش صدای گوینده');
+      // Ignore empty src reset errors when stopping/switching
+      if (!this.activeChapterId) return;
+      this.clearLoadingTimer();
+      this.setStatus('error', 'خطا در پخش فایل صوتی این فصل');
     });
+  }
+
+  private clearLoadingTimer(): void {
+    if (this.loadingTimer !== null) {
+      window.clearTimeout(this.loadingTimer);
+      this.loadingTimer = null;
+    }
   }
 
   private setStatus(next: NarratorStatus, error?: string): void {
@@ -121,112 +156,109 @@ export class StorybookNarrator {
     this.callbacks.onStatusChange?.(next, error);
   }
 
-  private cacheKey(chapterId: string): string {
-    return `${this.voiceId}:${chapterId}`;
+  private getChapterSource(chapterId: string, voice: VoiceId): { url: string; offline: boolean } | null {
+    const option = getVoiceOption(voice);
+    if (option.bundledChapters.has(chapterId)) {
+      return {
+        url: `./audio/${encodeURIComponent(this.storyId)}/${encodeURIComponent(voice)}/${encodeURIComponent(chapterId)}.mp3`,
+        offline: true,
+      };
+    }
+    if (voice === 'gemini') {
+      return {
+        url: `/api/narrate/${encodeURIComponent(chapterId)}?v=6`,
+        offline: false,
+      };
+    }
+    return null;
   }
 
   setVoice(voiceId: VoiceId): void {
     if (this.voiceId === voiceId) return;
     this.voiceId = voiceId;
-    this.audio.pause();
-    this.audio.src = '';
-    this.activeChapterId = null;
-    this.setStatus('idle');
-  }
-
-  private async tryLoadOffline(chapterId: string, voice: VoiceId): Promise<string | null> {
-    const option = getVoiceOption(voice);
-    if (!option.bundledChapters.has(chapterId)) {
-      return null;
-    }
-    const localUrl = `./audio/${encodeURIComponent(this.storyId)}/${encodeURIComponent(voice)}/${encodeURIComponent(chapterId)}.mp3`;
-    try {
-      const res = await fetch(localUrl);
-      if (!res.ok) return null;
-      const contentType = res.headers.get('content-type') || '';
-      if (contentType.includes('text/html')) return null;
-      const blob = await res.blob();
-      if (blob.size < 1000) return null;
-      const objUrl = URL.createObjectURL(blob);
-      this.blobUrls.add(objUrl);
-      return objUrl;
-    } catch {
-      return null;
-    }
-  }
-
-  async ensureLoaded(chapterId: string): Promise<string> {
-    const voice = this.voiceId;
-    const key = this.cacheKey(chapterId);
-    const cached = this.urlCache.get(key);
-    if (cached) return cached;
-
-    const pending = this.fetchInFlight.get(key);
-    if (pending) return pending;
-
-    const promise = (async () => {
-      // 1. Offline bundled MP3 for the selected voice pack
-      const offlineUrl = await this.tryLoadOffline(chapterId, voice);
-      if (offlineUrl) {
-        this.urlCache.set(key, offlineUrl);
-        return offlineUrl;
-      }
-
-      // 2. Fallback to dev/server Gemini TTS route only when Gemini voice lacks a bundled chapter
-      if (voice === 'gemini') {
-        const res = await fetch(`/api/narrate/${encodeURIComponent(chapterId)}?v=5`);
-        if (res.ok) {
-          const blob = await res.blob();
-          const objUrl = URL.createObjectURL(blob);
-          this.blobUrls.add(objUrl);
-          this.urlCache.set(key, objUrl);
-          return objUrl;
-        }
-      }
-
-      throw new Error('فایل صوتی این فصل برای گویندهٔ انتخاب‌شده هنوز ذخیره نشده است.');
-    })();
-
-    this.fetchInFlight.set(key, promise);
-    try {
-      return await promise;
-    } finally {
-      this.fetchInFlight.delete(key);
-    }
+    this.stop();
+    this.activeSourceKey = null;
   }
 
   preload(chapterId: string): void {
-    const key = this.cacheKey(chapterId);
-    if (this.urlCache.has(key) || this.fetchInFlight.has(key)) return;
-    void this.ensureLoaded(chapterId).catch(() => {
-      // Silent background preload failure; handled when chapter plays
-    });
+    const src = this.getChapterSource(chapterId, this.voiceId);
+    if (!src || !src.offline) return;
+    // Light browser cache warm for the next offline MP3 without blocking active playback
+    const link = new Audio();
+    link.preload = 'auto';
+    link.src = src.url;
   }
 
   async playChapter(chapterId: string, startAtSec = 0): Promise<void> {
     if (this.disposed) return;
+    this.clearLoadingTimer();
     this.activeChapterId = chapterId;
-    this.setStatus('loading');
+
+    const src = this.getChapterSource(chapterId, this.voiceId);
+    if (!src) {
+      this.setStatus('error', 'فایل صوتی این فصل برای گویندهٔ انتخاب‌شده هنوز ذخیره نشده است.');
+      return;
+    }
+
+    const sourceKey = `${this.voiceId}:${chapterId}`;
+    const isSameSource = this.activeSourceKey === sourceKey && Boolean(this.audio.src);
+
+    if (src.offline) {
+      // Offline audio starts directly from local disk/APK assets.
+      // Only show a loading indicator if playback somehow takes > 600ms.
+      this.loadingTimer = window.setTimeout(() => {
+        if (!this.disposed && this.activeChapterId === chapterId && this.status !== 'playing' && this.status !== 'error') {
+          this.setStatus('loading');
+        }
+      }, 600);
+    } else {
+      // Unbundled network TTS fallback: show loading immediately
+      this.setStatus('loading');
+    }
 
     try {
-      const url = await this.ensureLoaded(chapterId);
-      if (this.disposed || this.activeChapterId !== chapterId) return;
-
-      if (this.audio.src !== url) {
-        this.audio.src = url;
+      if (!isSameSource) {
+        this.activeSourceKey = sourceKey;
+        this.audio.src = src.url;
+        this.audio.load();
       }
       this.audio.muted = this.muted;
-      this.audio.currentTime = Math.max(0, startAtSec);
+      const safeStart = Math.max(0, startAtSec);
+      if (safeStart > 0) {
+        if (this.audio.readyState >= 1) {
+          this.audio.currentTime = safeStart;
+        } else {
+          const onMeta = () => {
+            if (!this.disposed && this.activeChapterId === chapterId) {
+              this.audio.currentTime = safeStart;
+            }
+          };
+          this.audio.addEventListener('loadedmetadata', onMeta, { once: true });
+        }
+      } else if (isSameSource) {
+        this.audio.currentTime = 0;
+      }
+
       await this.audio.play();
     } catch (err) {
       if (this.disposed || this.activeChapterId !== chapterId) return;
-      const message = err instanceof Error ? err.message : 'خطا در دریافت صدای گوینده';
+      this.clearLoadingTimer();
+      // AbortError happens naturally if user rapidly switches chapters
+      if (err instanceof DOMException && err.name === 'AbortError') return;
+      if (err instanceof DOMException && err.name === 'NotAllowedError') {
+        this.setStatus('paused');
+        return;
+      }
+      const message = src.offline
+        ? 'خطا در پخش فایل صوتی آفلاین'
+        : 'این فصل هنوز آفلاین نشده و اتصال به سرور صدا برقرار نشد.';
       this.setStatus('error', message);
     }
   }
 
   pause(): void {
     if (this.disposed) return;
+    this.clearLoadingTimer();
     this.audio.pause();
     if (this.status === 'loading') {
       this.setStatus('paused');
@@ -235,21 +267,25 @@ export class StorybookNarrator {
 
   resume(): void {
     if (this.disposed) return;
-    if (!this.audio.src && this.activeChapterId) {
+    if (!this.activeSourceKey && this.activeChapterId) {
       void this.playChapter(this.activeChapterId, 0);
       return;
     }
     this.audio.muted = this.muted;
-    void this.audio.play().catch(() => {
+    void this.audio.play().catch((err) => {
+      if (err instanceof DOMException && err.name === 'AbortError') return;
       this.setStatus('paused');
     });
   }
 
   stop(): void {
     if (this.disposed) return;
-    this.audio.pause();
-    this.audio.currentTime = 0;
+    this.clearLoadingTimer();
     this.activeChapterId = null;
+    this.activeSourceKey = null;
+    this.audio.pause();
+    this.audio.removeAttribute('src');
+    this.audio.load();
     this.setStatus('idle');
   }
 
@@ -268,12 +304,11 @@ export class StorybookNarrator {
 
   dispose(): void {
     this.disposed = true;
+    this.clearLoadingTimer();
+    this.activeChapterId = null;
+    this.activeSourceKey = null;
     this.audio.pause();
-    this.audio.src = '';
-    for (const url of this.blobUrls) {
-      URL.revokeObjectURL(url);
-    }
-    this.blobUrls.clear();
-    this.urlCache.clear();
+    this.audio.removeAttribute('src');
+    this.audio.load();
   }
 }

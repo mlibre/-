@@ -280,7 +280,7 @@ export function CinemaOverlay({
           {narratorStatus === 'loading' ? (
             <>
               <Loader2 className="h-3.5 w-3.5 animate-spin text-[#f3c87b]" />
-              <span>در حال آماده‌سازی صدای گرم گوینده…</span>
+              <span>در حال بارگذاری صدای فصل…</span>
             </>
           ) : (
             <>
