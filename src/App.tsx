@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CinemaOverlay } from './components/CinemaOverlay.tsx';
 import { StorybookFilm } from './components/StorybookFilm.tsx';
-import { AmbientMusicEngine } from './story/ambientMusic.ts';
 import { CHAPTER_ARTWORK } from './story/artwork.ts';
 import { CHAPTERS } from './story/chapters.ts';
 import { NarratorStatus, StorybookNarrator } from './story/narrator.ts';
@@ -16,7 +15,6 @@ interface StorybookDebugApi {
     isPlaying: boolean;
     narratorEnabled: boolean;
     narratorStatus: NarratorStatus;
-    musicEnabled: boolean;
     uiVisible: boolean;
     showDrawer: boolean;
   };
@@ -36,7 +34,6 @@ declare global {
 export default function App() {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const narratorRef = useRef<StorybookNarrator | null>(null);
-  const musicRef = useRef<AmbientMusicEngine | null>(null);
   const idleTimerRef = useRef<number | null>(null);
 
   const [chapterIndex, setChapterIndex] = useState(0);
@@ -48,7 +45,6 @@ export default function App() {
   const [narratorEnabled, setNarratorEnabled] = useState(true);
   const [narratorStatus, setNarratorStatus] = useState<NarratorStatus>('idle');
   const [narratorError, setNarratorError] = useState<string | null>(null);
-  const [musicEnabled, setMusicEnabled] = useState(true);
   const [uiVisible, setUiVisible] = useState(true);
   const [showDrawer, setShowDrawer] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -94,9 +90,7 @@ export default function App() {
       setIsPlaying(autoPlay);
       setHasStarted(true);
 
-      musicRef.current?.advanceChord();
       if (autoPlay) {
-        musicRef.current?.start();
         if (narratorEnabledRef.current) {
           void narratorRef.current?.playChapter(target.id, 0);
         } else {
@@ -104,24 +98,18 @@ export default function App() {
         }
       } else {
         narratorRef.current?.stop();
-        musicRef.current?.pause();
       }
       preloadNext(clamped);
     },
     [preloadNext],
   );
 
-  // Initialize narrator & gentle ambient music engines once
+  // Initialize narrator engine once
   useEffect(() => {
-    const music = new AmbientMusicEngine();
-    musicRef.current = music;
-
     const narrator = new StorybookNarrator({
       onStatusChange: (status, error) => {
         setNarratorStatus(status);
         setNarratorError(error ?? null);
-        // Duck background music softly while narrator is speaking
-        music.setDucking(status === 'playing' || status === 'loading');
       },
       onProgress: (cur, dur) => {
         if (dur > 0) {
@@ -142,7 +130,6 @@ export default function App() {
           setProgress(1);
           setIsPlaying(false);
           setHasEnded(true);
-          music.setDucking(false);
         }
       },
     });
@@ -154,9 +141,7 @@ export default function App() {
 
     return () => {
       narrator.dispose();
-      music.dispose();
       narratorRef.current = null;
-      musicRef.current = null;
     };
   }, [advanceToChapter]);
 
@@ -254,13 +239,11 @@ export default function App() {
     setProgress(0);
     progressRef.current = 0;
     wakeControls();
-    musicRef.current?.setEnabled(musicEnabled);
-    musicRef.current?.start();
     if (narratorEnabled) {
       void narratorRef.current?.playChapter(CHAPTERS[chapterIndex].id, 0);
     }
     preloadNext(chapterIndex);
-  }, [chapterIndex, musicEnabled, narratorEnabled, preloadNext, wakeControls]);
+  }, [chapterIndex, narratorEnabled, preloadNext, wakeControls]);
 
   const handleTogglePlay = useCallback(() => {
     if (hasEnded) {
@@ -274,12 +257,10 @@ export default function App() {
     setIsPlaying((prev) => {
       const next = !prev;
       if (next) {
-        musicRef.current?.start();
         if (narratorEnabledRef.current) {
           narratorRef.current?.resume();
         }
       } else {
-        musicRef.current?.pause();
         narratorRef.current?.pause();
         setUiVisible(true);
       }
@@ -308,16 +289,7 @@ export default function App() {
         void narratorRef.current?.playChapter(CHAPTERS[chapterIndexRef.current].id, progressRef.current * effectiveDurationRef.current);
       } else if (!next) {
         narratorRef.current?.pause();
-        musicRef.current?.setDucking(false);
       }
-      return next;
-    });
-  }, []);
-
-  const handleToggleMusic = useCallback(() => {
-    setMusicEnabled((prev) => {
-      const next = !prev;
-      musicRef.current?.setEnabled(next);
       return next;
     });
   }, []);
@@ -352,15 +324,13 @@ export default function App() {
         if (chapterIndexRef.current > 0) {
           advanceToChapter(chapterIndexRef.current - 1, isPlayingRef.current);
         }
-      } else if (e.key.toLowerCase() === 'm') {
-        handleToggleMusic();
       } else if (e.key.toLowerCase() === 'h') {
         setUiVisible((v) => !v);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [advanceToChapter, handleToggleMusic, handleTogglePlay]);
+  }, [advanceToChapter, handleTogglePlay]);
 
   // Verification hook for automated browser inspection
   useEffect(() => {
@@ -374,7 +344,6 @@ export default function App() {
         isPlaying,
         narratorEnabled,
         narratorStatus,
-        musicEnabled,
         uiVisible,
         showDrawer,
       }),
@@ -399,7 +368,6 @@ export default function App() {
     hasEnded,
     hasStarted,
     isPlaying,
-    musicEnabled,
     narratorEnabled,
     narratorStatus,
     progress,
@@ -438,7 +406,6 @@ export default function App() {
         narratorEnabled={narratorEnabled}
         narratorStatus={narratorStatus}
         narratorError={narratorError}
-        musicEnabled={musicEnabled}
         onStart={handleStart}
         onReplay={() => advanceToChapter(0, true)}
         onTogglePlay={handleTogglePlay}
@@ -447,7 +414,6 @@ export default function App() {
         onSelectChapter={(idx) => advanceToChapter(idx, true)}
         onSeek={handleSeek}
         onToggleNarrator={handleToggleNarrator}
-        onToggleMusic={handleToggleMusic}
         onToggleDrawer={() => setShowDrawer((v) => !v)}
         onToggleFullscreen={handleToggleFullscreen}
         onRetryNarrator={() => {

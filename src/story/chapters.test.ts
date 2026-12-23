@@ -63,6 +63,8 @@ test('narrationTtsFa includes Persian/Arabic diacritics on all chapters and disa
     assert.ok(ch.narrationTtsFa.length > 40, `missing narrationTtsFa in ${ch.id}`);
     assert.ok(harakatRe.test(ch.narrationTtsFa), `missing diacritics in ${ch.id}`);
   }
+  assert.ok(CHAPTERS[0].narrationTtsFa.includes('عیسی پِسَرِ مَرْیَم'));
+  assert.ok(CHAPTERS[10].narrationTtsFa.includes('عیسی پِسَرِ مَرْیَم'));
   assert.ok(CHAPTERS[0].narrationTtsFa.includes('پُرْسِتارِه'));
   assert.ok(CHAPTERS[2].narrationTtsFa.includes('پُرْسِتارِه'));
   assert.ok(CHAPTERS[6].narrationTtsFa.includes('گِلِ نَرْم'));
@@ -72,6 +74,9 @@ test('narrationTtsFa includes Persian/Arabic diacritics on all chapters and disa
   assert.ok(CHAPTERS[10].narrationTtsFa.includes('مِهْرِ'));
   assert.ok(CHAPTERS[10].narrationTtsFa.includes('پَرَنْدِهٔ کوچولویِ گِلی'));
   assert.ok(CHAPTERS[10].narrationTtsFa.includes('شَبِ شُما بِخَیْر و پُرْ اَز آرامِش'));
+  for (const ch of CHAPTERS) {
+    assert.equal(/بْنِ مَرْیَم|بن مریم/.test(ch.narrationTtsFa), false, `found بن مریم in ${ch.id}`);
+  }
 });
 
 test('evaluateShotFrame interpolates smoothly and clamps progress between 0 and 1', () => {

@@ -5,7 +5,6 @@ import {
   Loader2,
   Maximize2,
   Minimize2,
-  Music,
   Pause,
   Play,
   RotateCcw,
@@ -31,7 +30,6 @@ interface CinemaOverlayProps {
   narratorEnabled: boolean;
   narratorStatus: NarratorStatus;
   narratorError: string | null;
-  musicEnabled: boolean;
   onStart: () => void;
   onReplay: () => void;
   onTogglePlay: () => void;
@@ -40,7 +38,6 @@ interface CinemaOverlayProps {
   onSelectChapter: (index: number) => void;
   onSeek: (progress: number) => void;
   onToggleNarrator: () => void;
-  onToggleMusic: () => void;
   onToggleDrawer: () => void;
   onToggleFullscreen: () => void;
   onRetryNarrator: () => void;
@@ -72,7 +69,6 @@ export function CinemaOverlay({
   narratorEnabled,
   narratorStatus,
   narratorError,
-  musicEnabled,
   onStart,
   onReplay,
   onTogglePlay,
@@ -81,7 +77,6 @@ export function CinemaOverlay({
   onSelectChapter,
   onSeek,
   onToggleNarrator,
-  onToggleMusic,
   onToggleDrawer,
   onToggleFullscreen,
   onRetryNarrator,
@@ -134,11 +129,11 @@ export function CinemaOverlay({
               textShadow: '0 4px 28px rgba(0, 0, 0, 0.92), 0 2px 6px rgba(0, 0, 0, 0.95)',
             }}
           >
-            قصهٔ حضرت عیسی بن مریم
+            قصهٔ حضرت عیسی پسرِ مریم
           </h1>
 
           <p className="max-w-xl text-sm font-normal leading-relaxed text-[#f7ecda]/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] sm:text-base">
-            همراه با ۱۱ نقاشیِ دست‌ساز، صدای گرم گویندهٔ فارسی و موسیقیِ آرام شبانه
+            همراه با ۱۱ نقاشیِ دست‌ساز و صدای گرم گویندهٔ فارسی
           </p>
 
           <div className="pointer-events-auto mt-1.5 flex flex-wrap items-center justify-center gap-3">
@@ -227,7 +222,7 @@ export function CinemaOverlay({
           <span className="font-arabic text-3xl text-[#f6d99a]">«سَلَامٌ عَلَيَّ»</span>
           <h3 className="text-xl font-semibold text-[#fff4de]">پایان قصهٔ امشب</h3>
           <p className="text-sm leading-relaxed text-[#f2e5cb]/85">
-            امیدواریم از قصهٔ مهربانی حضرت عیسی بن مریم علیه‌السلام لذت برده باشید. شبِ شما آرام و پر از لبخند.
+            امیدواریم از قصهٔ مهربانی حضرت عیسی پسرِ مریم علیه‌السلام لذت برده باشید. شبِ شما آرام و پر از لبخند.
           </p>
           <div className="mt-1 flex items-center gap-3">
             <button
@@ -384,20 +379,6 @@ export function CinemaOverlay({
               >
                 {narratorEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
                 <span>گوینده</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={onToggleMusic}
-                title={musicEnabled ? 'خاموش کردن موسیقی' : 'روشن کردن موسیقی'}
-                className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
-                  musicEnabled
-                    ? 'border-[#f3c87b]/45 bg-[#f3c87b]/16 text-[#f8e1a9]'
-                    : 'border-white/15 bg-white/5 text-[#e9dcc4]/60'
-                }`}
-              >
-                <Music className="h-3.5 w-3.5" />
-                <span>موسیقی</span>
               </button>
 
               <button
