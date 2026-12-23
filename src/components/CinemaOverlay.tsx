@@ -1,3 +1,4 @@
+import { useCallback, useRef, useState } from 'react';
 import {
   BookOpen,
   ChevronLeft,
@@ -93,16 +94,18 @@ export function CinemaOverlay({
         />
 
         {/* Top delicate verse badge & optional back button */}
-        <div className="relative flex w-full items-start justify-center">
+        <div className="relative flex w-full flex-col items-center gap-3 sm:gap-0">
           {onBackToLibrary && (
-            <button
-              type="button"
-              onClick={onBackToLibrary}
-              className="pointer-events-auto absolute right-0 top-0 inline-flex items-center gap-1.5 rounded-full border border-[#f3d89f]/35 bg-[#120d10]/72 px-3.5 py-2 text-xs font-medium text-[#f8e9cb] transition-colors hover:border-[#f3c87b]/70 hover:bg-[#1e1518]/85 cursor-pointer"
-            >
-              <BookOpen className="h-3.5 w-3.5 text-[#f3c87b]" />
-              <span>داستان‌ها</span>
-            </button>
+            <div className="flex w-full justify-start sm:pointer-events-none sm:absolute sm:inset-x-0 sm:top-0">
+              <button
+                type="button"
+                onClick={onBackToLibrary}
+                className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-[#f3d89f]/35 bg-[#120d10]/72 px-3.5 py-2 text-xs font-medium text-[#f8e9cb] transition-colors hover:border-[#f3c87b]/70 hover:bg-[#1e1518]/85 cursor-pointer"
+              >
+                <BookOpen className="h-3.5 w-3.5 text-[#f3c87b]" />
+                <span>داستان‌ها</span>
+              </button>
+            </div>
           )}
           <div className="animate-fade-in-up flex flex-col items-center gap-1">
             <span
@@ -136,10 +139,6 @@ export function CinemaOverlay({
             قصهٔ حضرت عیسی پسرِ مریم
           </h1>
 
-          <p className="max-w-xl text-sm font-normal leading-relaxed text-[#f7ecda]/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] sm:text-base">
-            همراه با {toPersianDigits(CHAPTERS.length)} نقاشیِ دست‌ساز و صدای گرم گویندهٔ فارسی
-          </p>
-
           <div className="pointer-events-auto mt-1.5 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
@@ -147,7 +146,7 @@ export function CinemaOverlay({
               className="group flex items-center gap-2.5 rounded-full bg-gradient-to-l from-[#d9a24a] via-[#f1c772] to-[#e4b35d] px-8 py-3.5 text-base font-semibold text-[#1a1207] shadow-[0_12px_36px_rgba(241,199,114,0.4)] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
             >
               <Play className="h-5 w-5 fill-[#1a1207] transition-transform group-hover:scale-110" />
-              <span>پخش داستان با گوینده</span>
+              <span>دیدن داستان</span>
             </button>
 
             <button
@@ -184,7 +183,7 @@ export function CinemaOverlay({
     <div className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-between">
       {/* Top Cinema Header */}
       <header
-        className={`flex items-start justify-between gap-4 px-5 pt-5 transition-opacity duration-500 sm:px-8 sm:pt-6 ${
+        className={`flex flex-wrap items-start justify-between gap-x-4 gap-y-2 px-4 pt-4 transition-opacity duration-500 sm:flex-nowrap sm:px-8 sm:pt-6 ${
           uiVisible || showDrawer || hasEnded ? 'opacity-100' : 'opacity-0'
         }`}
       >
@@ -307,22 +306,13 @@ export function CinemaOverlay({
             uiVisible || showDrawer || !isPlaying ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
           }`}
         >
-          {/* Scrubber + Chapter ticks */}
-          <div className="mb-2 flex items-center gap-3">
-            <span className="tabular-nums w-10 text-right text-[11px] text-[#f3e6cb]/80">
+          {/* Touch-friendly scrubber bar with large hit target */}
+          <div dir="ltr" className="mb-1.5 flex items-center gap-2.5 sm:gap-3">
+            <span className="tabular-nums w-10 text-left text-xs text-[#f3e6cb]/85">
               {formatTimeFa(elapsedDisplay)}
             </span>
-            <input
-              type="range"
-              min={0}
-              max={1000}
-              value={Math.round(progress * 1000)}
-              onChange={(e) => onSeek(Number(e.target.value) / 1000)}
-              aria-label="پیشرفت فصل"
-              className="cinema-slider flex-1"
-              dir="ltr"
-            />
-            <span className="tabular-nums w-10 text-left text-[11px] text-[#f3e6cb]/80">
+            <TouchProgressBar progress={progress} onSeek={onSeek} />
+            <span className="tabular-nums w-10 text-right text-xs text-[#f3e6cb]/85">
               {formatTimeFa(effectiveDuration)}
             </span>
           </div>
@@ -509,11 +499,87 @@ function ChapterDrawer({ currentIndex, onSelect, onClose }: ChapterDrawerProps) 
             className="flex flex-col items-center justify-center gap-2 rounded-xl border border-[#f3d89f]/25 bg-gradient-to-b from-[#1f1612] to-[#120d10] p-4 text-center transition-all hover:scale-[1.02] hover:border-[#f3c87b]/65 cursor-pointer"
           >
             <span className="font-arabic text-xl text-[#f7dca2]">«سَلَامٌ عَلَيَّ»</span>
-            <span className="text-xs font-semibold text-[#fff4de]">پخش از آغاز تا پایان</span>
-            <span className="text-[11px] text-[#e7d7ba]/70">همراه با صدای گویندهٔ فارسی</span>
+            <span className="text-xs font-semibold text-[#fff4de]">دیدن از آغاز تا پایان</span>
           </button>
         </div>
       </div>
     </div>
   );
 }
+
+interface TouchProgressBarProps {
+  progress: number;
+  onSeek: (progress: number) => void;
+}
+
+function TouchProgressBar({ progress, onSeek }: TouchProgressBarProps) {
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const [dragging, setDragging] = useState(false);
+
+  const seekFromClientX = useCallback(
+    (clientX: number) => {
+      const rect = trackRef.current?.getBoundingClientRect();
+      if (!rect || rect.width <= 0) return;
+      const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      onSeek(ratio);
+    },
+    [onSeek],
+  );
+
+  const clamped = Math.max(0, Math.min(1, progress));
+  const pct = `${(clamped * 100).toFixed(2)}%`;
+
+  return (
+    <div
+      ref={trackRef}
+      dir="ltr"
+      role="slider"
+      tabIndex={0}
+      aria-label="پیشرفت فصل"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(clamped * 100)}
+      onPointerDown={(e) => {
+        e.currentTarget.setPointerCapture(e.pointerId);
+        setDragging(true);
+        seekFromClientX(e.clientX);
+      }}
+      onPointerMove={(e) => {
+        if (dragging) {
+          seekFromClientX(e.clientX);
+        }
+      }}
+      onPointerUp={(e) => {
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+          e.currentTarget.releasePointerCapture(e.pointerId);
+        }
+        setDragging(false);
+      }}
+      onPointerCancel={() => setDragging(false)}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          onSeek(Math.min(1, clamped + 0.05));
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          onSeek(Math.max(0, clamped - 0.05));
+        }
+      }}
+      className="relative flex h-10 flex-1 touch-none items-center cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#f3c87b]/60 rounded-full"
+    >
+      <div className="relative h-2 w-full rounded-full bg-[#f6ecd7]/25 sm:h-1.5">
+        <div
+          className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[#d9a24a] to-[#f7d88b]"
+          style={{ width: pct }}
+        />
+        <span
+          className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#120d08] bg-[#f3c87b] shadow-[0_0_12px_rgba(243,200,123,0.75)] transition-transform ${
+            dragging ? 'h-5 w-5 scale-110' : 'h-[18px] w-[18px] sm:h-4 sm:w-4'
+          }`}
+          style={{ left: pct }}
+        />
+      </div>
+    </div>
+  );
+}
+

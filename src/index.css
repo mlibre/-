@@ -103,43 +103,6 @@
   animation: fade-in-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Subtle hairline range scrubber */
-input[type="range"].cinema-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 4px;
-  border-radius: 999px;
-  background: rgba(246, 236, 215, 0.24);
-  outline: none;
-  cursor: pointer;
-}
-
-input[type="range"].cinema-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 12px;
-  height: 12px;
-  border-radius: 999px;
-  background: #f3c87b;
-  border: 2px solid #120d08;
-  box-shadow: 0 0 10px rgba(243, 200, 123, 0.55);
-  transition: transform 0.14s ease;
-}
-
-input[type="range"].cinema-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.2);
-}
-
-input[type="range"].cinema-slider::-moz-range-thumb {
-  width: 12px;
-  height: 12px;
-  border-radius: 999px;
-  background: #f3c87b;
-  border: 2px solid #120d08;
-  box-shadow: 0 0 10px rgba(243, 200, 123, 0.55);
-  transition: transform 0.14s ease;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .animate-gentle-float,
   .animate-shimmer-gold,

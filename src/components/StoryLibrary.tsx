@@ -50,16 +50,18 @@ export function StoryLibrary({ voiceId, onChangeVoice, onSelectStory }: StoryLib
       <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col justify-between gap-6 px-5 py-7 sm:px-8 sm:py-10">
         {/* Header with subtle app settings button */}
         <header className="animate-fade-in-up relative flex flex-col items-center gap-2 text-center">
-          <button
-            type="button"
-            onClick={() => setShowSettings(true)}
-            aria-label="تنظیمات"
-            title="تنظیمات"
-            className="absolute left-0 top-0 inline-flex items-center gap-1.5 rounded-full border border-[#f3d89f]/28 bg-[#120d13]/78 px-3.5 py-2 text-xs font-medium text-[#f5e8cf] transition-colors hover:border-[#f3c87b]/65 hover:bg-[#1e151d]/90 cursor-pointer"
-          >
-            <Settings className="h-3.5 w-3.5 text-[#f3c87b]" />
-            <span>تنظیمات</span>
-          </button>
+          <div className="flex w-full justify-end sm:pointer-events-none sm:absolute sm:inset-x-0 sm:top-0">
+            <button
+              type="button"
+              onClick={() => setShowSettings(true)}
+              aria-label="تنظیمات"
+              title="تنظیمات"
+              className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-[#f3d89f]/28 bg-[#120d13]/78 px-3.5 py-2 text-xs font-medium text-[#f5e8cf] transition-colors hover:border-[#f3c87b]/65 hover:bg-[#1e151d]/90 cursor-pointer"
+            >
+              <Settings className="h-3.5 w-3.5 text-[#f3c87b]" />
+              <span>تنظیمات</span>
+            </button>
+          </div>
 
           <div className="flex items-center gap-2.5 text-xs font-medium text-[#f7dca2]/90">
             <BookOpen className="h-4 w-4 text-[#f3c87b]" />
@@ -126,7 +128,7 @@ export function StoryLibrary({ voiceId, onChangeVoice, onSelectStory }: StoryLib
               <div className="flex items-center">
                 <span className="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-l from-[#d9a24a] via-[#f1c772] to-[#e4b35d] px-7 py-3 text-sm font-semibold text-[#1a1207] shadow-[0_10px_28px_rgba(241,199,114,0.32)] transition-transform duration-200 group-hover:scale-[1.03]">
                   <Play className="h-4 w-4 fill-[#1a1207]" />
-                  <span>شروع داستان با گوینده</span>
+                  <span>دیدن داستان</span>
                 </span>
               </div>
             </div>

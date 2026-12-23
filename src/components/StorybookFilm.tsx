@@ -19,13 +19,27 @@ export function StorybookFilm({ chapter, progress, isPlaying, onCanvasClick }: S
   const [prevShot, setPrevShot] = useState<{ id: string; transform: string } | null>(null);
   const [activeVisible, setActiveVisible] = useState(true);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
+  const [isPortrait, setIsPortrait] = useState<boolean>(() =>
+    typeof window !== 'undefined' && window.matchMedia('(orientation: portrait)').matches,
+  );
   const prevChapterIdRef = useRef<string>(chapter.id);
   const lastTransformRef = useRef<string>('translate3d(0%, 0%, 0) scale(1.06)');
   const fadeTimerRef = useRef<number | null>(null);
 
+  useEffect(() => {
+    const mq = window.matchMedia('(orientation: portrait)');
+    const onChange = () => setIsPortrait(mq.matches);
+    onChange();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   const shot = evaluateShotFrame(chapter, progress);
   const currentArt = CHAPTER_ARTWORK[chapter.id];
-  const transformActive = `translate3d(${(shot.x + parallax.x).toFixed(2)}%, ${(shot.y + parallax.y).toFixed(2)}%, 0) scale(${shot.scale.toFixed(4)})`;
+  const portraitScale = 1 + (shot.scale - 1) * 0.25;
+  const transformActive = isPortrait
+    ? `translate3d(0%, 0%, 0) scale(${portraitScale.toFixed(4)})`
+    : `translate3d(${(shot.x + parallax.x).toFixed(2)}%, ${(shot.y + parallax.y).toFixed(2)}%, 0) scale(${shot.scale.toFixed(4)})`;
 
   // Trigger smooth cross-dissolve whenever chapter changes
   useEffect(() => {
@@ -95,17 +109,27 @@ export function StorybookFilm({ chapter, progress, isPlaying, onCanvasClick }: S
             transition: 'opacity 1.35s ease-in-out',
           }}
         >
+          {isPortrait && (
+            <img
+              src={prevArt}
+              alt=""
+              className="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-2xl select-none"
+              draggable={false}
+            />
+          )}
           <img
             src={prevArt}
             alt=""
-            className="h-full w-full object-cover object-center select-none"
+            className={`relative h-full w-full object-center select-none ${
+              isPortrait ? 'object-contain' : 'object-cover'
+            }`}
             style={{ transform: prevShot.transform, transformOrigin: '50% 48%' }}
             draggable={false}
           />
         </div>
       )}
 
-      {/* Active illustration with Ken Burns multi-shot pan/zoom + subtle parallax */}
+      {/* Active illustration: full-bleed Ken Burns on landscape, uncropped ambient-framed on portrait phones */}
       <div
         className="absolute inset-0 will-change-transform"
         style={{
@@ -113,10 +137,21 @@ export function StorybookFilm({ chapter, progress, isPlaying, onCanvasClick }: S
           transition: 'opacity 1.35s ease-in-out',
         }}
       >
+        {isPortrait && (
+          <img
+            src={currentArt}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full scale-110 object-cover opacity-40 blur-2xl select-none"
+            draggable={false}
+          />
+        )}
         <img
           src={currentArt}
           alt={chapter.titleFa}
-          className="h-full w-full object-cover object-center select-none will-change-transform"
+          className={`relative h-full w-full object-center select-none will-change-transform ${
+            isPortrait ? 'object-contain' : 'object-cover'
+          }`}
           style={{
             transform: transformActive,
             transformOrigin: '50% 48%',
