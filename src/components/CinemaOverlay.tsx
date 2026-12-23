@@ -1,4 +1,5 @@
 import {
+  BookOpen,
   ChevronLeft,
   ChevronRight,
   Grid,
@@ -41,6 +42,7 @@ interface CinemaOverlayProps {
   onToggleDrawer: () => void;
   onToggleFullscreen: () => void;
   onRetryNarrator: () => void;
+  onBackToLibrary?: () => void;
 }
 
 function toPersianDigits(val: number | string): string {
@@ -80,6 +82,7 @@ export function CinemaOverlay({
   onToggleDrawer,
   onToggleFullscreen,
   onRetryNarrator,
+  onBackToLibrary,
 }: CinemaOverlayProps) {
   const localCaptionTime = progress * chapter.duration;
   const activeCaption = getCaptionForChapter(chapter, localCaptionTime);
@@ -100,17 +103,29 @@ export function CinemaOverlay({
           }}
         />
 
-        {/* Top delicate verse badge */}
-        <div className="relative animate-fade-in-up flex flex-col items-center gap-1">
-          <span
-            className="font-arabic text-2xl tracking-wide text-[#f8e0a8] drop-shadow-[0_2px_18px_rgba(0,0,0,0.85)] sm:text-3xl"
-            dir="rtl"
-          >
-            «سَلَامٌ عَلَيَّ يَوْمَ وُلِدْتُ»
-          </span>
-          <span className="text-xs font-normal text-[#f5ead4]/90 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
-            داستانی قرآنی دربارهٔ پیامبر مهربانی و نور
-          </span>
+        {/* Top delicate verse badge & optional back button */}
+        <div className="relative flex w-full items-start justify-center">
+          {onBackToLibrary && (
+            <button
+              type="button"
+              onClick={onBackToLibrary}
+              className="pointer-events-auto absolute right-0 top-0 inline-flex items-center gap-1.5 rounded-full border border-[#f3d89f]/35 bg-[#120d10]/72 px-3.5 py-2 text-xs font-medium text-[#f8e9cb] transition-colors hover:border-[#f3c87b]/70 hover:bg-[#1e1518]/85 cursor-pointer"
+            >
+              <BookOpen className="h-3.5 w-3.5 text-[#f3c87b]" />
+              <span>داستان‌ها</span>
+            </button>
+          )}
+          <div className="animate-fade-in-up flex flex-col items-center gap-1">
+            <span
+              className="font-arabic text-2xl tracking-wide text-[#f8e0a8] drop-shadow-[0_2px_18px_rgba(0,0,0,0.85)] sm:text-3xl"
+              dir="rtl"
+            >
+              «سَلَامٌ عَلَيَّ يَوْمَ وُلِدْتُ»
+            </span>
+            <span className="text-xs font-normal text-[#f5ead4]/90 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+              داستانی قرآنی دربارهٔ پیامبر مهربانی و نور
+            </span>
+          </div>
         </div>
 
         {/* Lower theatrical poster title block — never covers Mary or the sunbeam */}
@@ -190,6 +205,21 @@ export function CinemaOverlay({
           style={{ textShadow: '0 2px 12px rgba(0,0,0,0.92), 0 1px 3px rgba(0,0,0,0.95)' }}
         >
           <div className="flex items-center gap-2 text-xs font-medium text-[#f6d58e]">
+            {onBackToLibrary && (
+              <>
+                <button
+                  type="button"
+                  onClick={onBackToLibrary}
+                  aria-label="بازگشت به فهرست داستان‌ها"
+                  title="بازگشت به فهرست داستان‌ها"
+                  className="pointer-events-auto inline-flex items-center gap-1 rounded-full border border-[#f3d89f]/35 bg-[#120d10]/68 px-2.5 py-0.5 text-[11px] text-[#f8e9cb] transition-colors hover:border-[#f3c87b]/70 cursor-pointer"
+                >
+                  <BookOpen className="h-3 w-3 text-[#f3c87b]" />
+                  <span>فهرست</span>
+                </button>
+                <span className="h-1 w-1 rounded-full bg-[#f3c87b]/80" />
+              </>
+            )}
             <span>
               فصل {toPersianDigits(chapterIndex + 1)} از {toPersianDigits(CHAPTERS.length)}
             </span>

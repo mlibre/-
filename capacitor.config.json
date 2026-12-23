@@ -1,0 +1,12 @@
+{
+  "appId": "com.dastanhayepayambaran.app",
+  "appName": "داستان‌های پیامبران",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#07050a",
+    "allowMixedContent": false
+  }
+}

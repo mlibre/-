@@ -1,8 +1,11 @@
 /**
- * Client-side narrator audio manager backed by server-side Gemini TTS
- * (`/api/narrate/:chapterId`). Caches fetched WAV object URLs in memory,
- * preloads the upcoming chapter quietly, and provides accurate playback
- * progress for cinema subtitle & Ken Burns synchronization.
+ * Client-side narrator audio manager with offline-first playback:
+ * 1. First loads the bundled offline MP3 inside `./audio/<storyId>/<chapterId>.mp3`
+ *    (so the Android APK and web app work completely offline after install).
+ * 2. Falls back to server-side Gemini TTS (`/api/narrate/:chapterId`) only when
+ *    a chapter's offline MP3 is not yet bundled in the app.
+ *
+ * Also keeps a silent next-chapter preload for seamless transitions.
  */
 
 export type NarratorStatus = 'idle' | 'loading' | 'playing' | 'paused' | 'error';
@@ -13,9 +16,23 @@ export interface NarratorCallbacks {
   onEnded?: () => void;
 }
 
+export const BUNDLED_OFFLINE_CHAPTERS = new Set([
+  's1',
+  's2',
+  's3',
+  's4',
+  's5',
+  's6',
+  's7',
+  's8',
+  's9',
+]);
+
 export class StorybookNarrator {
   private audio: HTMLAudioElement;
+  private storyId: string;
   private urlCache = new Map<string, string>();
+  private blobUrls = new Set<string>();
   private fetchInFlight = new Map<string, Promise<string>>();
   private activeChapterId: string | null = null;
   private muted = false;
@@ -23,8 +40,9 @@ export class StorybookNarrator {
   private callbacks: NarratorCallbacks;
   private disposed = false;
 
-  constructor(callbacks: NarratorCallbacks = {}) {
+  constructor(callbacks: NarratorCallbacks = {}, storyId = 'isa') {
     this.callbacks = callbacks;
+    this.storyId = storyId;
     this.audio = new Audio();
     this.audio.preload = 'auto';
 
@@ -63,6 +81,26 @@ export class StorybookNarrator {
     this.callbacks.onStatusChange?.(next, error);
   }
 
+  private async tryLoadOffline(chapterId: string): Promise<string | null> {
+    if (!BUNDLED_OFFLINE_CHAPTERS.has(chapterId)) {
+      return null;
+    }
+    const localUrl = `./audio/${encodeURIComponent(this.storyId)}/${encodeURIComponent(chapterId)}.mp3`;
+    try {
+      const res = await fetch(localUrl);
+      if (!res.ok) return null;
+      const contentType = res.headers.get('content-type') || '';
+      if (contentType.includes('text/html')) return null;
+      const blob = await res.blob();
+      if (blob.size < 1000) return null;
+      const objUrl = URL.createObjectURL(blob);
+      this.blobUrls.add(objUrl);
+      return objUrl;
+    } catch {
+      return null;
+    }
+  }
+
   async ensureLoaded(chapterId: string): Promise<string> {
     const cached = this.urlCache.get(chapterId);
     if (cached) return cached;
@@ -71,19 +109,28 @@ export class StorybookNarrator {
     if (pending) return pending;
 
     const promise = (async () => {
-      const res = await fetch(`/api/narrate/${encodeURIComponent(chapterId)}?v=4`);
+      // 1. Offline bundled MP3 (instant, works with zero internet inside Android APK)
+      const offlineUrl = await this.tryLoadOffline(chapterId);
+      if (offlineUrl) {
+        this.urlCache.set(chapterId, offlineUrl);
+        return offlineUrl;
+      }
+
+      // 2. Fallback to dev/server TTS route only when file isn't bundled yet
+      const res = await fetch(`/api/narrate/${encodeURIComponent(chapterId)}?v=5`);
       if (!res.ok) {
-        let msg = 'ساخت صدای گوینده ناموفق بود.';
+        let msg = 'فایل صوتی این فصل هنوز آفلاین نشده و اتصال به سرور صدا در دسترس نیست.';
         try {
           const data = await res.json();
           if (data?.error) msg = String(data.error);
         } catch {
-          // keep default message
+          // Keep friendly Persian offline message
         }
         throw new Error(msg);
       }
       const blob = await res.blob();
       const objUrl = URL.createObjectURL(blob);
+      this.blobUrls.add(objUrl);
       this.urlCache.set(chapterId, objUrl);
       return objUrl;
     })();
@@ -170,9 +217,10 @@ export class StorybookNarrator {
     this.disposed = true;
     this.audio.pause();
     this.audio.src = '';
-    for (const url of this.urlCache.values()) {
+    for (const url of this.blobUrls) {
       URL.revokeObjectURL(url);
     }
+    this.blobUrls.clear();
     this.urlCache.clear();
   }
 }

@@ -6,3 +6,15 @@ coverage/
 *.log
 .env*
 !.env.example
+.cache/
+.playwright-cli/
+
+# Android release signing secrets — NEVER commit private keystores!
+android-signing/
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties

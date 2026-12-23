@@ -76,6 +76,11 @@ test('narrationTtsFa includes Persian/Arabic diacritics on all chapters and disa
   assert.ok(CHAPTERS[10].narrationTtsFa.includes('شَبِ شُما بِخَیْر و پُرْ اَز آرامِش'));
   for (const ch of CHAPTERS) {
     assert.equal(/بْنِ مَرْیَم|بن مریم/.test(ch.narrationTtsFa), false, `found بن مریم in ${ch.id}`);
+    assert.equal(
+      /دنباله‌دار|دُنْبالِه‌دار/.test(ch.narrationFa + ' ' + ch.narrationTtsFa),
+      false,
+      `found literal دنباله‌دار in ${ch.id}`,
+    );
   }
 });
 

@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CinemaOverlay } from './components/CinemaOverlay.tsx';
 import { StorybookFilm } from './components/StorybookFilm.tsx';
+import { StoryLibrary } from './components/StoryLibrary.tsx';
 import { CHAPTER_ARTWORK } from './story/artwork.ts';
 import { CHAPTERS } from './story/chapters.ts';
 import { NarratorStatus, StorybookNarrator } from './story/narrator.ts';
 
 interface StorybookDebugApi {
   getState: () => {
+    view: 'library' | 'player';
     chapterIndex: number;
     chapterId: string;
     progress: number;
@@ -18,6 +20,8 @@ interface StorybookDebugApi {
     uiVisible: boolean;
     showDrawer: boolean;
   };
+  openStory: (storyId: string) => void;
+  goToLibrary: () => void;
   startFilm: () => void;
   goToChapter: (index: number) => void;
   setPlaying: (playing: boolean) => void;
@@ -36,6 +40,7 @@ export default function App() {
   const narratorRef = useRef<StorybookNarrator | null>(null);
   const idleTimerRef = useRef<number | null>(null);
 
+  const [view, setView] = useState<'library' | 'player'>('library');
   const [chapterIndex, setChapterIndex] = useState(0);
   const [progress, setProgress] = useState(0);
   const [audioDuration, setAudioDuration] = useState<number>(0);
@@ -294,6 +299,30 @@ export default function App() {
     });
   }, []);
 
+  const handleOpenStory = useCallback((storyId: string) => {
+    if (storyId !== 'isa') return;
+    setView('player');
+    setChapterIndex(0);
+    setProgress(0);
+    progressRef.current = 0;
+    setHasStarted(false);
+    setHasEnded(false);
+    setIsPlaying(false);
+    setShowDrawer(false);
+    setNarratorError(null);
+    setUiVisible(true);
+    narratorRef.current?.stop();
+  }, []);
+
+  const handleBackToLibrary = useCallback(() => {
+    narratorRef.current?.stop();
+    setIsPlaying(false);
+    setHasStarted(false);
+    setHasEnded(false);
+    setShowDrawer(false);
+    setView('library');
+  }, []);
+
   const handleToggleFullscreen = useCallback(() => {
     if (!document.fullscreenElement) {
       void rootRef.current?.requestFullscreen?.().catch(() => {});
@@ -336,6 +365,7 @@ export default function App() {
   useEffect(() => {
     window.__storybookFilm = {
       getState: () => ({
+        view,
         chapterIndex,
         chapterId: chapter.id,
         progress,
@@ -347,8 +377,16 @@ export default function App() {
         uiVisible,
         showDrawer,
       }),
-      startFilm: handleStart,
-      goToChapter: (idx: number) => advanceToChapter(idx, false),
+      openStory: handleOpenStory,
+      goToLibrary: handleBackToLibrary,
+      startFilm: () => {
+        setView('player');
+        handleStart();
+      },
+      goToChapter: (idx: number) => {
+        setView('player');
+        advanceToChapter(idx, false);
+      },
       setPlaying: (playing: boolean) => setIsPlaying(playing),
       setProgress: (p: number) => {
         const clamped = Math.max(0, Math.min(1, p));
@@ -364,6 +402,8 @@ export default function App() {
     advanceToChapter,
     chapter.id,
     chapterIndex,
+    handleBackToLibrary,
+    handleOpenStory,
     handleStart,
     hasEnded,
     hasStarted,
@@ -373,7 +413,12 @@ export default function App() {
     progress,
     showDrawer,
     uiVisible,
+    view,
   ]);
+
+  if (view === 'library') {
+    return <StoryLibrary onSelectStory={handleOpenStory} />;
+  }
 
   return (
     <div
@@ -420,6 +465,7 @@ export default function App() {
           setNarratorError(null);
           void narratorRef.current?.playChapter(chapter.id, 0);
         }}
+        onBackToLibrary={handleBackToLibrary}
       />
     </div>
   );
