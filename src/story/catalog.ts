@@ -26,7 +26,7 @@ export const STORIES: StoryEntry[] = [
     chapterCount: CHAPTERS.length,
     durationLabelFa: 'حدود ۵ دقیقه',
     coverImage: CHAPTER_ARTWORK.s1,
-    offlineNoteFa: 'آماده و آفلاین (صوت ۹ از ۱۱ فصل ذخیره شده)',
+    offlineNoteFa: 'کاملاً آفلاین · هر ۱۱ فصل ذخیره شده',
     accentHex: '#F3C87B',
   },
   {

@@ -11514,6 +11514,16 @@ var BookOpen = createLucideIcon("book-open", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Check = createLucideIcon("check", [["path", {
+	d: "M20 6 9 17l-5-5",
+	key: "1gmf2c"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var ChevronLeft = createLucideIcon("chevron-left", [["path", {
 	d: "m15 18-6-6 6-6",
 	key: "1wnfg3"
@@ -11676,6 +11686,21 @@ var RotateCcw = createLucideIcon("rotate-ccw", [["path", {
 }], ["path", {
 	d: "M3 3v5h5",
 	key: "1xhq8a"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Settings = createLucideIcon("settings", [["path", {
+	d: "M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915",
+	key: "1i5ecw"
+}], ["circle", {
+	cx: "12",
+	cy: "12",
+	r: "3",
+	key: "1v7zrd"
 }]]);
 /**
 * @license lucide-react v0.546.0 - ISC
@@ -12970,7 +12995,7 @@ var STORIES = [
 		chapterCount: CHAPTERS.length,
 		durationLabelFa: "حدود ۵ دقیقه",
 		coverImage: CHAPTER_ARTWORK.s1,
-		offlineNoteFa: "آماده و آفلاین (صوت ۹ از ۱۱ فصل ذخیره شده)",
+		offlineNoteFa: "کاملاً آفلاین · هر ۱۱ فصل ذخیره شده",
 		accentHex: "#F3C87B"
 	},
 	{
@@ -13004,192 +13029,61 @@ var STORIES = [
 		accentHex: "#E9956A"
 	}
 ];
-// src/components/StoryLibrary.tsx
-function toPersianDigits(val) {
-	const digits = [
-		"۰",
-		"۱",
-		"۲",
-		"۳",
-		"۴",
-		"۵",
-		"۶",
-		"۷",
-		"۸",
-		"۹"
-	];
-	return String(val).replace(/\d/g, (d) => digits[Number(d)] ?? d);
-}
-function StoryLibrary({ onSelectStory }) {
-	const featured = STORIES.find((s) => s.status === "ready") ?? STORIES[0];
-	const upcoming = STORIES.filter((s) => s.status === "coming_soon");
-	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-		dir: "rtl",
-		className: "relative flex h-screen w-screen flex-col overflow-y-auto bg-[#07050a] font-persian text-[#f6ecd7]",
-		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			"aria-hidden": "true",
-			className: "pointer-events-none fixed inset-0 overflow-hidden",
-			children: [/* @__PURE__ */ import_jsx_runtime.jsx("img", {
-				src: featured.coverImage || CHAPTER_ARTWORK.s1,
-				alt: "",
-				className: "h-full w-full scale-105 object-cover opacity-26"
-			}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-				className: "absolute inset-0",
-				style: { background: "radial-gradient(ellipse 90% 80% at 50% 22%, rgba(20,14,24,0.62) 0%, rgba(7,5,10,0.92) 68%, rgba(5,4,8,0.98) 100%)" }
-			})]
-		}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-			className: "relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col justify-between gap-6 px-5 py-7 sm:px-8 sm:py-10",
-			children: [
-				/* @__PURE__ */ import_jsx_runtime.jsxs("header", {
-					className: "animate-fade-in-up flex flex-col items-center gap-2 text-center",
-					children: [
-						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-center gap-2.5 text-xs font-medium text-[#f7dca2]/90",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsx(BookOpen, { className: "h-4 w-4 text-[#f3c87b]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "مجموعهٔ قصه‌های شبانه برای کودکان و خانواده‌ها" })]
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
-							className: "font-arabic text-4xl font-bold leading-tight text-[#fff7e6] sm:text-5xl",
-							style: { textShadow: "0 4px 24px rgba(0,0,0,0.85)" },
-							children: "داستان‌های پیامبران"
-						}),
-						/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-							className: "max-w-xl text-sm leading-relaxed text-[#f2e5cb]/82 sm:text-base",
-							children: "قصه‌های قرآنیِ مهربانی و نور، با نقاشی‌های دست‌ساز و صدای گرم گویندهٔ فارسی"
-						})
-					]
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsxs("main", {
-					className: "animate-fade-in-up flex flex-col gap-6",
-					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
-						type: "button",
-						onClick: () => onSelectStory(featured.id),
-						className: "group relative grid w-full overflow-hidden rounded-3xl border border-[#f3d89f]/35 bg-[#120d13]/82 text-right shadow-[0_24px_70px_rgba(0,0,0,0.68)] transition-all duration-300 hover:border-[#f3c87b]/70 hover:shadow-[0_24px_80px_rgba(243,200,123,0.18)] md:grid-cols-12 cursor-pointer",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "relative aspect-[16/10] w-full overflow-hidden bg-black md:col-span-7 md:aspect-auto md:min-h-[300px]",
-							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsx("img", {
-									src: featured.coverImage,
-									alt: featured.titleFa,
-									className: "h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("div", {
-									"aria-hidden": "true",
-									className: "pointer-events-none absolute inset-0",
-									style: { background: "linear-gradient(to left, rgba(18,13,19,0.72) 0%, rgba(18,13,19,0.12) 45%, rgba(18,13,19,0) 100%)" }
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: "absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-[#120d10]/82 px-3 py-1 text-xs font-medium text-[#f8e1a9] border border-[#f3c87b]/40",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "h-3.5 w-3.5 text-[#f3c87b]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "آمادهٔ پخش" })]
-								})
-							]
-						}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex flex-col justify-between gap-4 p-6 md:col-span-5 md:p-7",
-							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-								className: "flex flex-col gap-2.5",
-								children: [
-									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-										className: "font-arabic text-xl text-[#f7dca2]",
-										children: featured.arabicPhrase
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
-										className: "font-arabic text-3xl font-bold text-[#fff7e6] sm:text-[34px] leading-snug",
-										children: featured.titleFa
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-										className: "text-sm leading-relaxed text-[#f2e5cb]/82",
-										children: featured.subtitleFa
-									}),
-									/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "mt-1 flex flex-wrap items-center gap-3 text-xs text-[#ecdab8]/80",
-										children: [
-											/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [toPersianDigits(featured.chapterCount), " فصل مصور"] }),
-											/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "h-1 w-1 rounded-full bg-[#f3c87b]/60" }),
-											/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-												className: "inline-flex items-center gap-1",
-												children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "h-3.5 w-3.5 text-[#f3c87b]/80" }), featured.durationLabelFa]
-											})
-										]
-									}),
-									featured.offlineNoteFa && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-										className: "inline-flex w-fit items-center gap-1.5 rounded-full border border-[#6bc2c8]/30 bg-[#132226]/70 px-3 py-1 text-[11px] text-[#bfe8eb]",
-										children: [/* @__PURE__ */ import_jsx_runtime.jsx(WifiOff, { className: "h-3 w-3" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: featured.offlineNoteFa })]
-									})
-								]
-							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								className: "flex items-center",
-								children: /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
-									className: "inline-flex items-center gap-2.5 rounded-full bg-gradient-to-l from-[#d9a24a] via-[#f1c772] to-[#e4b35d] px-7 py-3 text-sm font-semibold text-[#1a1207] shadow-[0_10px_28px_rgba(241,199,114,0.32)] transition-transform duration-200 group-hover:scale-[1.03]",
-									children: [/* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "h-4 w-4 fill-[#1a1207]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "شروع داستان با گوینده" })]
-								})
-							})]
-						})]
-					}), /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
-						className: "flex flex-col gap-3",
-						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-							className: "flex items-center gap-2.5",
-							children: [
-								/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "h-px flex-1 bg-gradient-to-l from-[#f3c87b]/30 to-transparent" }),
-								/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-									className: "text-xs font-medium text-[#f3d89f]/80",
-									children: "قصه‌های بعدی در راه"
-								}),
-								/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "h-px flex-1 bg-gradient-to-r from-[#f3c87b]/30 to-transparent" })
-							]
-						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-							className: "grid grid-cols-1 gap-3 sm:grid-cols-3",
-							children: upcoming.map((story) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
-								"aria-disabled": "true",
-								className: "flex flex-col justify-between gap-3 rounded-2xl border border-[#f3d89f]/16 bg-[#110c12]/66 p-4 text-right opacity-85",
-								children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-									className: "flex flex-col gap-1.5",
-									children: [
-										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
-											className: "flex items-center justify-between gap-2",
-											children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "font-arabic text-base",
-												style: { color: story.accentHex },
-												children: story.arabicPhrase
-											}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
-												className: "rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[10px] text-[#e7d7ba]/80",
-												children: "به‌زودی"
-											})]
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
-											className: "text-base font-semibold text-[#fff3dc]",
-											children: story.titleFa
-										}),
-										/* @__PURE__ */ import_jsx_runtime.jsx("p", {
-											className: "text-xs leading-relaxed text-[#e7d7ba]/68",
-											children: story.subtitleFa
-										})
-									]
-								})
-							}, story.id))
-						})]
-					})]
-				}),
-				/* @__PURE__ */ import_jsx_runtime.jsx("footer", {
-					className: "text-center text-[11px] text-[#e7d7ba]/55",
-					children: "طراحی‌شده برای تماشا و شنیدن آرام، بدون تبلیغ و بدون موسیقی پس‌زمینه"
-				})
-			]
-		})]
-	});
-}
 // src/story/narrator.ts
-var BUNDLED_OFFLINE_CHAPTERS = /* @__PURE__ */ new Set([
-	"s1",
-	"s2",
-	"s3",
-	"s4",
-	"s5",
-	"s6",
-	"s7",
-	"s8",
-	"s9"
-]);
+var STORAGE_KEY = "prophets_narrator_voice";
+var VOICE_OPTIONS = [{
+	id: "elevenlabs",
+	labelFa: "صدای گرم راوی (ElevenLabs)",
+	descriptionFa: "گویندهٔ یکدست و آرام برای همهٔ فصل‌ها",
+	offlineCountFa: "۱۱ از ۱۱ فصل کاملاً آفلاین",
+	bundledChapters: /* @__PURE__ */ new Set([
+		"s1",
+		"s2",
+		"s3",
+		"s4",
+		"s5",
+		"s6",
+		"s7",
+		"s8",
+		"s9",
+		"s10",
+		"s11"
+	])
+}, {
+	id: "gemini",
+	labelFa: "صدای گویندهٔ فارسی (Gemini)",
+	descriptionFa: "نسخهٔ اولیه با لحن قصه‌گوی ملایم",
+	offlineCountFa: "۹ از ۱۱ فصل آفلاین (فصل ۱۰ و ۱۱ ناقص)",
+	bundledChapters: /* @__PURE__ */ new Set([
+		"s1",
+		"s2",
+		"s3",
+		"s4",
+		"s5",
+		"s6",
+		"s7",
+		"s8",
+		"s9"
+	])
+}];
+var DEFAULT_VOICE_ID = "elevenlabs";
+function getSavedVoiceId() {
+	try {
+		const raw = window.localStorage.getItem(STORAGE_KEY);
+		if (raw === "elevenlabs" || raw === "gemini") return raw;
+	} catch {}
+	return DEFAULT_VOICE_ID;
+}
+function saveVoiceId(voice) {
+	try {
+		window.localStorage.setItem(STORAGE_KEY, voice);
+	} catch {}
+}
+function getVoiceOption(voice) {
+	return VOICE_OPTIONS.find((v) => v.id === voice) ?? VOICE_OPTIONS[0];
+}
 var StorybookNarrator = class {
-	constructor(callbacks = {}, storyId = "isa") {
+	constructor(callbacks = {}, storyId = "isa", voiceId = DEFAULT_VOICE_ID) {
 		this.urlCache = /* @__PURE__ */ new Map();
 		this.blobUrls = /* @__PURE__ */ new Set();
 		this.fetchInFlight = /* @__PURE__ */ new Map();
@@ -13199,6 +13093,7 @@ var StorybookNarrator = class {
 		this.disposed = false;
 		this.callbacks = callbacks;
 		this.storyId = storyId;
+		this.voiceId = voiceId;
 		this.audio = new Audio();
 		this.audio.preload = "auto";
 		this.audio.addEventListener("timeupdate", () => {
@@ -13228,9 +13123,20 @@ var StorybookNarrator = class {
 		this.status = next;
 		this.callbacks.onStatusChange?.(next, error);
 	}
-	async tryLoadOffline(chapterId) {
-		if (!BUNDLED_OFFLINE_CHAPTERS.has(chapterId)) return null;
-		const localUrl = `./audio/${encodeURIComponent(this.storyId)}/${encodeURIComponent(chapterId)}.mp3`;
+	cacheKey(chapterId) {
+		return `${this.voiceId}:${chapterId}`;
+	}
+	setVoice(voiceId) {
+		if (this.voiceId === voiceId) return;
+		this.voiceId = voiceId;
+		this.audio.pause();
+		this.audio.src = "";
+		this.activeChapterId = null;
+		this.setStatus("idle");
+	}
+	async tryLoadOffline(chapterId, voice) {
+		if (!getVoiceOption(voice).bundledChapters.has(chapterId)) return null;
+		const localUrl = `./audio/${encodeURIComponent(this.storyId)}/${encodeURIComponent(voice)}/${encodeURIComponent(chapterId)}.mp3`;
 		try {
 			const res = await fetch(localUrl);
 			if (!res.ok) return null;
@@ -13245,40 +13151,40 @@ var StorybookNarrator = class {
 		}
 	}
 	async ensureLoaded(chapterId) {
-		const cached = this.urlCache.get(chapterId);
+		const voice = this.voiceId;
+		const key = this.cacheKey(chapterId);
+		const cached = this.urlCache.get(key);
 		if (cached) return cached;
-		const pending = this.fetchInFlight.get(chapterId);
+		const pending = this.fetchInFlight.get(key);
 		if (pending) return pending;
 		const promise = (async () => {
-			const offlineUrl = await this.tryLoadOffline(chapterId);
+			const offlineUrl = await this.tryLoadOffline(chapterId, voice);
 			if (offlineUrl) {
-				this.urlCache.set(chapterId, offlineUrl);
+				this.urlCache.set(key, offlineUrl);
 				return offlineUrl;
 			}
-			const res = await fetch(`/api/narrate/${encodeURIComponent(chapterId)}?v=5`);
-			if (!res.ok) {
-				let msg = "فایل صوتی این فصل هنوز آفلاین نشده و اتصال به سرور صدا در دسترس نیست.";
-				try {
-					const data = await res.json();
-					if (data?.error) msg = String(data.error);
-				} catch {}
-				throw new Error(msg);
+			if (voice === "gemini") {
+				const res = await fetch(`/api/narrate/${encodeURIComponent(chapterId)}?v=5`);
+				if (res.ok) {
+					const blob = await res.blob();
+					const objUrl = URL.createObjectURL(blob);
+					this.blobUrls.add(objUrl);
+					this.urlCache.set(key, objUrl);
+					return objUrl;
+				}
 			}
-			const blob = await res.blob();
-			const objUrl = URL.createObjectURL(blob);
-			this.blobUrls.add(objUrl);
-			this.urlCache.set(chapterId, objUrl);
-			return objUrl;
+			throw new Error("فایل صوتی این فصل برای گویندهٔ انتخاب‌شده هنوز ذخیره نشده است.");
 		})();
-		this.fetchInFlight.set(chapterId, promise);
+		this.fetchInFlight.set(key, promise);
 		try {
 			return await promise;
 		} finally {
-			this.fetchInFlight.delete(chapterId);
+			this.fetchInFlight.delete(key);
 		}
 	}
 	preload(chapterId) {
-		if (this.urlCache.has(chapterId) || this.fetchInFlight.has(chapterId)) return;
+		const key = this.cacheKey(chapterId);
+		if (this.urlCache.has(key) || this.fetchInFlight.has(key)) return;
 		this.ensureLoaded(chapterId).catch(() => {});
 	}
 	async playChapter(chapterId, startAtSec = 0) {
@@ -13340,6 +13246,257 @@ var StorybookNarrator = class {
 		this.urlCache.clear();
 	}
 };
+// src/components/StoryLibrary.tsx
+function toPersianDigits(val) {
+	const digits = [
+		"۰",
+		"۱",
+		"۲",
+		"۳",
+		"۴",
+		"۵",
+		"۶",
+		"۷",
+		"۸",
+		"۹"
+	];
+	return String(val).replace(/\d/g, (d) => digits[Number(d)] ?? d);
+}
+function StoryLibrary({ voiceId, onChangeVoice, onSelectStory }) {
+	const [showSettings, setShowSettings] = import_react.useState(false);
+	const featured = STORIES.find((s) => s.status === "ready") ?? STORIES[0];
+	const upcoming = STORIES.filter((s) => s.status === "coming_soon");
+	const activeVoice = getVoiceOption(voiceId);
+	import_react.useEffect(() => {
+		if (!showSettings) return;
+		const onKey = (e) => {
+			if (e.key === "Escape") setShowSettings(false);
+		};
+		window.addEventListener("keydown", onKey);
+		return () => window.removeEventListener("keydown", onKey);
+	}, [showSettings]);
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+		dir: "rtl",
+		className: "relative flex h-screen w-screen flex-col overflow-y-auto bg-[#07050a] font-persian text-[#f6ecd7]",
+		children: [
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				"aria-hidden": "true",
+				className: "pointer-events-none fixed inset-0 overflow-hidden",
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("img", {
+					src: featured.coverImage || CHAPTER_ARTWORK.s1,
+					alt: "",
+					className: "h-full w-full scale-105 object-cover opacity-26"
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+					className: "absolute inset-0",
+					style: { background: "radial-gradient(ellipse 90% 80% at 50% 22%, rgba(20,14,24,0.62) 0%, rgba(7,5,10,0.92) 68%, rgba(5,4,8,0.98) 100%)" }
+				})]
+			}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+				className: "relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col justify-between gap-6 px-5 py-7 sm:px-8 sm:py-10",
+				children: [
+					/* @__PURE__ */ import_jsx_runtime.jsxs("header", {
+						className: "animate-fade-in-up relative flex flex-col items-center gap-2 text-center",
+						children: [
+							/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => setShowSettings(true),
+								"aria-label": "تنظیمات",
+								title: "تنظیمات",
+								className: "absolute left-0 top-0 inline-flex items-center gap-1.5 rounded-full border border-[#f3d89f]/28 bg-[#120d13]/78 px-3.5 py-2 text-xs font-medium text-[#f5e8cf] transition-colors hover:border-[#f3c87b]/65 hover:bg-[#1e151d]/90 cursor-pointer",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(Settings, { className: "h-3.5 w-3.5 text-[#f3c87b]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "تنظیمات" })]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-2.5 text-xs font-medium text-[#f7dca2]/90",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(BookOpen, { className: "h-4 w-4 text-[#f3c87b]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "مجموعهٔ قصه‌های شبانه برای کودکان و خانواده‌ها" })]
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("h1", {
+								className: "font-arabic text-4xl font-bold leading-tight text-[#fff7e6] sm:text-5xl",
+								style: { textShadow: "0 4px 24px rgba(0,0,0,0.85)" },
+								children: "داستان‌های پیامبران"
+							}),
+							/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+								className: "max-w-xl text-sm leading-relaxed text-[#f2e5cb]/82 sm:text-base",
+								children: "قصه‌های قرآنیِ مهربانی و نور، با نقاشی‌های دست‌ساز و صدای گرم گویندهٔ فارسی"
+							})
+						]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("main", {
+						className: "animate-fade-in-up flex flex-col gap-6",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+							type: "button",
+							onClick: () => onSelectStory(featured.id),
+							className: "group relative grid w-full overflow-hidden rounded-3xl border border-[#f3d89f]/35 bg-[#120d13]/82 text-right shadow-[0_24px_70px_rgba(0,0,0,0.68)] transition-all duration-300 hover:border-[#f3c87b]/70 hover:shadow-[0_24px_80px_rgba(243,200,123,0.18)] md:grid-cols-12 cursor-pointer",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "relative aspect-[16/10] w-full overflow-hidden bg-black md:col-span-7 md:aspect-auto md:min-h-[300px]",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("img", {
+										src: featured.coverImage,
+										alt: featured.titleFa,
+										className: "h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("div", {
+										"aria-hidden": "true",
+										className: "pointer-events-none absolute inset-0",
+										style: { background: "linear-gradient(to left, rgba(18,13,19,0.72) 0%, rgba(18,13,19,0.12) 45%, rgba(18,13,19,0) 100%)" }
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-[#120d10]/82 px-3 py-1 text-xs font-medium text-[#f8e1a9] border border-[#f3c87b]/40",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Sparkles, { className: "h-3.5 w-3.5 text-[#f3c87b]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "آمادهٔ پخش" })]
+									})
+								]
+							}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex flex-col justify-between gap-4 p-6 md:col-span-5 md:p-7",
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex flex-col gap-2.5",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "font-arabic text-xl text-[#f7dca2]",
+											children: featured.arabicPhrase
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+											className: "font-arabic text-3xl font-bold text-[#fff7e6] sm:text-[34px] leading-snug",
+											children: featured.titleFa
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+											className: "text-sm leading-relaxed text-[#f2e5cb]/82",
+											children: featured.subtitleFa
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "mt-1 flex flex-wrap items-center gap-3 text-xs text-[#ecdab8]/80",
+											children: [
+												/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [toPersianDigits(featured.chapterCount), " فصل مصور"] }),
+												/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "h-1 w-1 rounded-full bg-[#f3c87b]/60" }),
+												/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+													className: "inline-flex items-center gap-1",
+													children: [/* @__PURE__ */ import_jsx_runtime.jsx(Clock, { className: "h-3.5 w-3.5 text-[#f3c87b]/80" }), featured.durationLabelFa]
+												})
+											]
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+											className: "inline-flex w-fit items-center gap-1.5 rounded-full border border-[#6bc2c8]/30 bg-[#132226]/70 px-3 py-1 text-[11px] text-[#bfe8eb]",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(WifiOff, { className: "h-3 w-3" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: activeVoice.offlineCountFa })]
+										})
+									]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									className: "flex items-center",
+									children: /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+										className: "inline-flex items-center gap-2.5 rounded-full bg-gradient-to-l from-[#d9a24a] via-[#f1c772] to-[#e4b35d] px-7 py-3 text-sm font-semibold text-[#1a1207] shadow-[0_10px_28px_rgba(241,199,114,0.32)] transition-transform duration-200 group-hover:scale-[1.03]",
+										children: [/* @__PURE__ */ import_jsx_runtime.jsx(Play, { className: "h-4 w-4 fill-[#1a1207]" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: "شروع داستان با گوینده" })]
+									})
+								})]
+							})]
+						}), /* @__PURE__ */ import_jsx_runtime.jsxs("section", {
+							className: "flex flex-col gap-3",
+							children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+								className: "flex items-center gap-2.5",
+								children: [
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "h-px flex-1 bg-gradient-to-l from-[#f3c87b]/30 to-transparent" }),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+										className: "text-xs font-medium text-[#f3d89f]/80",
+										children: "قصه‌های بعدی در راه"
+									}),
+									/* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "h-px flex-1 bg-gradient-to-r from-[#f3c87b]/30 to-transparent" })
+								]
+							}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+								className: "grid grid-cols-1 gap-3 sm:grid-cols-3",
+								children: upcoming.map((story) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+									"aria-disabled": "true",
+									className: "flex flex-col justify-between gap-3 rounded-2xl border border-[#f3d89f]/16 bg-[#110c12]/66 p-4 text-right opacity-85",
+									children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+										className: "flex flex-col gap-1.5",
+										children: [
+											/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+												className: "flex items-center justify-between gap-2",
+												children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "font-arabic text-base",
+													style: { color: story.accentHex },
+													children: story.arabicPhrase
+												}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+													className: "rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[10px] text-[#e7d7ba]/80",
+													children: "به‌زودی"
+												})]
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("h3", {
+												className: "text-base font-semibold text-[#fff3dc]",
+												children: story.titleFa
+											}),
+											/* @__PURE__ */ import_jsx_runtime.jsx("p", {
+												className: "text-xs leading-relaxed text-[#e7d7ba]/68",
+												children: story.subtitleFa
+											})
+										]
+									})
+								}, story.id))
+							})]
+						})]
+					}),
+					/* @__PURE__ */ import_jsx_runtime.jsx("footer", {
+						className: "text-center text-[11px] text-[#e7d7ba]/55",
+						children: "طراحی‌شده برای تماشا و شنیدن آرام، بدون تبلیغ و بدون موسیقی پس‌زمینه"
+					})
+				]
+			}),
+			showSettings && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+				className: "fixed inset-0 z-50 flex items-center justify-center bg-[#050307]/78 p-4 backdrop-blur-md",
+				onClick: () => setShowSettings(false),
+				role: "dialog",
+				"aria-modal": "true",
+				"aria-labelledby": "settings-title",
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+					className: "animate-fade-in-up w-full max-w-md rounded-2xl border border-[#f3d89f]/30 bg-[#120d13] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.82)]",
+					onClick: (e) => e.stopPropagation(),
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+						className: "mb-4 flex items-center justify-between border-b border-[#f3d89f]/15 pb-3",
+						children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("h2", {
+							id: "settings-title",
+							className: "text-base font-semibold text-[#fff4de]",
+							children: "تنظیمات اپلیکیشن"
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
+							className: "text-xs text-[#e7d7ba]/68",
+							children: "انتخاب صدای گویندهٔ داستان‌ها"
+						})] }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
+							type: "button",
+							onClick: () => setShowSettings(false),
+							"aria-label": "بستن تنظیمات",
+							className: "flex h-8 w-8 items-center justify-center rounded-full text-[#f3e6cb] hover:bg-white/10 cursor-pointer",
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(X, { className: "h-4 w-4" })
+						})]
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
+						className: "flex flex-col gap-2.5",
+						children: VOICE_OPTIONS.map((option) => {
+							const selected = option.id === voiceId;
+							return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
+								type: "button",
+								onClick: () => onChangeVoice(option.id),
+								className: `flex items-start justify-between gap-3 rounded-xl border p-3.5 text-right transition-all cursor-pointer ${selected ? "border-[#f3c87b] bg-[#f3c87b]/12 shadow-[0_0_20px_rgba(243,200,123,0.14)]" : "border-white/12 bg-white/[0.03] hover:border-[#f3d89f]/45"}`,
+								children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
+									className: "flex flex-col gap-1",
+									children: [
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-sm font-semibold text-[#fff4de]",
+											children: option.labelFa
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsx("span", {
+											className: "text-xs text-[#e7d7ba]/74",
+											children: option.descriptionFa
+										}),
+										/* @__PURE__ */ import_jsx_runtime.jsxs("span", {
+											className: "mt-0.5 inline-flex w-fit items-center gap-1 rounded-full border border-[#6bc2c8]/28 bg-[#132226]/65 px-2.5 py-0.5 text-[10px] text-[#bfe8eb]",
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx(WifiOff, { className: "h-2.5 w-2.5" }), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: option.offlineCountFa })]
+										})
+									]
+								}), /* @__PURE__ */ import_jsx_runtime.jsx("span", {
+									className: `mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${selected ? "border-[#f3c87b] bg-[#f3c87b] text-[#1a1207]" : "border-white/25 bg-transparent"}`,
+									children: selected && /* @__PURE__ */ import_jsx_runtime.jsx(Check, { className: "h-3.5 w-3.5 stroke-[2.8]" })
+								})]
+							}, option.id);
+						})
+					})]
+				})
+			})
+		]
+	});
+}
 // src/App.tsx
 function App() {
 	const rootRef = import_react.useRef(null);
@@ -13353,6 +13510,7 @@ function App() {
 	const [hasEnded, setHasEnded] = import_react.useState(false);
 	const [isPlaying, setIsPlaying] = import_react.useState(false);
 	const [narratorEnabled, setNarratorEnabled] = import_react.useState(true);
+	const [voiceId, setVoiceId] = import_react.useState(() => getSavedVoiceId());
 	const [narratorStatus, setNarratorStatus] = import_react.useState("idle");
 	const [narratorError, setNarratorError] = import_react.useState(null);
 	const [uiVisible, setUiVisible] = import_react.useState(true);
@@ -13422,7 +13580,7 @@ function App() {
 					setHasEnded(true);
 				}
 			}
-		});
+		}, "isa", getSavedVoiceId());
 		narratorRef.current = narrator;
 		const preload1 = new Image();
 		preload1.src = CHAPTER_ARTWORK.s2;
@@ -13568,6 +13726,11 @@ function App() {
 		setShowDrawer(false);
 		setView("library");
 	}, []);
+	const handleChangeVoice = import_react.useCallback((nextVoice) => {
+		setVoiceId(nextVoice);
+		saveVoiceId(nextVoice);
+		narratorRef.current?.setVoice(nextVoice);
+	}, []);
 	const handleToggleFullscreen = import_react.useCallback(() => {
 		if (!document.fullscreenElement) rootRef.current?.requestFullscreen?.().catch(() => {});
 		else document.exitFullscreen?.().catch(() => {});
@@ -13604,6 +13767,7 @@ function App() {
 				isPlaying,
 				narratorEnabled,
 				narratorStatus,
+				voiceId,
 				uiVisible,
 				showDrawer
 			}),
@@ -13643,9 +13807,14 @@ function App() {
 		progress,
 		showDrawer,
 		uiVisible,
-		view
+		view,
+		voiceId
 	]);
-	if (view === "library") return /* @__PURE__ */ import_jsx_runtime.jsx(StoryLibrary, { onSelectStory: handleOpenStory });
+	if (view === "library") return /* @__PURE__ */ import_jsx_runtime.jsx(StoryLibrary, {
+		voiceId,
+		onChangeVoice: handleChangeVoice,
+		onSelectStory: handleOpenStory
+	});
 	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		ref: rootRef,
 		dir: "rtl",

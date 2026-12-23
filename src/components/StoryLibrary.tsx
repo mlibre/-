@@ -1,8 +1,12 @@
-import { BookOpen, Clock, Play, Sparkles, WifiOff } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { BookOpen, Check, Clock, Play, Settings, Sparkles, WifiOff, X } from 'lucide-react';
 import { CHAPTER_ARTWORK } from '../story/artwork.ts';
 import { STORIES, StoryEntry } from '../story/catalog.ts';
+import { VOICE_OPTIONS, VoiceId, getVoiceOption } from '../story/narrator.ts';
 
 interface StoryLibraryProps {
+  voiceId: VoiceId;
+  onChangeVoice: (voice: VoiceId) => void;
   onSelectStory: (storyId: string) => void;
 }
 
@@ -11,9 +15,20 @@ function toPersianDigits(val: number | string): string {
   return String(val).replace(/\d/g, (d) => digits[Number(d)] ?? d);
 }
 
-export function StoryLibrary({ onSelectStory }: StoryLibraryProps) {
+export function StoryLibrary({ voiceId, onChangeVoice, onSelectStory }: StoryLibraryProps) {
+  const [showSettings, setShowSettings] = useState(false);
   const featured = STORIES.find((s) => s.status === 'ready') ?? STORIES[0];
   const upcoming = STORIES.filter((s) => s.status === 'coming_soon');
+  const activeVoice = getVoiceOption(voiceId);
+
+  useEffect(() => {
+    if (!showSettings) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowSettings(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showSettings]);
 
   return (
     <div
@@ -38,8 +53,19 @@ export function StoryLibrary({ onSelectStory }: StoryLibraryProps) {
 
       {/* Content */}
       <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col justify-between gap-6 px-5 py-7 sm:px-8 sm:py-10">
-        {/* Header */}
-        <header className="animate-fade-in-up flex flex-col items-center gap-2 text-center">
+        {/* Header with subtle app settings button */}
+        <header className="animate-fade-in-up relative flex flex-col items-center gap-2 text-center">
+          <button
+            type="button"
+            onClick={() => setShowSettings(true)}
+            aria-label="تنظیمات"
+            title="تنظیمات"
+            className="absolute left-0 top-0 inline-flex items-center gap-1.5 rounded-full border border-[#f3d89f]/28 bg-[#120d13]/78 px-3.5 py-2 text-xs font-medium text-[#f5e8cf] transition-colors hover:border-[#f3c87b]/65 hover:bg-[#1e151d]/90 cursor-pointer"
+          >
+            <Settings className="h-3.5 w-3.5 text-[#f3c87b]" />
+            <span>تنظیمات</span>
+          </button>
+
           <div className="flex items-center gap-2.5 text-xs font-medium text-[#f7dca2]/90">
             <BookOpen className="h-4 w-4 text-[#f3c87b]" />
             <span>مجموعهٔ قصه‌های شبانه برای کودکان و خانواده‌ها</span>
@@ -101,12 +127,10 @@ export function StoryLibrary({ onSelectStory }: StoryLibraryProps) {
                   </span>
                 </div>
 
-                {featured.offlineNoteFa && (
-                  <div className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#6bc2c8]/30 bg-[#132226]/70 px-3 py-1 text-[11px] text-[#bfe8eb]">
-                    <WifiOff className="h-3 w-3" />
-                    <span>{featured.offlineNoteFa}</span>
-                  </div>
-                )}
+                <div className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#6bc2c8]/30 bg-[#132226]/70 px-3 py-1 text-[11px] text-[#bfe8eb]">
+                  <WifiOff className="h-3 w-3" />
+                  <span>{activeVoice.offlineCountFa}</span>
+                </div>
               </div>
 
               <div className="flex items-center">
@@ -159,6 +183,75 @@ export function StoryLibrary({ onSelectStory }: StoryLibraryProps) {
           طراحی‌شده برای تماشا و شنیدن آرام، بدون تبلیغ و بدون موسیقی پس‌زمینه
         </footer>
       </div>
+
+      {/* App Settings Modal — voice choice lives ONLY here */}
+      {showSettings && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#050307]/78 p-4 backdrop-blur-md"
+          onClick={() => setShowSettings(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="settings-title"
+        >
+          <div
+            className="animate-fade-in-up w-full max-w-md rounded-2xl border border-[#f3d89f]/30 bg-[#120d13] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.82)]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-4 flex items-center justify-between border-b border-[#f3d89f]/15 pb-3">
+              <div>
+                <h2 id="settings-title" className="text-base font-semibold text-[#fff4de]">
+                  تنظیمات اپلیکیشن
+                </h2>
+                <p className="text-xs text-[#e7d7ba]/68">انتخاب صدای گویندهٔ داستان‌ها</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowSettings(false)}
+                aria-label="بستن تنظیمات"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-[#f3e6cb] hover:bg-white/10 cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="flex flex-col gap-2.5">
+              {VOICE_OPTIONS.map((option) => {
+                const selected = option.id === voiceId;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={() => onChangeVoice(option.id)}
+                    className={`flex items-start justify-between gap-3 rounded-xl border p-3.5 text-right transition-all cursor-pointer ${
+                      selected
+                        ? 'border-[#f3c87b] bg-[#f3c87b]/12 shadow-[0_0_20px_rgba(243,200,123,0.14)]'
+                        : 'border-white/12 bg-white/[0.03] hover:border-[#f3d89f]/45'
+                    }`}
+                  >
+                    <div className="flex flex-col gap-1">
+                      <span className="text-sm font-semibold text-[#fff4de]">{option.labelFa}</span>
+                      <span className="text-xs text-[#e7d7ba]/74">{option.descriptionFa}</span>
+                      <span className="mt-0.5 inline-flex w-fit items-center gap-1 rounded-full border border-[#6bc2c8]/28 bg-[#132226]/65 px-2.5 py-0.5 text-[10px] text-[#bfe8eb]">
+                        <WifiOff className="h-2.5 w-2.5" />
+                        <span>{option.offlineCountFa}</span>
+                      </span>
+                    </div>
+                    <span
+                      className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+                        selected
+                          ? 'border-[#f3c87b] bg-[#f3c87b] text-[#1a1207]'
+                          : 'border-white/25 bg-transparent'
+                      }`}
+                    >
+                      {selected && <Check className="h-3.5 w-3.5 stroke-[2.8]" />}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

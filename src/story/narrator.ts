@@ -1,14 +1,64 @@
 /**
- * Client-side narrator audio manager with offline-first playback:
- * 1. First loads the bundled offline MP3 inside `./audio/<storyId>/<chapterId>.mp3`
- *    (so the Android APK and web app work completely offline after install).
- * 2. Falls back to server-side Gemini TTS (`/api/narrate/:chapterId`) only when
- *    a chapter's offline MP3 is not yet bundled in the app.
- *
- * Also keeps a silent next-chapter preload for seamless transitions.
+ * Client-side narrator audio manager with offline-first playback and
+ * selectable voice packs:
+ * - 'elevenlabs' (default): 11/11 chapters bundled offline in ./audio/<storyId>/elevenlabs/<id>.mp3
+ * - 'gemini': 9/11 chapters bundled offline in ./audio/<storyId>/gemini/<id>.mp3
+ *   (falls back to server-side /api/narrate/:chapterId only for unbundled chapters).
  */
 
 export type NarratorStatus = 'idle' | 'loading' | 'playing' | 'paused' | 'error';
+export type VoiceId = 'elevenlabs' | 'gemini';
+
+export interface VoiceOption {
+  id: VoiceId;
+  labelFa: string;
+  descriptionFa: string;
+  offlineCountFa: string;
+  bundledChapters: Set<string>;
+}
+
+const STORAGE_KEY = 'prophets_narrator_voice';
+
+export const VOICE_OPTIONS: VoiceOption[] = [
+  {
+    id: 'elevenlabs',
+    labelFa: 'صدای گرم راوی (ElevenLabs)',
+    descriptionFa: 'گویندهٔ یکدست و آرام برای همهٔ فصل‌ها',
+    offlineCountFa: '۱۱ از ۱۱ فصل کاملاً آفلاین',
+    bundledChapters: new Set(['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11']),
+  },
+  {
+    id: 'gemini',
+    labelFa: 'صدای گویندهٔ فارسی (Gemini)',
+    descriptionFa: 'نسخهٔ اولیه با لحن قصه‌گوی ملایم',
+    offlineCountFa: '۹ از ۱۱ فصل آفلاین (فصل ۱۰ و ۱۱ ناقص)',
+    bundledChapters: new Set(['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9']),
+  },
+];
+
+export const DEFAULT_VOICE_ID: VoiceId = 'elevenlabs';
+
+export function getSavedVoiceId(): VoiceId {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (raw === 'elevenlabs' || raw === 'gemini') return raw;
+  } catch {
+    // Ignore storage errors (private mode, restricted WebView)
+  }
+  return DEFAULT_VOICE_ID;
+}
+
+export function saveVoiceId(voice: VoiceId): void {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, voice);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function getVoiceOption(voice: VoiceId): VoiceOption {
+  return VOICE_OPTIONS.find((v) => v.id === voice) ?? VOICE_OPTIONS[0];
+}
 
 export interface NarratorCallbacks {
   onStatusChange?: (status: NarratorStatus, error?: string) => void;
@@ -16,21 +66,10 @@ export interface NarratorCallbacks {
   onEnded?: () => void;
 }
 
-export const BUNDLED_OFFLINE_CHAPTERS = new Set([
-  's1',
-  's2',
-  's3',
-  's4',
-  's5',
-  's6',
-  's7',
-  's8',
-  's9',
-]);
-
 export class StorybookNarrator {
   private audio: HTMLAudioElement;
   private storyId: string;
+  private voiceId: VoiceId;
   private urlCache = new Map<string, string>();
   private blobUrls = new Set<string>();
   private fetchInFlight = new Map<string, Promise<string>>();
@@ -40,9 +79,10 @@ export class StorybookNarrator {
   private callbacks: NarratorCallbacks;
   private disposed = false;
 
-  constructor(callbacks: NarratorCallbacks = {}, storyId = 'isa') {
+  constructor(callbacks: NarratorCallbacks = {}, storyId = 'isa', voiceId: VoiceId = DEFAULT_VOICE_ID) {
     this.callbacks = callbacks;
     this.storyId = storyId;
+    this.voiceId = voiceId;
     this.audio = new Audio();
     this.audio.preload = 'auto';
 
@@ -81,11 +121,25 @@ export class StorybookNarrator {
     this.callbacks.onStatusChange?.(next, error);
   }
 
-  private async tryLoadOffline(chapterId: string): Promise<string | null> {
-    if (!BUNDLED_OFFLINE_CHAPTERS.has(chapterId)) {
+  private cacheKey(chapterId: string): string {
+    return `${this.voiceId}:${chapterId}`;
+  }
+
+  setVoice(voiceId: VoiceId): void {
+    if (this.voiceId === voiceId) return;
+    this.voiceId = voiceId;
+    this.audio.pause();
+    this.audio.src = '';
+    this.activeChapterId = null;
+    this.setStatus('idle');
+  }
+
+  private async tryLoadOffline(chapterId: string, voice: VoiceId): Promise<string | null> {
+    const option = getVoiceOption(voice);
+    if (!option.bundledChapters.has(chapterId)) {
       return null;
     }
-    const localUrl = `./audio/${encodeURIComponent(this.storyId)}/${encodeURIComponent(chapterId)}.mp3`;
+    const localUrl = `./audio/${encodeURIComponent(this.storyId)}/${encodeURIComponent(voice)}/${encodeURIComponent(chapterId)}.mp3`;
     try {
       const res = await fetch(localUrl);
       if (!res.ok) return null;
@@ -102,49 +156,48 @@ export class StorybookNarrator {
   }
 
   async ensureLoaded(chapterId: string): Promise<string> {
-    const cached = this.urlCache.get(chapterId);
+    const voice = this.voiceId;
+    const key = this.cacheKey(chapterId);
+    const cached = this.urlCache.get(key);
     if (cached) return cached;
 
-    const pending = this.fetchInFlight.get(chapterId);
+    const pending = this.fetchInFlight.get(key);
     if (pending) return pending;
 
     const promise = (async () => {
-      // 1. Offline bundled MP3 (instant, works with zero internet inside Android APK)
-      const offlineUrl = await this.tryLoadOffline(chapterId);
+      // 1. Offline bundled MP3 for the selected voice pack
+      const offlineUrl = await this.tryLoadOffline(chapterId, voice);
       if (offlineUrl) {
-        this.urlCache.set(chapterId, offlineUrl);
+        this.urlCache.set(key, offlineUrl);
         return offlineUrl;
       }
 
-      // 2. Fallback to dev/server TTS route only when file isn't bundled yet
-      const res = await fetch(`/api/narrate/${encodeURIComponent(chapterId)}?v=5`);
-      if (!res.ok) {
-        let msg = 'فایل صوتی این فصل هنوز آفلاین نشده و اتصال به سرور صدا در دسترس نیست.';
-        try {
-          const data = await res.json();
-          if (data?.error) msg = String(data.error);
-        } catch {
-          // Keep friendly Persian offline message
+      // 2. Fallback to dev/server Gemini TTS route only when Gemini voice lacks a bundled chapter
+      if (voice === 'gemini') {
+        const res = await fetch(`/api/narrate/${encodeURIComponent(chapterId)}?v=5`);
+        if (res.ok) {
+          const blob = await res.blob();
+          const objUrl = URL.createObjectURL(blob);
+          this.blobUrls.add(objUrl);
+          this.urlCache.set(key, objUrl);
+          return objUrl;
         }
-        throw new Error(msg);
       }
-      const blob = await res.blob();
-      const objUrl = URL.createObjectURL(blob);
-      this.blobUrls.add(objUrl);
-      this.urlCache.set(chapterId, objUrl);
-      return objUrl;
+
+      throw new Error('فایل صوتی این فصل برای گویندهٔ انتخاب‌شده هنوز ذخیره نشده است.');
     })();
 
-    this.fetchInFlight.set(chapterId, promise);
+    this.fetchInFlight.set(key, promise);
     try {
       return await promise;
     } finally {
-      this.fetchInFlight.delete(chapterId);
+      this.fetchInFlight.delete(key);
     }
   }
 
   preload(chapterId: string): void {
-    if (this.urlCache.has(chapterId) || this.fetchInFlight.has(chapterId)) return;
+    const key = this.cacheKey(chapterId);
+    if (this.urlCache.has(key) || this.fetchInFlight.has(key)) return;
     void this.ensureLoaded(chapterId).catch(() => {
       // Silent background preload failure; handled when chapter plays
     });

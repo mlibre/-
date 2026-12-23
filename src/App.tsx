@@ -4,7 +4,13 @@ import { StorybookFilm } from './components/StorybookFilm.tsx';
 import { StoryLibrary } from './components/StoryLibrary.tsx';
 import { CHAPTER_ARTWORK } from './story/artwork.ts';
 import { CHAPTERS } from './story/chapters.ts';
-import { NarratorStatus, StorybookNarrator } from './story/narrator.ts';
+import {
+  NarratorStatus,
+  StorybookNarrator,
+  VoiceId,
+  getSavedVoiceId,
+  saveVoiceId,
+} from './story/narrator.ts';
 
 interface StorybookDebugApi {
   getState: () => {
@@ -17,6 +23,7 @@ interface StorybookDebugApi {
     isPlaying: boolean;
     narratorEnabled: boolean;
     narratorStatus: NarratorStatus;
+    voiceId: VoiceId;
     uiVisible: boolean;
     showDrawer: boolean;
   };
@@ -48,6 +55,7 @@ export default function App() {
   const [hasEnded, setHasEnded] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [narratorEnabled, setNarratorEnabled] = useState(true);
+  const [voiceId, setVoiceId] = useState<VoiceId>(() => getSavedVoiceId());
   const [narratorStatus, setNarratorStatus] = useState<NarratorStatus>('idle');
   const [narratorError, setNarratorError] = useState<string | null>(null);
   const [uiVisible, setUiVisible] = useState(true);
@@ -137,7 +145,7 @@ export default function App() {
           setHasEnded(true);
         }
       },
-    });
+    }, 'isa', getSavedVoiceId());
     narratorRef.current = narrator;
 
     // Quietly preload opening image & first chapter voice in background
@@ -323,6 +331,12 @@ export default function App() {
     setView('library');
   }, []);
 
+  const handleChangeVoice = useCallback((nextVoice: VoiceId) => {
+    setVoiceId(nextVoice);
+    saveVoiceId(nextVoice);
+    narratorRef.current?.setVoice(nextVoice);
+  }, []);
+
   const handleToggleFullscreen = useCallback(() => {
     if (!document.fullscreenElement) {
       void rootRef.current?.requestFullscreen?.().catch(() => {});
@@ -374,6 +388,7 @@ export default function App() {
         isPlaying,
         narratorEnabled,
         narratorStatus,
+        voiceId,
         uiVisible,
         showDrawer,
       }),
@@ -414,10 +429,17 @@ export default function App() {
     showDrawer,
     uiVisible,
     view,
+    voiceId,
   ]);
 
   if (view === 'library') {
-    return <StoryLibrary onSelectStory={handleOpenStory} />;
+    return (
+      <StoryLibrary
+        voiceId={voiceId}
+        onChangeVoice={handleChangeVoice}
+        onSelectStory={handleOpenStory}
+      />
+    );
   }
 
   return (
