@@ -2,17 +2,13 @@ import { useEffect, useState } from 'react';
 import { BookOpen, Check, Clock, Play, Settings, Sparkles, X } from 'lucide-react';
 import { CHAPTER_ARTWORK } from '../story/artwork.ts';
 import { STORIES, StoryEntry } from '../story/catalog.ts';
+import { toPersianDigits } from '../story/format.ts';
 import { VOICE_OPTIONS, VoiceId } from '../story/narrator.ts';
 
 interface StoryLibraryProps {
   voiceId: VoiceId;
   onChangeVoice: (voice: VoiceId) => void;
   onSelectStory: (storyId: string) => void;
-}
-
-function toPersianDigits(val: number | string): string {
-  const digits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
-  return String(val).replace(/\d/g, (d) => digits[Number(d)] ?? d);
 }
 
 export function StoryLibrary({ voiceId, onChangeVoice, onSelectStory }: StoryLibraryProps) {
@@ -239,6 +235,9 @@ export function StoryLibrary({ voiceId, onChangeVoice, onSelectStory }: StoryLib
                 );
               })}
             </div>
+            <p className="mt-4 border-t border-[#f3d89f]/12 pt-3 text-center text-[11px] text-[#e7d7ba]/55">
+              نسخه {toPersianDigits(__APP_VERSION__)}
+            </p>
           </div>
         </div>
       )}

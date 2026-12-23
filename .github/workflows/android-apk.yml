@@ -33,8 +33,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Read app version from package.json
+        id: meta
+        run: |
+          APP_VERSION=$(node -p "require('./package.json').version")
+          echo "version=$APP_VERSION" >> "$GITHUB_OUTPUT"
+          echo "version_code=${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+          echo "tag=v$APP_VERSION" >> "$GITHUB_OUTPUT"
+          echo "App version: $APP_VERSION (versionCode=${{ github.run_number }})"
+
       - name: Run story unit tests
-        run: npx tsx --test src/story/chapters.test.ts
+        run: npm test
 
       - name: Typecheck & build offline web bundle
         run: |
@@ -66,6 +75,7 @@ jobs:
         if: steps.signing.outputs.signed == 'true'
         working-directory: android
         env:
+          APP_VERSION_CODE: ${{ steps.meta.outputs.version_code }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
@@ -76,6 +86,8 @@ jobs:
       - name: Build Debug APK (fallback before secrets are added)
         if: steps.signing.outputs.signed != 'true'
         working-directory: android
+        env:
+          APP_VERSION_CODE: ${{ steps.meta.outputs.version_code }}
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
@@ -84,17 +96,17 @@ jobs:
         id: apk
         run: |
           mkdir -p out-apk
+          VERSION="${{ steps.meta.outputs.version }}"
           if [ "${{ steps.signing.outputs.signed }}" = "true" ]; then
-            APK_NAME="dastanhaye-payambaran-v1.0.${{ github.run_number }}-release.apk"
+            APK_NAME="dastanhaye-payambaran-v${VERSION}-release.apk"
             cp android/app/build/outputs/apk/release/app-release.apk "out-apk/$APK_NAME"
             echo "kind=Signed Release APK" >> "$GITHUB_OUTPUT"
           else
-            APK_NAME="dastanhaye-payambaran-v1.0.${{ github.run_number }}-debug.apk"
+            APK_NAME="dastanhaye-payambaran-v${VERSION}-debug.apk"
             cp android/app/build/outputs/apk/debug/app-debug.apk "out-apk/$APK_NAME"
             echo "kind=Debug APK (تستی — هنوز امضای دائمی تنظیم نشده)" >> "$GITHUB_OUTPUT"
           fi
           echo "path=out-apk/$APK_NAME" >> "$GITHUB_OUTPUT"
-          echo "tag=v1.0.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
           ls -lh out-apk/
 
       - name: Upload APK artifact
@@ -108,11 +120,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="${{ steps.apk.outputs.tag }}"
+          TAG="${{ steps.meta.outputs.tag }}"
+          VERSION="${{ steps.meta.outputs.version }}"
           APK_PATH="${{ steps.apk.outputs.path }}"
           KIND="${{ steps.apk.outputs.kind }}"
-          gh release create "$TAG" "$APK_PATH" \
-            --title "داستان‌های پیامبران — نسخه 1.0.${{ github.run_number }}" \
-            --notes "نوع فایل: ${KIND}" \
-            --generate-notes \
-            --latest
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_PATH" --clobber
+          else
+            gh release create "$TAG" "$APK_PATH" \
+              --title "داستان‌های پیامبران — نسخه ${VERSION}" \
+              --notes "نوع فایل: ${KIND}" \
+              --generate-notes \
+              --latest
+          fi

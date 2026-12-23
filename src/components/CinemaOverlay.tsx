@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { CHAPTER_ARTWORK } from '../story/artwork.ts';
 import { ChapterSpec, CHAPTERS, getCaptionForChapter } from '../story/chapters.ts';
+import { formatTimeFa, toPersianDigits } from '../story/format.ts';
 import { NarratorStatus } from '../story/narrator.ts';
 
 interface CinemaOverlayProps {
@@ -43,18 +44,6 @@ interface CinemaOverlayProps {
   onToggleFullscreen: () => void;
   onRetryNarrator: () => void;
   onBackToLibrary?: () => void;
-}
-
-function toPersianDigits(val: number | string): string {
-  const digits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
-  return String(val).replace(/\d/g, (d) => digits[Number(d)] ?? d);
-}
-
-function formatTimeFa(sec: number): string {
-  const safe = Math.max(0, Math.floor(sec));
-  const m = Math.floor(safe / 60);
-  const s = safe % 60;
-  return `${toPersianDigits(m)}:${toPersianDigits(s.toString().padStart(2, '0'))}`;
 }
 
 export function CinemaOverlay({

@@ -42,7 +42,7 @@ npm install
 # در نسخه‌های جدید npm که اسکریپت‌های نصب را محدود می‌کنند (برای باینری esbuild لازم است):
 npm install-scripts approve esbuild protobufjs @google/genai
 npm run lint
-npx tsx --test src/story/chapters.test.ts
+npm test
 npm run build
 npm run dev
 ```

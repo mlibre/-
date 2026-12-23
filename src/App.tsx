@@ -150,7 +150,7 @@ export default function App() {
 
     // Quietly preload opening image & first chapter voice in background
     const preload1 = new Image();
-    preload1.src = CHAPTER_ARTWORK.s2;
+    preload1.src = CHAPTER_ARTWORK[CHAPTERS[0].id];
 
     return () => {
       narrator.dispose();
