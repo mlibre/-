@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, Check, Clock, Play, Settings, Sparkles, WifiOff, X } from 'lucide-react';
+import { BookOpen, Check, Clock, Play, Settings, Sparkles, X } from 'lucide-react';
 import { CHAPTER_ARTWORK } from '../story/artwork.ts';
 import { STORIES, StoryEntry } from '../story/catalog.ts';
-import { VOICE_OPTIONS, VoiceId, getVoiceOption } from '../story/narrator.ts';
+import { VOICE_OPTIONS, VoiceId } from '../story/narrator.ts';
 
 interface StoryLibraryProps {
   voiceId: VoiceId;
@@ -19,7 +19,6 @@ export function StoryLibrary({ voiceId, onChangeVoice, onSelectStory }: StoryLib
   const [showSettings, setShowSettings] = useState(false);
   const featured = STORIES.find((s) => s.status === 'ready') ?? STORIES[0];
   const upcoming = STORIES.filter((s) => s.status === 'coming_soon');
-  const activeVoice = getVoiceOption(voiceId);
 
   useEffect(() => {
     if (!showSettings) return;
@@ -126,11 +125,6 @@ export function StoryLibrary({ voiceId, onChangeVoice, onSelectStory }: StoryLib
                     {featured.durationLabelFa}
                   </span>
                 </div>
-
-                <div className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#6bc2c8]/30 bg-[#132226]/70 px-3 py-1 text-[11px] text-[#bfe8eb]">
-                  <WifiOff className="h-3 w-3" />
-                  <span>{activeVoice.offlineCountFa}</span>
-                </div>
               </div>
 
               <div className="flex items-center">
@@ -231,10 +225,6 @@ export function StoryLibrary({ voiceId, onChangeVoice, onSelectStory }: StoryLib
                     <div className="flex flex-col gap-1">
                       <span className="text-sm font-semibold text-[#fff4de]">{option.labelFa}</span>
                       <span className="text-xs text-[#e7d7ba]/74">{option.descriptionFa}</span>
-                      <span className="mt-0.5 inline-flex w-fit items-center gap-1 rounded-full border border-[#6bc2c8]/28 bg-[#132226]/65 px-2.5 py-0.5 text-[10px] text-[#bfe8eb]">
-                        <WifiOff className="h-2.5 w-2.5" />
-                        <span>{option.offlineCountFa}</span>
-                      </span>
                     </div>
                     <span
                       className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${

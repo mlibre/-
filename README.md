@@ -39,11 +39,15 @@ android/                 # پروژهٔ بومی اندروید (Capacitor 7)
 ## اجرای محلی و تست
 ```bash
 npm install
+# در نسخه‌های جدید npm که اسکریپت‌های نصب را محدود می‌کنند (برای باینری esbuild لازم است):
+npm install-scripts approve esbuild protobufjs @google/genai
 npm run lint
 npx tsx --test src/story/chapters.test.ts
 npm run build
 npm run dev
 ```
+
+*(اگر قبلاً `npm install` را اجرا کرده‌اید و فقط هشدار `install-scripts` دیدید، کافی است دستور `npm install-scripts approve esbuild protobufjs @google/genai` را بزنید و سپس `npm rebuild esbuild` یا دوباره `npm install` را اجرا کنید. برای بررسی فهرست اسکریپت‌ها هم می‌توانید از `npm install-scripts ls` استفاده کنید.)*
 
 ## ساخت APK اندروید
 راهنمای کامل امضای دائمی (`PKCS12`)، تنظیم Secretهای GitHub و گرفتن خروجی `.apk` در فایل [`ANDROID_BUILD.md`](./ANDROID_BUILD.md) قرار دارد.

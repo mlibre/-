@@ -12,7 +12,6 @@ export interface StoryEntry {
   chapterCount: number;
   durationLabelFa: string;
   coverImage?: string;
-  offlineNoteFa?: string;
   accentHex: string;
 }
 
@@ -26,7 +25,6 @@ export const STORIES: StoryEntry[] = [
     chapterCount: CHAPTERS.length,
     durationLabelFa: 'حدود ۵ دقیقه',
     coverImage: CHAPTER_ARTWORK.s1,
-    offlineNoteFa: 'کاملاً آفلاین · هر ۱۱ فصل ذخیره شده',
     accentHex: '#F3C87B',
   },
   {

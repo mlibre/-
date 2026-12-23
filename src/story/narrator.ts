@@ -17,7 +17,6 @@ export interface VoiceOption {
   id: VoiceId;
   labelFa: string;
   descriptionFa: string;
-  offlineCountFa: string;
   bundledChapters: Set<string>;
 }
 
@@ -30,21 +29,18 @@ export const VOICE_OPTIONS: VoiceOption[] = [
     id: 'elevenlabs-female',
     labelFa: 'صدای خانم راوی (ElevenLabs)',
     descriptionFa: 'گویندهٔ گرم و آرام با اصلاح تلفظ «بِ»',
-    offlineCountFa: '۱۱ از ۱۱ فصل کاملاً آفلاین',
     bundledChapters: ALL_ELEVEN,
   },
   {
     id: 'elevenlabs',
     labelFa: 'صدای آقای راوی (ElevenLabs)',
     descriptionFa: 'گویندهٔ مرد با لحن قصه‌گوی ملایم',
-    offlineCountFa: '۱۱ از ۱۱ فصل کاملاً آفلاین',
     bundledChapters: ALL_ELEVEN,
   },
   {
     id: 'gemini',
     labelFa: 'صدای گویندهٔ فارسی (Gemini)',
-    descriptionFa: 'نسخهٔ اولیه با لحن قصه‌گوی ملایم',
-    offlineCountFa: '۹ از ۱۱ فصل آفلاین (فصل ۱۰ و ۱۱ ناقص)',
+    descriptionFa: 'نسخهٔ اولیه با لحن قصه‌گوی ملایم (فصل ۱۰ و ۱۱ ناقص)',
     bundledChapters: GEMINI_NINE,
   },
 ];
