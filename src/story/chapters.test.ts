@@ -50,10 +50,28 @@ test('religious fidelity copy guards: no fixed disciple count or cross reference
       ch.arabicPhrase,
       ch.arabicMeaningFa,
       ch.narrationFa,
+      ch.narrationTtsFa,
       ...ch.captions.map((c) => c.text),
     ].join(' ');
     assert.equal(/دوازده|۱۲|صلیب/.test(blob), false, `unexpected restricted wording in ${ch.id}`);
   }
+});
+
+test('narrationTtsFa includes Persian/Arabic diacritics on all chapters and disambiguates homographs', () => {
+  const harakatRe = /[\u064e\u064f\u0650\u0651\u0652]/;
+  for (const ch of CHAPTERS) {
+    assert.ok(ch.narrationTtsFa.length > 40, `missing narrationTtsFa in ${ch.id}`);
+    assert.ok(harakatRe.test(ch.narrationTtsFa), `missing diacritics in ${ch.id}`);
+  }
+  assert.ok(CHAPTERS[0].narrationTtsFa.includes('پُرْسِتارِه'));
+  assert.ok(CHAPTERS[2].narrationTtsFa.includes('پُرْسِتارِه'));
+  assert.ok(CHAPTERS[6].narrationTtsFa.includes('گِلِ نَرْم'));
+  assert.ok(CHAPTERS[6].narrationTtsFa.includes('پَر می‌کِشید'));
+  assert.ok(CHAPTERS[8].narrationTtsFa.includes('سُفْرِه‌ای'));
+  assert.ok(CHAPTERS[9].narrationTtsFa.includes('بالا بُرْد'));
+  assert.ok(CHAPTERS[10].narrationTtsFa.includes('مِهْرِ'));
+  assert.ok(CHAPTERS[10].narrationTtsFa.includes('پَرَنْدِهٔ کوچَکِ گِلی'));
+  assert.ok(CHAPTERS[10].narrationTtsFa.includes('شَبِ شُما بِخَیْر و پُرْ اَز آرامِش'));
 });
 
 test('evaluateShotFrame interpolates smoothly and clamps progress between 0 and 1', () => {

@@ -14,6 +14,7 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
 const CACHE_DIR = path.resolve(__dirname, '.cache/tts');
+const TTS_CACHE_VERSION = 'v2-vocalized';
 
 // Dedicated module-scope Gemini audio client (v1beta required for gemini-3.8-flash-lite-tts).
 const audioAi = new GoogleGenAI({
@@ -36,20 +37,21 @@ function ensureCacheDir(): void {
 }
 
 async function generateNarrationWav(chapterId: string, text: string): Promise<Buffer> {
-  const cached = memoryCache.get(chapterId);
+  const cacheKey = `${TTS_CACHE_VERSION}_${chapterId}`;
+  const cached = memoryCache.get(cacheKey);
   if (cached) return cached;
 
   ensureCacheDir();
-  const diskPath = path.join(CACHE_DIR, `${chapterId}.wav`);
+  const diskPath = path.join(CACHE_DIR, `${cacheKey}.wav`);
   if (fs.existsSync(diskPath)) {
     const buf = fs.readFileSync(diskPath);
     if (buf.length > 44) {
-      memoryCache.set(chapterId, buf);
+      memoryCache.set(cacheKey, buf);
       return buf;
     }
   }
 
-  const pending = inFlight.get(chapterId);
+  const pending = inFlight.get(cacheKey);
   if (pending) return pending;
 
   const task = (async () => {
@@ -67,7 +69,7 @@ async function generateNarrationWav(chapterId: string, text: string): Promise<Bu
             {
               type: 'speech_metadata',
               style:
-                'Warm, gentle, affectionate Persian children\'s storybook film narrator; calm unhurried pacing with soft wonder, emotional warmth, and clear natural Persian and Arabic Qur\'anic pronunciation.',
+                'Warm, gentle, affectionate Persian children\'s storybook film narrator; calm unhurried pacing with soft wonder and emotional warmth. Strictly follow EVERY Persian and Arabic diacritic (harakat: fatha, kasra, damma, shadda, sukun) exactly as written—do not guess alternate pronunciations.',
             },
           ],
         },
@@ -90,7 +92,7 @@ async function generateNarrationWav(chapterId: string, text: string): Promise<Bu
     }
 
     const wavBuffer = Buffer.from(audio.data, 'base64');
-    memoryCache.set(chapterId, wavBuffer);
+    memoryCache.set(cacheKey, wavBuffer);
     try {
       fs.writeFileSync(diskPath, wavBuffer);
     } catch {
@@ -99,11 +101,11 @@ async function generateNarrationWav(chapterId: string, text: string): Promise<Bu
     return wavBuffer;
   })();
 
-  inFlight.set(chapterId, task);
+  inFlight.set(cacheKey, task);
   try {
     return await task;
   } finally {
-    inFlight.delete(chapterId);
+    inFlight.delete(cacheKey);
   }
 }
 
@@ -125,10 +127,10 @@ async function startServer(): Promise<void> {
     }
 
     try {
-      const wav = await generateNarrationWav(chapter.id, chapter.narrationFa);
+      const wav = await generateNarrationWav(chapter.id, chapter.narrationTtsFa);
       res.setHeader('Content-Type', 'audio/wav');
       res.setHeader('Content-Length', String(wav.length));
-      res.setHeader('Cache-Control', 'public, max-age=86400');
+      res.setHeader('Cache-Control', 'no-cache');
       res.send(wav);
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Failed to generate narration.';
