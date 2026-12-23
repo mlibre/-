@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-apk:
@@ -24,11 +24,11 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Setup Java 17
+      - name: Setup Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
 
       - name: Install dependencies
         run: npm ci
@@ -59,7 +59,7 @@ jobs:
             echo "Using permanent release keystore from GitHub Secrets."
           else
             echo "signed=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::Signing secrets are not set yet. Building unsigned debug APK for testing. Add ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, and ANDROID_KEY_PASSWORD in GitHub Secrets for permanent signed releases."
+            echo "::warning::Signing secrets are not set yet. Building debug APK for testing. Add ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, and ANDROID_KEY_PASSWORD in GitHub Secrets for permanent signed releases."
           fi
 
       - name: Build Signed Release APK
@@ -81,13 +81,20 @@ jobs:
           ./gradlew assembleDebug --no-daemon
 
       - name: Prepare APK artifact
+        id: apk
         run: |
           mkdir -p out-apk
           if [ "${{ steps.signing.outputs.signed }}" = "true" ]; then
-            cp android/app/build/outputs/apk/release/app-release.apk out-apk/dastanhaye-payambaran-release.apk
+            APK_NAME="dastanhaye-payambaran-v1.0.${{ github.run_number }}-release.apk"
+            cp android/app/build/outputs/apk/release/app-release.apk "out-apk/$APK_NAME"
+            echo "kind=Signed Release APK" >> "$GITHUB_OUTPUT"
           else
-            cp android/app/build/outputs/apk/debug/app-debug.apk out-apk/dastanhaye-payambaran-debug.apk
+            APK_NAME="dastanhaye-payambaran-v1.0.${{ github.run_number }}-debug.apk"
+            cp android/app/build/outputs/apk/debug/app-debug.apk "out-apk/$APK_NAME"
+            echo "kind=Debug APK (تستی — هنوز امضای دائمی تنظیم نشده)" >> "$GITHUB_OUTPUT"
           fi
+          echo "path=out-apk/$APK_NAME" >> "$GITHUB_OUTPUT"
+          echo "tag=v1.0.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
           ls -lh out-apk/
 
       - name: Upload APK artifact
@@ -96,3 +103,16 @@ jobs:
           name: dastanhaye-payambaran-apk
           path: out-apk/*.apk
           retention-days: 30
+
+      - name: Publish APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.apk.outputs.tag }}"
+          APK_PATH="${{ steps.apk.outputs.path }}"
+          KIND="${{ steps.apk.outputs.kind }}"
+          gh release create "$TAG" "$APK_PATH" \
+            --title "داستان‌های پیامبران — نسخه 1.0.${{ github.run_number }}" \
+            --notes "نوع فایل: ${KIND}" \
+            --generate-notes \
+            --latest
