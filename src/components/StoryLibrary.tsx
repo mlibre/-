@@ -1,9 +1,28 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, Check, Clock, Play, Settings, Sparkles, X } from 'lucide-react';
+import { BookOpen, Check, ChevronLeft, ChevronRight, Clock, ExternalLink, Play, Settings, Sparkles, X } from 'lucide-react';
 import { CHAPTER_ARTWORK } from '../story/artwork.ts';
 import { STORIES, StoryEntry } from '../story/catalog.ts';
 import { toPersianDigits } from '../story/format.ts';
 import { VOICE_OPTIONS, VoiceId } from '../story/narrator.ts';
+
+const AUTHORITATIVE_SOURCES: { titleFa: string; url?: string; domain?: string }[] = [
+  { titleFa: 'پایگاه جامع قرآن مکارم شیرازی' },
+  {
+    titleFa: 'دفتر حفظ و نشر آثار مقام معظم رهبری',
+    url: 'https://farsi.khamenei.ir',
+    domain: 'farsi.khamenei.ir',
+  },
+  {
+    titleFa: 'ویکی‌فقه',
+    url: 'https://fa.wikifeqh.ir/',
+    domain: 'fa.wikifeqh.ir',
+  },
+  {
+    titleFa: 'ویکی‌شیعه',
+    url: 'https://fa.wikishia.net',
+    domain: 'fa.wikishia.net',
+  },
+];
 
 interface StoryLibraryProps {
   voiceId: VoiceId;
@@ -13,6 +32,7 @@ interface StoryLibraryProps {
 
 export function StoryLibrary({ voiceId, onChangeVoice, onSelectStory }: StoryLibraryProps) {
   const [showSettings, setShowSettings] = useState(false);
+  const [settingsTab, setSettingsTab] = useState<'main' | 'sources'>('main');
   const featured = STORIES.find((s) => s.status === 'ready') ?? STORIES[0];
   const upcoming = STORIES.filter((s) => s.status === 'coming_soon');
 
@@ -20,22 +40,49 @@ export function StoryLibrary({ voiceId, onChangeVoice, onSelectStory }: StoryLib
     if (window.history.state?.screen !== 'settings') {
       window.history.pushState({ screen: 'settings' }, '');
     }
+    setSettingsTab('main');
     setShowSettings(true);
   };
 
+  const openSources = () => {
+    if (window.history.state?.screen !== 'sources') {
+      window.history.pushState({ screen: 'sources' }, '');
+    }
+    setSettingsTab('sources');
+  };
+
+  const closeSources = () => {
+    if (window.history.state?.screen === 'sources') {
+      window.history.back();
+    } else {
+      setSettingsTab('main');
+    }
+  };
+
   const closeSettings = () => {
-    if (window.history.state?.screen === 'settings') {
+    const screen = window.history.state?.screen;
+    if (screen === 'sources') {
+      window.history.go(-2);
+    } else if (screen === 'settings') {
       window.history.back();
     } else {
       setShowSettings(false);
+      setSettingsTab('main');
     }
   };
 
   useEffect(() => {
     const onPopState = (e: PopStateEvent) => {
       const screen = (e.state as { screen?: string } | null)?.screen;
-      if (screen !== 'settings') {
+      if (screen === 'sources') {
+        setShowSettings(true);
+        setSettingsTab('sources');
+      } else if (screen === 'settings') {
+        setShowSettings(true);
+        setSettingsTab('main');
+      } else {
         setShowSettings(false);
+        setSettingsTab('main');
       }
     };
     window.addEventListener('popstate', onPopState);
@@ -45,11 +92,17 @@ export function StoryLibrary({ voiceId, onChangeVoice, onSelectStory }: StoryLib
   useEffect(() => {
     if (!showSettings) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeSettings();
+      if (e.key === 'Escape') {
+        if (settingsTab === 'sources') {
+          closeSources();
+        } else {
+          closeSettings();
+        }
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [showSettings]);
+  }, [showSettings, settingsTab]);
 
   return (
     <div
@@ -195,7 +248,7 @@ export function StoryLibrary({ voiceId, onChangeVoice, onSelectStory }: StoryLib
 
         {/* Quiet footer */}
         <footer className="text-center text-[11px] text-[#e7d7ba]/55">
-          طراحی‌شده برای تماشا و شنیدن آرام، بدون تبلیغ و بدون موسیقی پس‌زمینه
+          طراحی‌شده برای تماشا و شنیدن، بدون تبلیغ و بدون موسیقی پس‌زمینه
         </footer>
       </div>
 
@@ -213,11 +266,27 @@ export function StoryLibrary({ voiceId, onChangeVoice, onSelectStory }: StoryLib
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between border-b border-[#f3d89f]/15 pb-3">
-              <div>
-                <h2 id="settings-title" className="text-base font-semibold text-[#fff4de]">
-                  تنظیمات اپلیکیشن
-                </h2>
-                <p className="text-xs text-[#e7d7ba]/68">انتخاب صدای گویندهٔ داستان‌ها</p>
+              <div className="flex items-center gap-2">
+                {settingsTab === 'sources' && (
+                  <button
+                    type="button"
+                    onClick={closeSources}
+                    aria-label="بازگشت به تنظیمات"
+                    className="flex h-8 w-8 items-center justify-center rounded-full text-[#f3c87b] hover:bg-white/10 cursor-pointer"
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </button>
+                )}
+                <div>
+                  <h2 id="settings-title" className="text-base font-semibold text-[#fff4de]">
+                    {settingsTab === 'sources' ? 'منابع داستان‌ها' : 'تنظیمات اپلیکیشن'}
+                  </h2>
+                  <p className="text-xs text-[#e7d7ba]/68">
+                    {settingsTab === 'sources'
+                      ? 'منابع معتبر محتوای قرآنی و تاریخی داستان‌ها'
+                      : 'انتخاب صدای گویندهٔ داستان‌ها'}
+                  </p>
+                </div>
               </div>
               <button
                 type="button"
@@ -229,37 +298,81 @@ export function StoryLibrary({ voiceId, onChangeVoice, onSelectStory }: StoryLib
               </button>
             </div>
 
-            <div className="flex flex-col gap-2.5">
-              {VOICE_OPTIONS.map((option) => {
-                const selected = option.id === voiceId;
-                return (
-                  <button
-                    key={option.id}
-                    type="button"
-                    onClick={() => onChangeVoice(option.id)}
-                    className={`flex items-start justify-between gap-3 rounded-xl border p-3.5 text-right transition-all cursor-pointer ${
-                      selected
-                        ? 'border-[#f3c87b] bg-[#f3c87b]/12 shadow-[0_0_20px_rgba(243,200,123,0.14)]'
-                        : 'border-white/12 bg-white/[0.03] hover:border-[#f3d89f]/45'
-                    }`}
-                  >
-                    <div className="flex flex-col gap-1">
-                      <span className="text-sm font-semibold text-[#fff4de]">{option.labelFa}</span>
-                      <span className="text-xs text-[#e7d7ba]/74">{option.descriptionFa}</span>
-                    </div>
-                    <span
-                      className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
-                        selected
-                          ? 'border-[#f3c87b] bg-[#f3c87b] text-[#1a1207]'
-                          : 'border-white/25 bg-transparent'
-                      }`}
-                    >
-                      {selected && <Check className="h-3.5 w-3.5 stroke-[2.8]" />}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+            {settingsTab === 'main' ? (
+              <>
+                <div className="flex flex-col gap-2.5">
+                  {VOICE_OPTIONS.map((option) => {
+                    const selected = option.id === voiceId;
+                    return (
+                      <button
+                        key={option.id}
+                        type="button"
+                        onClick={() => onChangeVoice(option.id)}
+                        className={`flex items-start justify-between gap-3 rounded-xl border p-3.5 text-right transition-all cursor-pointer ${
+                          selected
+                            ? 'border-[#f3c87b] bg-[#f3c87b]/12 shadow-[0_0_20px_rgba(243,200,123,0.14)]'
+                            : 'border-white/12 bg-white/[0.03] hover:border-[#f3d89f]/45'
+                        }`}
+                      >
+                        <div className="flex flex-col gap-1">
+                          <span className="text-sm font-semibold text-[#fff4de]">{option.labelFa}</span>
+                          <span className="text-xs text-[#e7d7ba]/74">{option.descriptionFa}</span>
+                        </div>
+                        <span
+                          className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+                            selected
+                              ? 'border-[#f3c87b] bg-[#f3c87b] text-[#1a1207]'
+                              : 'border-white/25 bg-transparent'
+                          }`}
+                        >
+                          {selected && <Check className="h-3.5 w-3.5 stroke-[2.8]" />}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={openSources}
+                  className="mt-4 flex w-full items-center justify-between rounded-xl border border-white/12 bg-white/[0.03] px-3.5 py-3 text-right transition-colors hover:border-[#f3d89f]/45 hover:bg-white/[0.05] cursor-pointer"
+                >
+                  <span className="flex items-center gap-2 text-sm font-medium text-[#f5e8cf]">
+                    <BookOpen className="h-4 w-4 text-[#f3c87b]" />
+                    <span>منابع</span>
+                  </span>
+                  <ChevronLeft className="h-4 w-4 text-[#e7d7ba]/70" />
+                </button>
+              </>
+            ) : (
+              <ul className="flex flex-col gap-2.5">
+                {AUTHORITATIVE_SOURCES.map((src) => (
+                  <li key={src.titleFa}>
+                    {src.url ? (
+                      <a
+                        href={src.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-between gap-3 rounded-xl border border-white/12 bg-white/[0.03] px-3.5 py-3 text-right transition-colors hover:border-[#f3d89f]/45 hover:bg-white/[0.05]"
+                      >
+                        <div className="flex flex-col gap-0.5">
+                          <span className="text-sm font-medium text-[#fff4de]">{src.titleFa}</span>
+                          <span dir="ltr" className="text-right text-xs text-[#f3c87b]/80">
+                            {src.domain}
+                          </span>
+                        </div>
+                        <ExternalLink className="h-4 w-4 shrink-0 text-[#e7d7ba]/60" />
+                      </a>
+                    ) : (
+                      <div className="rounded-xl border border-white/12 bg-white/[0.03] px-3.5 py-3 text-sm font-medium text-[#fff4de]">
+                        {src.titleFa}
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+
             <p className="mt-4 border-t border-[#f3d89f]/12 pt-3 text-center text-[11px] text-[#e7d7ba]/55">
               نسخه {toPersianDigits(__APP_VERSION__)}
             </p>

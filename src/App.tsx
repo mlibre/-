@@ -377,7 +377,7 @@ export default function App() {
     }
     const onPopState = (e: PopStateEvent) => {
       const screen = (e.state as { screen?: string } | null)?.screen ?? 'library';
-      if (screen === 'library' || screen === 'settings') {
+      if (screen === 'library' || screen === 'settings' || screen === 'sources') {
         returnToLibraryState();
       } else if (screen === 'player') {
         setView('player');

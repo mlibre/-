@@ -17,7 +17,7 @@ bash scripts/generate-android-keystore.sh android-signing
 ```
 
 ## ۲. ساخت خودکار APK با GitHub Actions و انتشار در Releases
-فایل workflow در مسیر `.github/workflows/android-apk.yml` ساخته شده است و با هر `push` به شاخهٔ `main` یا `master` (با Java 21 و Node 22) اجرا می‌شود و خروجی `.apk` را هم در بخش **GitHub Releases** (به‌صورت خودکار با نسخهٔ خوانده‌شده از `package.json`، مثل `v1.2.3`) و هم در بخش **Artifacts** قرار می‌دهد.
+فایل workflow در مسیر `.github/workflows/android-apk.yml` ساخته شده است و با هر `push` به شاخهٔ `main` یا `master` (با Java 21 و Node 22) اجرا می‌شود و خروجی `.apk` را هم در بخش **GitHub Releases** (به‌صورت خودکار با نسخهٔ خوانده‌شده از `package.json`، مثل `v1.2.4`) و هم در بخش **Artifacts** قرار می‌دهد.
 
 برای امضای دائمیِ Release APK، این ۴ مورد را در **GitHub Repository → Settings → Secrets and variables → Actions** اضافه کنید:
 

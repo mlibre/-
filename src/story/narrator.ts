@@ -26,20 +26,20 @@ const ALL_TEN = new Set(['s2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 
 export const VOICE_OPTIONS: VoiceOption[] = [
   {
     id: 'gemini',
-    labelFa: 'صدای گویندهٔ فارسی (Gemini)',
-    descriptionFa: 'گویندهٔ فارسی معیار ایران با متن تازه و کامل',
+    labelFa: 'صدای قصه‌گو (کیفیت بالا)',
+    descriptionFa: 'گویندهٔ پیش‌فرض با فارسی روان و متن کامل',
     bundledChapters: ALL_TEN,
   },
   {
     id: 'elevenlabs-female',
-    labelFa: 'صدای خانم راوی (ElevenLabs)',
-    descriptionFa: 'گویندهٔ گرم و آرام با اصلاح تلفظ «بِ»',
+    labelFa: 'صدای خانم راوی',
+    descriptionFa: 'لحن گرم و لطیف برای شنیدن قصه‌ها',
     bundledChapters: ALL_TEN,
   },
   {
     id: 'elevenlabs',
-    labelFa: 'صدای آقای راوی (ElevenLabs)',
-    descriptionFa: 'گویندهٔ مرد با لحن قصه‌گوی ملایم',
+    labelFa: 'صدای آقای راوی',
+    descriptionFa: 'لحن مردانه و ملایمِ قصه‌گویی',
     bundledChapters: ALL_TEN,
   },
 ];
