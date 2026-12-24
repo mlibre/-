@@ -14,7 +14,7 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
 const CACHE_DIR = path.resolve(__dirname, '.cache/tts');
-const TTS_CACHE_VERSION = 'v3-connected-story';
+const TTS_CACHE_VERSION = 'v4-iranian-linear';
 
 // Lazily created only when an unbundled chapter requests server-side TTS,
 // so offline startup never prints missing API key warnings.

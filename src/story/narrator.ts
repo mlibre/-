@@ -1,9 +1,9 @@
 /**
  * Client-side narrator audio manager with instant offline-first playback and
  * 3 selectable voice packs (configured in App Settings only):
- * - 'elevenlabs-female' (default): 10/10 chapters bundled offline (updated with بِ fix)
+ * - 'gemini' (default): 10/10 chapters bundled offline (freshly regenerated in Iranian Persian)
+ * - 'elevenlabs-female': 10/10 chapters bundled offline (female storyteller voice)
  * - 'elevenlabs': 10/10 chapters bundled offline (male storyteller voice)
- * - 'gemini': 8/10 chapters bundled offline (falls back to /api/narrate/:id for s10/s11)
  *
  * Offline MP3s are assigned directly to HTMLAudioElement.src so playback starts
  * instantaneously from local disk / APK assets without blob-fetching or showing
@@ -22,9 +22,14 @@ export interface VoiceOption {
 
 const STORAGE_KEY = 'prophets_narrator_voice';
 const ALL_TEN = new Set(['s2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11']);
-const GEMINI_EIGHT = new Set(['s2', 's3', 's4', 's5', 's6', 's7', 's8', 's9']);
 
 export const VOICE_OPTIONS: VoiceOption[] = [
+  {
+    id: 'gemini',
+    labelFa: 'صدای گویندهٔ فارسی (Gemini)',
+    descriptionFa: 'گویندهٔ فارسی معیار ایران با متن تازه و کامل',
+    bundledChapters: ALL_TEN,
+  },
   {
     id: 'elevenlabs-female',
     labelFa: 'صدای خانم راوی (ElevenLabs)',
@@ -37,15 +42,9 @@ export const VOICE_OPTIONS: VoiceOption[] = [
     descriptionFa: 'گویندهٔ مرد با لحن قصه‌گوی ملایم',
     bundledChapters: ALL_TEN,
   },
-  {
-    id: 'gemini',
-    labelFa: 'صدای گویندهٔ فارسی (Gemini)',
-    descriptionFa: 'نسخهٔ اولیه با لحن قصه‌گوی ملایم (۲ فصل آخر ناقص)',
-    bundledChapters: GEMINI_EIGHT,
-  },
 ];
 
-export const DEFAULT_VOICE_ID: VoiceId = 'elevenlabs-female';
+export const DEFAULT_VOICE_ID: VoiceId = 'gemini';
 
 export function getSavedVoiceId(): VoiceId {
   try {
