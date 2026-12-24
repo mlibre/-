@@ -170,7 +170,6 @@ export function CinemaOverlay({
             currentIndex={chapterIndex}
             onSelect={(idx) => {
               onSelectChapter(idx);
-              onToggleDrawer();
             }}
             onClose={onToggleDrawer}
           />

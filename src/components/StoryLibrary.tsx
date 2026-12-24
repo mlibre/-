@@ -16,10 +16,36 @@ export function StoryLibrary({ voiceId, onChangeVoice, onSelectStory }: StoryLib
   const featured = STORIES.find((s) => s.status === 'ready') ?? STORIES[0];
   const upcoming = STORIES.filter((s) => s.status === 'coming_soon');
 
+  const openSettings = () => {
+    if (window.history.state?.screen !== 'settings') {
+      window.history.pushState({ screen: 'settings' }, '');
+    }
+    setShowSettings(true);
+  };
+
+  const closeSettings = () => {
+    if (window.history.state?.screen === 'settings') {
+      window.history.back();
+    } else {
+      setShowSettings(false);
+    }
+  };
+
+  useEffect(() => {
+    const onPopState = (e: PopStateEvent) => {
+      const screen = (e.state as { screen?: string } | null)?.screen;
+      if (screen !== 'settings') {
+        setShowSettings(false);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
   useEffect(() => {
     if (!showSettings) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setShowSettings(false);
+      if (e.key === 'Escape') closeSettings();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -53,7 +79,7 @@ export function StoryLibrary({ voiceId, onChangeVoice, onSelectStory }: StoryLib
           <div className="flex w-full justify-end sm:pointer-events-none sm:absolute sm:inset-x-0 sm:top-0">
             <button
               type="button"
-              onClick={() => setShowSettings(true)}
+              onClick={openSettings}
               aria-label="تنظیمات"
               title="تنظیمات"
               className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-[#f3d89f]/28 bg-[#120d13]/78 px-3.5 py-2 text-xs font-medium text-[#f5e8cf] transition-colors hover:border-[#f3c87b]/65 hover:bg-[#1e151d]/90 cursor-pointer"
@@ -73,9 +99,6 @@ export function StoryLibrary({ voiceId, onChangeVoice, onSelectStory }: StoryLib
           >
             داستان‌های پیامبران
           </h1>
-          <p className="max-w-xl text-sm leading-relaxed text-[#f2e5cb]/82 sm:text-base">
-            قصه‌های قرآنیِ مهربانی و نور، با نقاشی‌های دست‌ساز و صدای گرم گویندهٔ فارسی
-          </p>
         </header>
 
         {/* Featured Story Card */}
@@ -180,7 +203,7 @@ export function StoryLibrary({ voiceId, onChangeVoice, onSelectStory }: StoryLib
       {showSettings && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#050307]/78 p-4 backdrop-blur-md"
-          onClick={() => setShowSettings(false)}
+          onClick={closeSettings}
           role="dialog"
           aria-modal="true"
           aria-labelledby="settings-title"
@@ -198,7 +221,7 @@ export function StoryLibrary({ voiceId, onChangeVoice, onSelectStory }: StoryLib
               </div>
               <button
                 type="button"
-                onClick={() => setShowSettings(false)}
+                onClick={closeSettings}
                 aria-label="بستن تنظیمات"
                 className="flex h-8 w-8 items-center justify-center rounded-full text-[#f3e6cb] hover:bg-white/10 cursor-pointer"
               >

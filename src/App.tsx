@@ -72,6 +72,7 @@ export default function App() {
   const hasStartedRef = useRef(hasStarted);
   const effectiveDurationRef = useRef(effectiveDuration);
   const progressRef = useRef(progress);
+  const showDrawerRef = useRef(showDrawer);
 
   isPlayingRef.current = isPlaying;
   chapterIndexRef.current = chapterIndex;
@@ -80,6 +81,7 @@ export default function App() {
   hasStartedRef.current = hasStarted;
   effectiveDurationRef.current = effectiveDuration;
   progressRef.current = progress;
+  showDrawerRef.current = showDrawer;
 
   // Preload next chapter image & narrator WAV quietly for seamless cinema transitions
   const preloadNext = useCallback((currentIdx: number) => {
@@ -304,8 +306,20 @@ export default function App() {
     });
   }, []);
 
+  const returnToLibraryState = useCallback(() => {
+    narratorRef.current?.stop();
+    setIsPlaying(false);
+    setHasStarted(false);
+    setHasEnded(false);
+    setShowDrawer(false);
+    setView('library');
+  }, []);
+
   const handleOpenStory = useCallback((storyId: string) => {
     if (storyId !== 'isa') return;
+    if (window.history.state?.screen !== 'player' && window.history.state?.screen !== 'drawer') {
+      window.history.pushState({ screen: 'player' }, '');
+    }
     setView('player');
     setChapterIndex(0);
     setProgress(0);
@@ -320,13 +334,62 @@ export default function App() {
   }, []);
 
   const handleBackToLibrary = useCallback(() => {
-    narratorRef.current?.stop();
-    setIsPlaying(false);
-    setHasStarted(false);
-    setHasEnded(false);
-    setShowDrawer(false);
-    setView('library');
+    const screen = window.history.state?.screen;
+    if (screen === 'drawer') {
+      window.history.go(-2);
+    } else if (screen === 'player') {
+      window.history.back();
+    } else {
+      returnToLibraryState();
+    }
+  }, [returnToLibraryState]);
+
+  const handleToggleDrawer = useCallback(() => {
+    if (!showDrawerRef.current) {
+      if (window.history.state?.screen !== 'drawer') {
+        window.history.pushState({ screen: 'drawer' }, '');
+      }
+      setShowDrawer(true);
+      return;
+    }
+    if (window.history.state?.screen === 'drawer') {
+      window.history.back();
+    } else {
+      setShowDrawer(false);
+    }
   }, []);
+
+  const handleSelectChapter = useCallback(
+    (idx: number) => {
+      if (window.history.state?.screen === 'drawer') {
+        window.history.replaceState({ screen: 'player' }, '');
+      }
+      setShowDrawer(false);
+      advanceToChapter(idx, true);
+    },
+    [advanceToChapter],
+  );
+
+  // Sync browser/Android hardware Back presses with in-app navigation stack
+  useEffect(() => {
+    if (!window.history.state?.screen) {
+      window.history.replaceState({ screen: 'library' }, '');
+    }
+    const onPopState = (e: PopStateEvent) => {
+      const screen = (e.state as { screen?: string } | null)?.screen ?? 'library';
+      if (screen === 'library' || screen === 'settings') {
+        returnToLibraryState();
+      } else if (screen === 'player') {
+        setView('player');
+        setShowDrawer(false);
+      } else if (screen === 'drawer') {
+        setView('player');
+        setShowDrawer(true);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [returnToLibraryState]);
 
   const handleChangeVoice = useCallback((nextVoice: VoiceId) => {
     setVoiceId(nextVoice);
@@ -475,10 +538,10 @@ export default function App() {
         onTogglePlay={handleTogglePlay}
         onPrev={() => advanceToChapter(chapterIndex - 1, true)}
         onNext={() => advanceToChapter(chapterIndex + 1, true)}
-        onSelectChapter={(idx) => advanceToChapter(idx, true)}
+        onSelectChapter={handleSelectChapter}
         onSeek={handleSeek}
         onToggleNarrator={handleToggleNarrator}
-        onToggleDrawer={() => setShowDrawer((v) => !v)}
+        onToggleDrawer={handleToggleDrawer}
         onToggleFullscreen={handleToggleFullscreen}
         onRetryNarrator={() => {
           setNarratorError(null);
