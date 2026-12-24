@@ -6,7 +6,11 @@ import { toPersianDigits } from '../story/format.ts';
 import { VOICE_OPTIONS, VoiceId } from '../story/narrator.ts';
 
 const AUTHORITATIVE_SOURCES: { titleFa: string; url?: string; domain?: string }[] = [
-  { titleFa: 'پایگاه جامع قرآن مکارم شیرازی' },
+  {
+    titleFa: 'پایگاه جامع قرآن مکارم شیرازی',
+    url: 'https://quran.makarem.ir',
+    domain: 'quran.makarem.ir',
+  },
   {
     titleFa: 'دفتر حفظ و نشر آثار مقام معظم رهبری',
     url: 'https://farsi.khamenei.ir',
