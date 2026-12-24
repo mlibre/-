@@ -1,5 +1,5 @@
 import ch01 from '../assets/images/ch01_cradle_covered_1797892883081.jpg';
-import ch02 from '../assets/images/ch02_sanctuary_covered_1797892881917.jpg';
+import ch02 from '../assets/images/ch02_sanctum_calm_1798122445462.jpg';
 import ch03 from '../assets/images/ch03_annunciation_covered_1797892883678.jpg';
 import ch04 from '../assets/images/ch04_oasis_covered_v2_1797892900404.jpg';
 import ch05 from '../assets/images/ch05_cradle_covered_1797892886429.jpg';

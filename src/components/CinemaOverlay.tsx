@@ -181,56 +181,42 @@ export function CinemaOverlay({
 
   return (
     <div className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-between">
-      {/* Top Cinema Header */}
+      {/* Top Cinema Header — Balanced Single-Line */}
       <header
-        className={`flex flex-wrap items-start justify-between gap-x-4 gap-y-2 px-4 pt-4 transition-opacity duration-500 sm:flex-nowrap sm:px-8 sm:pt-6 ${
+        className={`header-scrim flex items-center justify-between gap-3 px-4 pb-6 pt-3.5 transition-opacity duration-500 sm:px-8 sm:pb-8 sm:pt-5 ${
           uiVisible || showDrawer || hasEnded ? 'opacity-100' : 'opacity-0'
         }`}
       >
-        {/* Right (RTL start): Chapter Identity */}
-        <div
-          className="flex flex-col gap-0.5 text-right"
-          style={{ textShadow: '0 2px 12px rgba(0,0,0,0.92), 0 1px 3px rgba(0,0,0,0.95)' }}
-        >
-          <div className="flex items-center gap-2 text-xs font-medium text-[#f6d58e]">
-            {onBackToLibrary && (
-              <>
-                <button
-                  type="button"
-                  onClick={onBackToLibrary}
-                  aria-label="بازگشت به فهرست داستان‌ها"
-                  title="بازگشت به فهرست داستان‌ها"
-                  className="pointer-events-auto inline-flex items-center gap-1 rounded-full border border-[#f3d89f]/35 bg-[#120d10]/68 px-2.5 py-0.5 text-[11px] text-[#f8e9cb] transition-colors hover:border-[#f3c87b]/70 cursor-pointer"
-                >
-                  <BookOpen className="h-3 w-3 text-[#f3c87b]" />
-                  <span>فهرست</span>
-                </button>
-                <span className="h-1 w-1 rounded-full bg-[#f3c87b]/80" />
-              </>
-            )}
-            <span>
-              فصل {toPersianDigits(chapterIndex + 1)} از {toPersianDigits(CHAPTERS.length)}
-            </span>
-            <span className="h-1 w-1 rounded-full bg-[#f3c87b]/80" />
-            <span className="text-[#fff3da]/92">{chapter.subtitleFa}</span>
-          </div>
-          <h2 className="text-lg font-semibold text-[#fff7e6] sm:text-2xl">{chapter.titleFa}</h2>
+        {/* Right (RTL start): Compact circular back button (or spacer for symmetry) */}
+        <div className="flex w-12 shrink-0 justify-start sm:w-16">
+          {onBackToLibrary && (
+            <button
+              type="button"
+              onClick={onBackToLibrary}
+              aria-label="بازگشت به فهرست داستان‌ها"
+              title="بازگشت به فهرست داستان‌ها"
+              className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-[#f3d89f]/35 bg-[#120d10]/62 text-[#fff3da] transition-colors hover:border-[#f3c87b]/75 hover:bg-[#1e1518]/80 cursor-pointer"
+            >
+              <ChevronRight className="h-5 w-5 text-[#f3c87b]" />
+            </button>
+          )}
         </div>
 
-        {/* Left (RTL end): Qur'anic Calligraphy Medallion */}
-        <div
-          className="flex flex-col items-end text-left"
-          style={{ textShadow: '0 2px 14px rgba(0,0,0,0.94), 0 1px 3px rgba(0,0,0,0.96)' }}
+        {/* Center: Clean single-line chapter title */}
+        <h2
+          className="min-w-0 truncate text-center text-sm font-semibold text-[#fff7e6] sm:text-lg"
+          style={{ textShadow: '0 2px 12px rgba(0,0,0,0.92), 0 1px 3px rgba(0,0,0,0.95)' }}
         >
-          <div
-            className="font-arabic text-xl text-[#fce5ae] sm:text-2xl"
-            style={{ textShadow: `0 2px 16px rgba(0,0,0,0.92), 0 0 24px ${chapter.accentHex}55` }}
-          >
-            «{chapter.arabicPhrase}»
-          </div>
-          <span className="text-[11px] font-medium text-[#fff4dd]/92 sm:text-xs">
-            {chapter.arabicMeaningFa}
-          </span>
+          {chapter.titleFa}
+        </h2>
+
+        {/* Left (RTL end): Quiet chapter counter */}
+        <div
+          dir="ltr"
+          className="w-12 shrink-0 text-left text-xs font-medium tabular-nums text-[#f6d58e] sm:w-16 sm:text-sm"
+          style={{ textShadow: '0 2px 10px rgba(0,0,0,0.92)' }}
+        >
+          {toPersianDigits(chapterIndex + 1)} / {toPersianDigits(CHAPTERS.length)}
         </div>
       </header>
 
@@ -484,9 +470,12 @@ function ChapterDrawer({ currentIndex, onSelect, onClose }: ChapterDrawerProps) 
                     فصل {toPersianDigits(idx + 1)}
                   </span>
                 </div>
-                <div className="flex flex-col gap-0.5 bg-[#171113] p-2.5">
+                <div className="flex flex-col gap-1 bg-[#171113] p-2.5">
                   <span className="text-xs font-semibold text-[#fff3dc]">{ch.titleFa}</span>
                   <span className="line-clamp-1 text-[11px] text-[#e7d7ba]/70">{ch.subtitleFa}</span>
+                  <span className="font-arabic truncate text-xs text-[#fce5ae]/90">
+                    «{ch.arabicPhrase}» · <span className="font-persian text-[10px] text-[#e7d7ba]/65">{ch.arabicMeaningFa}</span>
+                  </span>
                 </div>
               </button>
             );
