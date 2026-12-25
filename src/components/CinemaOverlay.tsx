@@ -187,7 +187,7 @@ export function CinemaOverlay({
         }`}
       >
         {/* Right (RTL start): Compact circular back button (or spacer for symmetry) */}
-        <div className="flex w-12 shrink-0 justify-start sm:w-16">
+        <div className="flex w-16 shrink-0 justify-start sm:w-20">
           {onBackToLibrary && (
             <button
               type="button"
@@ -209,13 +209,19 @@ export function CinemaOverlay({
           {chapter.titleFa}
         </h2>
 
-        {/* Left (RTL end): Quiet chapter counter */}
-        <div
-          dir="ltr"
-          className="w-12 shrink-0 text-left text-xs font-medium tabular-nums text-[#f6d58e] sm:w-16 sm:text-sm"
-          style={{ textShadow: '0 2px 10px rgba(0,0,0,0.92)' }}
-        >
-          {toPersianDigits(chapterIndex + 1)} / {toPersianDigits(CHAPTERS.length)}
+        {/* Left (RTL end): Clickable chapter counter opening chapter list */}
+        <div className="flex w-16 shrink-0 justify-end sm:w-20">
+          <button
+            type="button"
+            dir="ltr"
+            onClick={onToggleDrawer}
+            aria-label="فهرست فصل‌ها"
+            title="فهرست فصل‌ها"
+            className="pointer-events-auto whitespace-nowrap rounded-full px-2 py-1 text-xs font-medium tabular-nums text-[#f6d58e] transition-colors hover:bg-[#1e1518]/75 hover:text-[#fff3da] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f3c87b]/60 sm:px-2.5 sm:text-sm cursor-pointer"
+            style={{ textShadow: '0 2px 10px rgba(0,0,0,0.92)' }}
+          >
+            {toPersianDigits(chapterIndex + 1)} / {toPersianDigits(CHAPTERS.length)}
+          </button>
         </div>
       </header>
 
@@ -304,8 +310,8 @@ export function CinemaOverlay({
 
           {/* Controls row */}
           <div className="flex flex-wrap items-center justify-between gap-2">
-            {/* Transport buttons */}
-            <div className="flex items-center gap-1.5">
+            {/* Transport buttons — LTR order: left arrow = previous, right arrow = next */}
+            <div dir="ltr" className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={onPrev}
@@ -314,7 +320,7 @@ export function CinemaOverlay({
                 title="فصل قبلی"
                 className="flex h-8 w-8 items-center justify-center rounded-full text-[#f3e6cb] transition-colors hover:bg-[#f3d89f]/15 disabled:opacity-30 cursor-pointer"
               >
-                <ChevronRight className="h-4 w-4" />
+                <ChevronLeft className="h-4 w-4" />
               </button>
 
               <button
@@ -335,7 +341,7 @@ export function CinemaOverlay({
                 title="فصل بعدی"
                 className="flex h-8 w-8 items-center justify-center rounded-full text-[#f3e6cb] transition-colors hover:bg-[#f3d89f]/15 disabled:opacity-30 cursor-pointer"
               >
-                <ChevronLeft className="h-4 w-4" />
+                <ChevronRight className="h-4 w-4" />
               </button>
             </div>
 

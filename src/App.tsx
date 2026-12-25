@@ -418,12 +418,11 @@ export default function App() {
       if (e.code === 'Space') {
         e.preventDefault();
         handleTogglePlay();
-      } else if (e.key === 'ArrowLeft') {
-        // In RTL, left moves forward to next chapter
+      } else if (e.key === 'ArrowRight') {
         if (chapterIndexRef.current < CHAPTERS.length - 1) {
           advanceToChapter(chapterIndexRef.current + 1, isPlayingRef.current);
         }
-      } else if (e.key === 'ArrowRight') {
+      } else if (e.key === 'ArrowLeft') {
         if (chapterIndexRef.current > 0) {
           advanceToChapter(chapterIndexRef.current - 1, isPlayingRef.current);
         }
