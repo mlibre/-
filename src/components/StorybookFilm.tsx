@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { CHAPTER_ARTWORK } from '../story/artwork.ts';
+import { CHAPTER_SCENES, resolveChapterArtwork } from '../story/artwork.ts';
 import { ChapterSpec, evaluateShotFrame } from '../story/chapters.ts';
 import { AtmosphereLayer } from './AtmosphereLayer.tsx';
 
@@ -12,17 +12,19 @@ interface StorybookFilmProps {
 
 /**
  * Full-bleed cinema stage presenting hand-painted storybook illustrations with
- * smooth 1.4s cross-dissolves, real-time Ken Burns multi-shot camera movement,
- * subtle pointer parallax, and live Canvas 2D atmospheric layers.
+ * smooth 1.4s cross-dissolves (both across chapters and mid-chapter scene cues),
+ * real-time Ken Burns multi-shot camera movement, subtle pointer parallax, and
+ * live Canvas 2D atmospheric layers.
  */
 export function StorybookFilm({ chapter, progress, isPlaying, onCanvasClick }: StorybookFilmProps) {
-  const [prevShot, setPrevShot] = useState<{ id: string; transform: string } | null>(null);
+  const scene = resolveChapterArtwork(chapter.id, progress, chapter.atmosphere);
+  const [prevShot, setPrevShot] = useState<{ src: string; transform: string } | null>(null);
   const [activeVisible, setActiveVisible] = useState(true);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const [isPortrait, setIsPortrait] = useState<boolean>(() =>
     typeof window !== 'undefined' && window.matchMedia('(orientation: portrait)').matches,
   );
-  const prevChapterIdRef = useRef<string>(chapter.id);
+  const prevSceneRef = useRef<{ key: string; src: string }>({ key: scene.key, src: scene.src });
   const lastTransformRef = useRef<string>('translate3d(0%, 0%, 0) scale(1.06)');
   const fadeTimerRef = useRef<number | null>(null);
 
@@ -34,21 +36,31 @@ export function StorybookFilm({ chapter, progress, isPlaying, onCanvasClick }: S
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
+  // Preload secondary scene cues inside the active chapter so cross-dissolves never flash
+  useEffect(() => {
+    const cues = CHAPTER_SCENES[chapter.id];
+    if (!cues) return;
+    for (const cue of cues) {
+      const img = new Image();
+      img.src = cue.src;
+    }
+  }, [chapter.id]);
+
   const shot = evaluateShotFrame(chapter, progress);
-  const currentArt = CHAPTER_ARTWORK[chapter.id];
+  const currentArt = scene.src;
   const portraitScale = 1 + (shot.scale - 1) * 0.25;
   const transformActive = isPortrait
     ? `translate3d(0%, 0%, 0) scale(${portraitScale.toFixed(4)})`
     : `translate3d(${(shot.x + parallax.x).toFixed(2)}%, ${(shot.y + parallax.y).toFixed(2)}%, 0) scale(${shot.scale.toFixed(4)})`;
 
-  // Trigger smooth cross-dissolve whenever chapter changes
+  // Trigger smooth cross-dissolve whenever active chapter or mid-chapter scene cue changes
   useEffect(() => {
-    if (prevChapterIdRef.current !== chapter.id) {
-      const oldId = prevChapterIdRef.current;
+    if (prevSceneRef.current.key !== scene.key) {
+      const oldSrc = prevSceneRef.current.src;
       const oldTransform = lastTransformRef.current;
-      prevChapterIdRef.current = chapter.id;
+      prevSceneRef.current = { key: scene.key, src: scene.src };
 
-      setPrevShot({ id: oldId, transform: oldTransform });
+      setPrevShot({ src: oldSrc, transform: oldTransform });
       setActiveVisible(false);
 
       const raf = requestAnimationFrame(() => {
@@ -66,7 +78,7 @@ export function StorybookFilm({ chapter, progress, isPlaying, onCanvasClick }: S
         cancelAnimationFrame(raf);
       };
     }
-  }, [chapter.id]);
+  }, [scene.key, scene.src]);
 
   // Keep outgoing transform up-to-date after cross-dissolve settles
   useEffect(() => {
@@ -92,7 +104,7 @@ export function StorybookFilm({ chapter, progress, isPlaying, onCanvasClick }: S
     return () => window.removeEventListener('pointermove', handleMove);
   }, []);
 
-  const prevArt = prevShot ? CHAPTER_ARTWORK[prevShot.id] : null;
+  const prevArt = prevShot ? prevShot.src : null;
 
   return (
     <div
@@ -162,7 +174,7 @@ export function StorybookFilm({ chapter, progress, isPlaying, onCanvasClick }: S
       </div>
 
       {/* Live Canvas 2D atmospheric lighting, volumetric sunbeams, stars, petals & fireflies */}
-      <AtmosphereLayer kind={chapter.atmosphere} accentHex={chapter.accentHex} playing={isPlaying} />
+      <AtmosphereLayer kind={scene.atmosphere} accentHex={chapter.accentHex} playing={isPlaying} />
 
       {/* Warm film framing vignette & edge scrims for effortless Persian readability */}
       <div className="cinema-vignette pointer-events-none absolute inset-0" />
